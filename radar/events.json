@@ -2,125 +2,6 @@
  "_note": "Lịch phát hành / bốc thăm / bán online (Pokémon, iPhone, máy game). Mỗi mục phải có nguồn. Cron tin hot buổi sáng thêm/sửa mục đã kiểm chứng. date/end: YYYY-MM-DD (JST). match: chuỗi để tìm giá kai trong data (tuỳ chọn).",
  "events": [
   {
-   "date": "2026-11-06",
-   "time": "15:00",
-   "kind": "lottery",
-   "title": "Pokémon Center Online: gửi kết quả bốc thăm ピカピカボックス2027",
-   "title_ja": "ピカピカボックス2027 抽選結果発表",
-   "where": "Pokémon Center Online (email)",
-   "note": "Nhận đơn 10/27–11/2. Trúng thì đặt hàng qua link trong email trước hạn, quá hạn mất suất.",
-   "src": "https://www.pokemon.co.jp/goods/2026/10/261023_to01.html",
-   "match": "",
-   "confirmed": true
-  },
-  {
-   "date": "2026-11-06",
-   "time": "16:00",
-   "end": "2026-11-10",
-   "kind": "lottery",
-   "title": "Pokémon Center Online: bốc thăm bổ sung ハドウシーカー (nhận đơn tới 10/11 16:59)",
-   "title_ja": "ハドウシーカー ポケモンセンターオンライン 追加抽選",
-   "where": "Pokémon Center Online",
-   "note": "Theo SNKRDUNK / 入荷Now cập nhật 6/11; điều kiện (本人認証) xem trang chính thức.",
-   "src": "https://snkrdunk.com/articles/33599/",
-   "match": "ハドウシーカー",
-   "confirmed": true
-  },
-  {
-   "date": "2026-11-06",
-   "end": "2026-11-09",
-   "time": "23:59",
-   "kind": "lottery",
-   "title": "ファミマオンライン: bốc thăm ハドウシーカー (nhận đơn tới 9/11 23:59)",
-   "title_ja": "ハドウシーカー ファミマオンライン 抽選",
-   "where": "ファミマオンライン",
-   "note": "Theo SNKRDUNK cập nhật 6/11; điều kiện xem trang ファミマオンライン.",
-   "src": "https://snkrdunk.com/articles/33599/",
-   "match": "ハドウシーカー",
-   "confirmed": true
-  },
-  {
-   "date": "2026-11-09",
-   "time": "20:00",
-   "kind": "online",
-   "title": "Bán online Box Pokémon 30th CELEBRATION trên au PAY マーケット",
-   "title_ja": "au PAY マーケットで ポケカ 30th CELEBRATION BOX 販売",
-   "where": "au PAY マーケット",
-   "note": "Theo thông báo được chia sẻ trong nhóm: cần Pontaパス và đăng ký メルマガ trước 13:00. Chưa thấy trang chính thức, xem lại trước khi mua.",
-   "src": "",
-   "match": "30th CELEBRATION",
-   "confirmed": false
-  },
-  {
-   "date": "2026-11-10",
-   "end": "2026-11-15",
-   "kind": "lottery",
-   "title": "ふるいち八潮中央店 (Saitama): bốc thăm online Pokémon nhân dịp khai trương (10–15/11)",
-   "title_ja": "ふるいち八潮中央店 オープン記念 ポケカ オンライン抽選",
-   "where": "ふるいち八潮中央店 (online)",
-   "note": "Theo やしおん (tin địa phương Yashio). Sản phẩm, điều kiện xem thông báo của ふるいち.",
-   "src": "https://yashion.jp/news/46573/",
-   "match": "",
-   "confirmed": true
-  },
-  {
-   "date": "2026-11-13",
-   "kind": "release",
-   "title": "Phát hành スペシャルデッキセットMEGA (メガオーダイル・メガカイリュー・メガゲンガー), 5.500円",
-   "title_ja": "スペシャルデッキセットMEGA 発売（5,500円）",
-   "where": "Toàn quốc; Pokémon Center Online bán bằng bốc thăm",
-   "note": "Một số tiệm (カードラボ, トレカステーション) mở bốc thăm, mua trong khoảng 11/13–11/19.",
-   "src": "https://nyuka-now.com/archives/2459",
-   "match": "スペシャルデッキセットMEGA",
-   "confirmed": true
-  },
-  {
-   "date": "2026-11-13",
-   "end": "2026-11-18",
-   "kind": "lottery",
-   "title": "楽天ブックス: bốc thăm dòng MEGA (ハドウシーカー, Deck MEGA, hàng 30th…) tới 23:59 ngày 18/11, mỗi người trúng tối đa 1 món",
-   "title_ja": "楽天ブックス ポケカ MEGAシリーズ 抽選販売（〜11/18）",
-   "where": "楽天ブックス (online)",
-   "note": "Theo famitsu (11/2026): nhận đơn từ 10:00 ngày 13/11 tới 23:59 ngày 18/11. Điều kiện chi tiết xem trang 楽天ブックス.",
-   "src": "https://www.famitsu.com/article/202611/93883",
-   "match": "楽天ブックス",
-   "confirmed": true
-  },
-  {
-   "date": "2026-11-14",
-   "kind": "lottery",
-   "title": "平和堂: mở đợt bốc thăm mới box ハドウシーカー + set thẻ 30th CELEBRATION (từ 14/11)",
-   "title_ja": "平和堂 ハドウシーカーBOX・30th CELEBRATION カードセット 抽選受付",
-   "where": "平和堂 (Shiga, Kyoto…)",
-   "note": "Theo bài tổng hợp goal.com cập nhật 11/11; hạn và cách đăng ký xem trang 平和堂.",
-   "src": "https://www.goal.com/jp/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/pokemon-card-lottery-information-2026/blt9aa2212834fd35bf",
-   "match": "ハドウシーカー",
-   "confirmed": false
-  },
-  {
-   "date": "2026-11-15",
-   "kind": "lottery",
-   "title": "Bốc thăm ハドウシーカー ở nhiều tiệm (ドン・キホーテ, 三洋堂書店, GEO Online, app キッズリパブリック), hạn khoảng 11–15/11",
-   "title_ja": "ハドウシーカー 抽選（ドン・キホーテ・三洋堂書店・ゲオオンライン・キッズリパブリック）",
-   "where": "Online / app từng tiệm",
-   "note": "Theo bài tổng hợp SNKRDUNK (cập nhật 9/11); mỗi tiệm hạn khác nhau, xem trang chính thức của tiệm.",
-   "src": "https://snkrdunk.com/articles/33599/",
-   "match": "ハドウシーカー",
-   "confirmed": false
-  },
-  {
-   "date": "2026-11-15",
-   "time": "23:59",
-   "kind": "lottery",
-   "title": "Hạn bốc thăm deck 30th CELEBRATION エーフィ・ブラッキー (có nơi nhận tới 23:59 ngày 15/11)",
-   "title_ja": "30th CELEBRATION プレミアムデッキセット エーフィ・ブラッキー 抽選 締切",
-   "where": "Tuỳ tiệm (xem trang tổng hợp)",
-   "note": "Theo trang tổng hợp cardchusen (cập nhật 11/11); bốc thăm khoảng 16/11. Mỗi tiệm hạn khác nhau, xem trang chính thức.",
-   "src": "https://cardchusen.com/pokeka/30th-celebration",
-   "match": "エーフィ・ブラッキー",
-   "confirmed": false
-  },
-  {
    "date": "2026-11-17",
    "end": "2026-11-24",
    "kind": "lottery",
@@ -133,17 +14,6 @@
    "confirmed": true
   },
   {
-   "date": "2026-11-17",
-   "time": "15:00",
-   "kind": "lottery",
-   "title": "Pokémon Center Online: báo kết quả bốc thăm bổ sung ハドウシーカー (đợt 6–10/11)",
-   "title_ja": "ハドウシーカー ポケモンセンターオンライン 追加抽選 当選発表",
-   "where": "Pokémon Center Online (email)",
-   "note": "Theo bài tổng hợp easter.ne.jp/snkrdunk; giờ chính xác xem email/trang PCO.",
-   "src": "https://easter.ne.jp/drops/2026-11-07/",
-   "confirmed": false
-  },
-  {
    "date": "2026-11-27",
    "kind": "release",
    "title": "Phát hành gói mở rộng ハドウシーカー (M7)",
@@ -153,6 +23,53 @@
    "src": "https://snkrdunk.com/articles/15950/",
    "match": "ハドウシーカー",
    "confirmed": true
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-11-30",
+   "end": "2026-12-03",
+   "time": "11:00",
+   "title": "GEO: bốc thăm bán lại ハドウシーカー + 30thカードセット (kèm OP-17)",
+   "where": "GEO (đăng ký online)",
+   "note": "Cần GEO ID + liên kết Ponta; nhận đơn tới 3/12 17:59; trúng thì tiệm bóc màng, chỉ giao gói (không kèm hộp)",
+   "src": "https://x.com/NEXTTREND_MKT/status/2127179635540783394",
+   "confirmed": false,
+   "match": "【M7】 ハドウシーカー"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-11-25",
+   "end": "2026-12-20",
+   "title": "エディオン: bốc thăm 福袋 ポケカ スペシャルセット (6 box, 35.800円)",
+   "where": "エディオンネットショップ",
+   "note": "Nhận đơn tới 20/12 23:59, 50 suất trúng/set, báo kết quả 25/12; cần là hội viên + năm nay đã mua ≥5.000円 ở net shop (theo bài X); đăng ký qua SMS",
+   "src": "https://edion-cp.com/edionnet01031",
+   "confirmed": true
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-11-29",
+   "end": "2026-12-02",
+   "title": "ドラゴンスター: bốc thăm bán lại box ハドウシーカー",
+   "where": "ドラゴンスター (đăng ký online)",
+   "note": "Nhận đơn tới 2/12 23:59, kết quả dự kiến 4/12, mua 5–7/12",
+   "src": "https://x.com/omusubicororiin/status/2127185951990644847",
+   "confirmed": false,
+   "match": "【M7】 ハドウシーカー"
+  },
+  {
+   "kind": "lottery",
+   "cat": "other",
+   "date": "2026-11-30",
+   "end": "2026-11-30",
+   "title": "ヨドバシ: bốc thăm 夢のお年玉箱 (71 loại túi phúc: máy ảnh, điện thoại, gia dụng)",
+   "where": "ヨドバシ・ドット・コム",
+   "note": "Chỉ hội viên ヨドバシ・ドット・コム; nộp nhiều túi được nhưng chỉ trúng 1; hạn 30/11 23:59",
+   "src": "https://x.com/MakiMaki_Kids/status/2127175642664018262",
+   "confirmed": false
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
