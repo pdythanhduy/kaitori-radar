@@ -62,5 +62,9 @@
  {
   "cron": "7 11,14,17,20,22 * * *",
   "prompt": "[FB khởi động nhẹ – bình luận] Browser 1 only, 'Thảo Diệp'; tuần 1 (23–29/11) ≤5/ngày không link; từ 30/11 8–10/ngày nửa có link; chỉ nhóm đã duyệt; ghi fb_warmup.md."
+ },
+ {
+  "cron": "13 8 * * *",
+  "prompt": "[Lịch săn hàng – 抽選 cửa hàng] (29/11) Mỗi sáng đọc X (Chrome user 5dba7d37-cddf-4a37-946b-a2629dd8f8a0, chỉ đọc, không Facebook) các truy vấn riêng: ポケカ 抽選 受付 / ワンピースカード 抽選 / Switch2 抽選 / PS5Pro 抽選 / ヨドバシ・ビックカメラ・ジョーシン・エディオン 抽選 / イオン 抽選 ポケモン; tin 48h, có cửa hàng+món+hạn rõ → thêm vào radar/events.json (kind, cat, date, end, title, where, note, src, confirmed, match), xoá mục hết hạn >7 ngày, chạy python -m radar.events_fetch, commit+push; có đợt mới đáng chú ý → Telegram '🎟 Bốc thăm mới: … → kaitoriprice.com/guide/lich-san-hang/'. Không bịa ngày/điều kiện, không lách chặn bot."
  }
 ]
