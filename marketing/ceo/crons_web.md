@@ -21,3 +21,9 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 - 26/11 08:23: radar thị trường (dd52e337, 23 8) cũng hết hạn sau lượt này. Chưa tạo lại — chờ user.
 - 26/11 11:47: săn trend (434031cf, 47 11,17) hết hạn sau lượt này. Chưa tạo lại — chờ user.
 - 26/11 13:33: radar Hồng Kông (e5c70d0a, 33 13) hết hạn sau lượt này. Chưa tạo lại — chờ user.
+
+## Gia hạn 30/11/2026 07:41
+- CronList trước khi gia hạn: còn PS5 Pro X (97484d51), FB xin vào nhóm (a90af724), FB bình luận (e45c9325), lịch săn hàng 抽選 (da5f55c6). Mất 6 lịch web (hết hạn 25–26/11).
+- Đã tạo lại: radar thị trường a11c1b02 (23 8) · radar HK c43fdf06 (33 13) · Chuyển mạng 1円 4e8d4bba (13 9 T2,T5) · CEO 1724cfd2 (47 8, không phần FB) · săn trend 6223e1b0 (47 11,17, không mở nhóm FB) · kiểm tra web mỗi giờ 587c19a4 (52 9-22).
+- Lịch FB cũ Thành Duy vẫn TẮT. Lượt gia hạn kế: 7db1f662 → 06/12 7:41.
+- Prompt lịch kiểm tra mỗi giờ (không có trong crons.json): "[Kiểm tra + cải thiện web mỗi giờ] 1) git pull; sức khoẻ: index.json updated ≤1h, gh run list update-prices OK, mỗi tiệm có giá hôm nay, /vi/ = 200; hỏng → sửa nếu an toàn + Telegram ⚠️ Web (1 lần/vấn đề/ngày). 2) events_report.py hôm nay: từ khoá tìm không ra → thêm tiếng lóng app.js (nq) hoặc ghi journal. 3) Tối đa 1 việc nhỏ an toàn, kiểm thử, commit+push. 4) Ghi 1 dòng hourly.txt; chỉ báo khi lỗi/đã sửa. Không mở Chrome/Facebook."
