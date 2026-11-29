@@ -1074,6 +1074,30 @@ One Piece, máy game: xem <a href="/guide/lich-san-hang/">lịch săn hàng chun
             vi_page("/guide/lich-pokemon/", "Lịch phát hành & bốc thăm thẻ Pokémon ở Nhật (cập nhật mỗi ngày) | Kaitori Price",
                     "Lịch phát hành box Pokémon, bốc thăm (抽選) Pokémon Center và cửa hàng, bán online sắp tới ở Nhật, kèm giá kai hiện tại.",
                     "Lịch Pokémon", "📅 Lịch phát hành & bốc thăm thẻ Pokémon", body_cal)
+        # 29/11: bảng "món có giá bán chính thức" → chênh với giá kai cao nhất (events.json "watch")
+        try:
+            watch = _json.loads((_Path(__file__).parent / "events.json").read_text(encoding="utf-8")).get("watch", [])
+        except Exception:
+            watch = []
+        wrows = []
+        for w in watch:
+            hit = sorted([i for i in allit if w["match"] in i["name"]], key=lambda i: (-i["n_shops"], -i["best"]))
+            if not hit or not w.get("retail"):
+                continue
+            it = hit[0]
+            d = it["best"] - int(w["retail"])
+            nm = f'<a href="/p/{it["_slug"]}/">{e(w["name"])}</a>' if it.get("_slug") else e(w["name"])
+            col = "#15803d" if d > 0 else "#b91c1c"
+            wrows.append((d, f'<tr><td>{nm}<br><small>{e(w.get("how", ""))}</small></td>'
+                             f'<td><a href="{e(w["src"])}" target="_blank" rel="noopener nofollow">{_yen(int(w["retail"]))}</a></td>'
+                             f'<td><b>{_yen(it["best"])}</b><br><small>{e(sname(it["best_shop"]))} · {it["n_shops"]} tiệm</small></td>'
+                             f'<td style="color:{col};font-weight:800">{"+" if d > 0 else ""}{_yen(d)}</td></tr>'))
+        watch_html = ""
+        if wrows:
+            watch_html = ('<h2>Giá bán chính thức so với giá kai</h2><p class="small">Giá bán = giá niêm yết của hãng (bấm để xem nguồn). '
+                          'Giá kai = giá web tiệm cao nhất lúc cập nhật, máy mới chưa mở. Chưa trừ phí đi lại / gửi hàng.</p>'
+                          '<div style="overflow-x:auto"><table class="pt"><thead><tr><th>Món</th><th>Giá bán</th><th>Kai cao nhất</th><th>Chênh</th></tr></thead><tbody>'
+                          + "".join(r for _, r in sorted(wrows, key=lambda t: -t[0])) + '</tbody></table></div>')
         have_c = [c for c, _ in CATS if any((x.get("cat") or "pokemon") == c for x in evs)]
         btns = '<button type="button" data-f="" aria-pressed="true">Tất cả</button>' + "".join(
             f'<button type="button" data-f="{c}" aria-pressed="false">{l}</button>' for c, l in CATS if c in have_c)
@@ -1083,6 +1107,7 @@ One Piece, máy game: xem <a href="/guide/lich-san-hang/">lịch săn hàng chun
 Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục ghi “nguồn chính thức” được đọc tự động từ trang của hãng mỗi ngày.</p>
 {EVCSS}<div class="evf" role="group" aria-label="Lọc theo nhóm hàng">{btns}</div>
 <ul class="evs" id="evs">{''.join(ev_li(x) for x in evs)}</ul>
+{watch_html}
 <script>document.querySelectorAll('.evf button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.evf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#evs .ev').forEach(li=>li.hidden=!!f&&li.dataset.c!==f)}})</script>
 {TIPS}
 {FB}

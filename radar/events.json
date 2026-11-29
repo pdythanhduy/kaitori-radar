@@ -154,5 +154,35 @@
    "match": "ハドウシーカー",
    "confirmed": true
   }
+ ],
+ "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
+ "watch": [
+  {
+   "name": "PlayStation 5 Pro (2TB)",
+   "cat": "game",
+   "match": "PlayStation5 Pro",
+   "retail": 137980,
+   "retail_note": "giá Sony (đã dùng từ 22/11)",
+   "src": "https://www.playstation.com/ja-jp/ps5/ps5-pro/",
+   "how": "Bán qua bốc thăm Sony Store / thỉnh thoảng bán tại quầy ビック, ジョーシン… (theo tin trên X)"
+  },
+  {
+   "name": "Nintendo Switch 2 多言語対応",
+   "cat": "game",
+   "match": "Nintendo Switch 2 多言語版",
+   "retail": 69980,
+   "retail_note": "希望小売価格, chỉ bán ở Nintendo Store (xem 29/11)",
+   "src": "https://www.nintendo.com/jp/hardware/switch2/lineup/index.html",
+   "how": "Chỉ Nintendo Store (cần tài khoản Nintendo)"
+  },
+  {
+   "name": "Nintendo Switch 2 日本語・国内専用",
+   "cat": "game",
+   "match": "Switch2 日本語・国内専用",
+   "retail": 59980,
+   "retail_note": "希望小売価格 (xem 29/11)",
+   "src": "https://www.nintendo.com/jp/hardware/switch2/lineup/index.html",
+   "how": "Bán thường ở các tiệm điện máy"
+  }
  ]
 }
