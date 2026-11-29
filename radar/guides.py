@@ -1000,14 +1000,24 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
                 "Giá box One Piece", "🏴‍☠️ Giá thu mua box thẻ One Piece hôm nay", body_op)
 
     # ---------------------------------------------------------------- 10. Lịch phát hành / bốc thăm (VI) — 05/11/2026, dữ liệu radar/events.json
+    # 29/11: + radar/events_auto.json (radar/events_fetch.py đọc trang chính thức Pokémon Center / One Piece) + trang chung /guide/lich-san-hang/
     import json as _json
     from pathlib import Path as _Path
-    try:
-        evs = _json.loads((_Path(__file__).parent / "events.json").read_text(encoding="utf-8")).get("events", [])
-    except Exception:
-        evs = []
+    evs = []
+    for fn in ("events.json", "events_auto.json"):
+        try:
+            evs += _json.loads((_Path(__file__).parent / fn).read_text(encoding="utf-8")).get("events", [])
+        except Exception:
+            pass
     today = (updated or "")[:10]
-    evs = sorted([x for x in evs if (x.get("end") or x.get("date", "")) >= today], key=lambda x: (x.get("date", ""), x.get("time", "")))
+    _seen, _evs = set(), []
+    for x in evs:  # nhập tay đứng trước → trùng (cùng ngày + nguồn) thì giữ bản nhập tay
+        k = (x.get("date"), x.get("title") if x.get("auto") else (x.get("src") or x.get("title")))
+        if k not in _seen:
+            _seen.add(k)
+            _evs.append(x)
+    evs = sorted([x for x in _evs if (x.get("end") or x.get("date", "")) >= today], key=lambda x: (x.get("date", ""), x.get("time", "")))
+    CATS = [("pokemon", "🃏 Pokémon"), ("onepiece", "🏴‍☠️ One Piece"), ("game", "🎮 Máy game"), ("iphone", "📱 iPhone"), ("other", "📦 Khác")]
     if evs:
         KIND = {"release": ("🆕", "Phát hành"), "lottery": ("🎟", "Bốc thăm"), "online": ("🛒", "Bán online")}
         WD = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"]
@@ -1019,9 +1029,9 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
                 return f"{x.day}/{x.month} ({WD[x.weekday()]})"
             except Exception:
                 return d
-        lis = []
-        for x in evs:
+        def ev_li(x):
             ic, kl = KIND.get(x.get("kind"), ("📌", ""))
+            cat = x.get("cat") or "pokemon"
             when = dshow(x["date"]) + (f" {e(x['time'])}" if x.get("time") else "") + (f" → {dshow(x['end'])}" if x.get("end") else "")
             price = ""
             if x.get("match"):
@@ -1029,27 +1039,57 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
                 if hit:
                     it = hit[0]
                     nm = f'<a href="/p/{it["_slug"]}/">{e(it["name"].strip())}</a>' if it.get("_slug") else e(it["name"].strip())
-                    price = f'<p class="ev-p">💴 Giá kai hiện tại: <b>{_yen(it["best"])}</b> ({e(sname(it["best_shop"]))}, {it["n_shops"]} tiệm) · {nm}</p>'
-            src = f' · <a href="{e(x["src"])}" target="_blank" rel="noopener nofollow">nguồn</a>' if x.get("src") else ""
+                    gap = ""
+                    if x.get("retail"):  # giá bán lẻ (nhập tay) → chênh với giá kai cao nhất
+                        d = it["best"] - int(x["retail"])
+                        gap = f' · giá bán {_yen(int(x["retail"]))} → chênh <b>{"+" if d >= 0 else ""}{_yen(d)}</b>'
+                    price = f'<p class="ev-p">💴 Giá kai hiện tại: <b>{_yen(it["best"])}</b> ({e(sname(it["best_shop"]))}, {it["n_shops"]} tiệm){gap} · {nm}</p>'
+            src = f' · <a href="{e(x["src"])}" target="_blank" rel="noopener nofollow">nguồn{" chính thức" if x.get("auto") else ""}</a>' if x.get("src") else ""
             warn = "" if x.get("confirmed", True) else ' <span class="ev-w">chưa xác nhận</span>'
-            lis.append(f'<li class="ev"><div class="ev-d">{ic} <b>{when}</b> · {e(kl)}{warn}</div><div class="ev-t">{e(x["title"])}</div>'
-                       f'<p class="ev-n">{e(x.get("where", ""))}{" — " + e(x["note"]) if x.get("note") else ""}{src}</p>{price}</li>')
-        body_cal = f"""
-<p class="upd">Cập nhật: {upd} JST</p>
-<p>Lịch các đợt <b>phát hành, bốc thăm (抽選) và bán online</b> thẻ Pokémon sắp tới ở Nhật, kèm <b>giá kai hiện tại</b> nếu tiệm đã thu.
-Mỗi mục có nguồn; lịch bốc thăm của từng cửa hàng hay đổi, nhớ xem lại thông báo chính thức trước khi đăng ký.</p>
-<style>.evs{{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}}.ev{{border:1px solid #e4e4e7;border-radius:12px;padding:10px 12px;background:#fff}}.ev-d{{font-size:.85rem;color:#52525b}}.ev-t{{font-weight:800;margin:2px 0}}.ev-n,.ev-p{{margin:4px 0 0;font-size:.85rem}}.ev-w{{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700}}</style><ul class="evs">{''.join(lis)}</ul>
+            return (f'<li class="ev" data-c="{e(cat)}"><div class="ev-d">{ic} <b>{when}</b> · {e(kl)}{warn}</div><div class="ev-t">{e(x["title"])}</div>'
+                    f'<p class="ev-n">{e(x.get("where", ""))}{" — " + e(x["note"]) if x.get("note") else ""}{src}</p>{price}</li>')
+        EVCSS = ("<style>.evs{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}.ev{border:1px solid #e4e4e7;border-radius:12px;padding:10px 12px;background:#fff}"
+                 ".ev-d{font-size:.85rem;color:#52525b}.ev-t{font-weight:800;margin:2px 0}.ev-n,.ev-p{margin:4px 0 0;font-size:.85rem}"
+                 ".ev-w{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700}"
+                 ".evf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.evf button{border:1px solid #d4d4d8;background:#fff;color:#18181b;border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer}"
+                 ".evf button[aria-pressed=true]{background:#18181b;color:#fff;border-color:#18181b}</style>")
+        TIPS = """
 <h2>Mẹo khi đi bốc thăm / săn hàng</h2>
 <ul class="tips">
 <li>Pokémon Center Online thường cần tài khoản và xác minh danh tính; đăng ký sẵn trước ngày mở đơn.</li>
-<li>Trúng rồi đừng bóc màng co nếu định bán: đa số tiệm chỉ thu box còn màng (xem <a href="/guide/gia-kai-pokemon-box/">giá box Pokémon</a>).</li>
-<li>Giá kai box mới thường biến động mạnh vài ngày đầu sau phát hành; xem giá ngay trước khi mang đi.</li>
-</ul>
+<li>Trúng rồi đừng bóc màng co nếu định bán: đa số tiệm chỉ thu box còn màng (xem <a href="/guide/gia-kai-pokemon-box/">giá box Pokémon</a>, <a href="/guide/gia-kai-box-one-piece/">box One Piece</a>).</li>
+<li>Giá kai hàng mới thường biến động mạnh vài ngày đầu sau phát hành; xem giá ngay trước khi mang đi.</li>
+</ul>"""
+        FOOT = '<p class="small">Lịch tổng hợp từ thông báo chính thức, cửa hàng và trang tin; có thể thay đổi. Giá kai là giá web tiệm lúc cập nhật, không phải lời khuyên mua bán hay đầu tư.</p>'
+        pk = [x for x in evs if (x.get("cat") or "pokemon") == "pokemon"]
+        if pk:  # trang Pokémon (giữ link cũ)
+            body_cal = f"""
+<p class="upd">Cập nhật: {upd} JST</p>
+<p>Lịch các đợt <b>phát hành, bốc thăm (抽選) và bán online</b> thẻ Pokémon sắp tới ở Nhật, kèm <b>giá kai hiện tại</b> nếu tiệm đã thu.
+Mỗi mục có nguồn; lịch bốc thăm của từng cửa hàng hay đổi, nhớ xem lại thông báo chính thức trước khi đăng ký.
+One Piece, máy game: xem <a href="/guide/lich-san-hang/">lịch săn hàng chung</a>.</p>
+{EVCSS}<ul class="evs">{''.join(ev_li(x) for x in pk)}</ul>{TIPS}
 {FB}
-<p class="small">Lịch tổng hợp từ thông báo của cửa hàng và trang tin; có thể thay đổi. Không phải lời khuyên mua bán hay đầu tư.</p>"""
-        vi_page("/guide/lich-pokemon/", "Lịch phát hành & bốc thăm thẻ Pokémon ở Nhật (cập nhật mỗi ngày) | Kaitori Price",
-                "Lịch phát hành box Pokémon, bốc thăm (抽選) Pokémon Center và cửa hàng, bán online sắp tới ở Nhật, kèm giá kai hiện tại.",
-                "Lịch Pokémon", "📅 Lịch phát hành & bốc thăm thẻ Pokémon", body_cal)
+{FOOT}"""
+            vi_page("/guide/lich-pokemon/", "Lịch phát hành & bốc thăm thẻ Pokémon ở Nhật (cập nhật mỗi ngày) | Kaitori Price",
+                    "Lịch phát hành box Pokémon, bốc thăm (抽選) Pokémon Center và cửa hàng, bán online sắp tới ở Nhật, kèm giá kai hiện tại.",
+                    "Lịch Pokémon", "📅 Lịch phát hành & bốc thăm thẻ Pokémon", body_cal)
+        have_c = [c for c, _ in CATS if any((x.get("cat") or "pokemon") == c for x in evs)]
+        btns = '<button type="button" data-f="" aria-pressed="true">Tất cả</button>' + "".join(
+            f'<button type="button" data-f="{c}" aria-pressed="false">{l}</button>' for c, l in CATS if c in have_c)
+        body_all = f"""
+<p class="upd">Cập nhật: {upd} JST</p>
+<p>Tổng hợp <b>bốc thăm (抽選), phát hành, bán online</b> các món hay được tiệm thu giá cao ở Nhật: thẻ Pokémon, One Piece, máy game…
+Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục ghi “nguồn chính thức” được đọc tự động từ trang của hãng mỗi ngày.</p>
+{EVCSS}<div class="evf" role="group" aria-label="Lọc theo nhóm hàng">{btns}</div>
+<ul class="evs" id="evs">{''.join(ev_li(x) for x in evs)}</ul>
+<script>document.querySelectorAll('.evf button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.evf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#evs .ev').forEach(li=>li.hidden=!!f&&li.dataset.c!==f)}})</script>
+{TIPS}
+{FB}
+{FOOT}"""
+        vi_page("/guide/lich-san-hang/", "Lịch bốc thăm & phát hành: Pokémon, One Piece, máy game ở Nhật | Kaitori Price",
+                "Lịch bốc thăm (抽選), phát hành, bán online thẻ Pokémon, One Piece, máy game sắp tới ở Nhật, kèm giá kai tiệm đang thu. Cập nhật mỗi ngày từ trang chính thức.",
+                "Lịch săn hàng", "📅 Lịch bốc thăm & phát hành (Pokémon, One Piece, máy game)", body_all)
 
     # ---------------------------------------------------------------- trang tổng hợp (JA /guide/, VI /guide/vi/)
     # (path, icon, tiêu đề VI, mô tả VI, có bản tiếng Việt?) — nhóm theo mục để dễ tìm
@@ -1091,7 +1131,8 @@ Mỗi mục có nguồn; lịch bốc thăm của từng cửa hàng hay đổi,
                                card("/guide/tru-mau-iphone/", "🎨", "Màu iPhone nào bị trừ tiền?", "Bảng trừ màu từng tiệm, đúng như tiệm ghi"),
                                card("/guide/lua-dao-iphone/", "⚠️", "Cảnh giác lừa đảo khi mua bán trực tiếp", "Hộp seal có vật lạ, chuyển khoản giả, máy khoá iCloud / 利用制限")]
                               + [vcard(p) for p in ["/guide/iphone-18-kaitori/"] if p in have]),
-        ("shop", "🏪 Bán cho tiệm", [card("/guide/lich-pokemon/", "📅", "Lịch phát hành & bốc thăm thẻ Pokémon", "Ngày bán, bốc thăm sắp tới + giá kai hiện tại"),
+        ("shop", "🏪 Bán cho tiệm", [card("/guide/lich-san-hang/", "📅", "Lịch bốc thăm & phát hành: Pokémon, One Piece, máy game", "抽選 / ngày bán sắp tới + giá kai tiệm đang thu, đọc từ trang chính thức mỗi ngày"),
+                                   card("/guide/lich-pokemon/", "📅", "Lịch phát hành & bốc thăm thẻ Pokémon", "Ngày bán, bốc thăm sắp tới + giá kai hiện tại"),
                                    card("/guide/gia-kai-pokemon-box/", "🃏", "Giá thu mua hộp thẻ Pokémon hôm nay", "Tên gọi trong nhóm (Box 30th, set 9…) → giá từng tiệm"),
                                    card("/guide/gia-kai-may-game/", "🎮", "Giá thu mua máy game hôm nay", "Switch 2, PS5, PS5 Pro, Portal… → giá từng tiệm"),
                                    card("/guide/gia-kai-galaxy-a25/", "📱", "Giá thu mua Galaxy A25 hôm nay", "Từng mã máy (SC-53F, SCG33, SM-A253…) → giá từng tiệm"),

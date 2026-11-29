@@ -1,0 +1,99 @@
+{
+ "updated": "2026-11-29 13:08",
+ "sources": {
+  "pokemon_center": "ok",
+  "one_piece": "ok"
+ },
+ "events": [
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-01",
+   "title": "Pokémon Center Online: ポケモンカードゲーム30周年記念商品の抽選販売について",
+   "where": "Pokémon Center Online (cần tài khoản)",
+   "src": "https://www.pokemoncenter-online.com/news/?id=20261127",
+   "confirmed": true,
+   "auto": true,
+   "note": "Phần lớn suất trúng dành cho người đã xác minh danh tính ở プレイヤーズクラブ (thẻ My Number); xem thời hạn trong tin chính thức",
+   "end": "2026-12-07",
+   "_src": "pokemon_center"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-11-20",
+   "title": "Pokémon Center Online: ポケモンカードゲーム カードイラストフィギュアコレクション 30th CELEBRATIONの抽選販売について",
+   "where": "Pokémon Center Online (cần tài khoản)",
+   "src": "https://www.pokemoncenter-online.com/news/?id=20261120",
+   "confirmed": true,
+   "auto": true,
+   "note": "Ngày là ngày đăng tin; Phần lớn suất trúng dành cho người đã xác minh danh tính ở プレイヤーズクラブ (thẻ My Number); xem thời hạn trong tin chính thức",
+   "_src": "pokemon_center"
+  },
+  {
+   "kind": "release",
+   "cat": "onepiece",
+   "date": "2027-04-24",
+   "title": "One Piece プレミアムエクストラブースター 夢の一枚【PEB-01】",
+   "where": "Toàn quốc (bốc thăm / đặt trước tuỳ tiệm)",
+   "note": "Giá lẻ đề nghị 1 gói: 440円(税込)",
+   "src": "https://www.onepiece-cardgame.com/products/",
+   "confirmed": true,
+   "auto": true,
+   "match": "PEB-01",
+   "_src": "one_piece"
+  },
+  {
+   "kind": "release",
+   "cat": "onepiece",
+   "date": "2027-02-27",
+   "title": "One Piece ブースターパック 応答せよ、世界【OP-19】",
+   "where": "Toàn quốc (bốc thăm / đặt trước tuỳ tiệm)",
+   "note": "Giá lẻ đề nghị 1 gói: 240円(税込)",
+   "src": "https://www.onepiece-cardgame.com/products/",
+   "confirmed": true,
+   "auto": true,
+   "match": "OP-19",
+   "_src": "one_piece"
+  },
+  {
+   "kind": "release",
+   "cat": "onepiece",
+   "date": "2027-01-30",
+   "title": "One Piece エクストラブースター EAST BLUE【EB-06】",
+   "where": "Toàn quốc (bốc thăm / đặt trước tuỳ tiệm)",
+   "note": "Giá lẻ đề nghị 1 gói: 240円(税込)",
+   "src": "https://www.onepiece-cardgame.com/products/",
+   "confirmed": true,
+   "auto": true,
+   "match": "EB-06",
+   "_src": "one_piece"
+  },
+  {
+   "kind": "release",
+   "cat": "onepiece",
+   "date": "2026-12-19",
+   "title": "One Piece スタートデッキ バロックワークス【ST-38】",
+   "where": "Toàn quốc (bốc thăm / đặt trước tuỳ tiệm)",
+   "note": "Giá lẻ đề nghị 1 bộ: 1,430円(税込)",
+   "src": "https://www.onepiece-cardgame.com/products/",
+   "confirmed": true,
+   "auto": true,
+   "match": "ST-38",
+   "_src": "one_piece"
+  },
+  {
+   "kind": "release",
+   "cat": "onepiece",
+   "date": "2026-12-19",
+   "title": "One Piece スタートデッキ 砂漠の王女と海賊たち【ST-37】",
+   "where": "Toàn quốc (bốc thăm / đặt trước tuỳ tiệm)",
+   "note": "Giá lẻ đề nghị 1 bộ: 1,430円(税込)",
+   "src": "https://www.onepiece-cardgame.com/products/",
+   "confirmed": true,
+   "auto": true,
+   "match": "ST-37",
+   "_src": "one_piece"
+  }
+ ]
+}
