@@ -70,6 +70,31 @@
    "note": "Chỉ hội viên ヨドバシ・ドット・コム; nộp nhiều túi được nhưng chỉ trúng 1; hạn 30/11 23:59",
    "src": "https://x.com/MakiMaki_Kids/status/2127175642664018262",
    "confirmed": false
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-11-30",
+   "end": "2026-12-02",
+   "time": "23:59",
+   "title": "ヤマダデンキ: bốc thăm bán lại box Pokémon (4 loại, gồm メガブレイブ)",
+   "where": "ヤマダデンキ (app ヤマダデジタル会員 → 店頭販売)",
+   "note": "Cần có lịch sử mua ở Yamada từ 1/4/2025 đến 29/11/2026 hoặc hạng Gold. Kết quả ~trưa 16/12, mua 19–25/12 tại tiệm",
+   "src": "https://x.com/biZOPotRlF22983/status/2127529552016736388",
+   "confirmed": false,
+   "match": "メガブレイブ"
+  },
+  {
+   "kind": "lottery",
+   "cat": "onepiece",
+   "date": "2026-11-30",
+   "end": "2026-12-05",
+   "time": "23:59",
+   "title": "JUMP SHOP 15 tiệm: bốc thăm スタートデッキ 砂漠の王女と海賊たち / バロックワークス",
+   "where": "JUMP SHOP (Tokyo, Yokohama, Osaka, Nagoya, Sapporo, Sendai, Hiroshima, Fukuoka)",
+   "note": "Mỗi tiệm có trang nhận đơn riêng; ngày là ngày đăng tin",
+   "src": "https://x.com/tcg_chusen/status/2127534465052545137",
+   "confirmed": false
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
