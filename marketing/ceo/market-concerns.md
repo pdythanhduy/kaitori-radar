@@ -100,3 +100,8 @@ Tài liệu cho đội CEO và các lịch săn trend: người bán đang lo g�
 - **Số thật (site/data 18:11):** Duo 2TB 565k (Apple 574,8k), 1TB 465k (469,8k), 512 393,5k (399,8k), 256 354,5k (364,8k) — cả 4 bản thấp hơn giá Apple.
 - **Tin:** gori.me — Duo 256 không trầy thu 300–312k ở Nhật (−14–18% so giá bán).
 - **Cách trả lời:** /guide/gia-kai-iphone-duo/ FAQ tự tính; chỉ nói số đã qua.
+
+## Cập nhật 30/11/2026 12:20 — box Pokémon mới giảm sau khi ra
+- **Số thật (site/data 11:41):** ハドウシーカー 7.100 (27/11) → 6.800 → 6.400; 30th CELEBRATION 16.500 (25/11) → 16.000 → 15.000.
+- **Bối cảnh:** đợt bốc thăm bán lại ハドウシーカー mở 29–30/11 (GEO tới 3/12, ドラゴンスター tới 2/12 — theo bài X tổng hợp). Trong nhóm 32K có bài than giá kai "sập".
+- **Cách trả lời:** nêu giá đã qua + giờ, trang /guide/pokeca-box-kaitori/ và /guide/lich-san-hang/; không dự đoán, không khuyên ôm/xả.
