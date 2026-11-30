@@ -961,6 +961,44 @@ Tiệm ghi tên tiếng Nhật/Anh kèm màu, mỗi màu hoặc bản kit có th
                 "Giá thu mua máy ảnh Canon PowerShot mới (G7 X Mark III, bản 30th, V1, V10, SX740 HS…) ở các tiệm kaitori Nhật. Tự cập nhật mỗi giờ.",
                 "Giá PowerShot", "📷 Giá thu mua máy ảnh Canon PowerShot hôm nay", body_pws)
 
+    # AirPods (30/11: 29/11 AirPods Pro 3 được bấm sang tiệm 5 lần, 3 lượt xem trang; Black Friday có AirPods Pro 3; chưa có trang VI)
+    aps = sorted([i for i in items.get("audio", []) if "airpods" in i["name"].lower() and i["n_shops"] >= 2],
+                 key=lambda i: (-i["n_shops"], -i["best"]))
+    if aps:
+        p_rows = []
+        for it in aps[:20]:
+            ps = sorted([kv for kv in it["prices"].items() if kv[1] and kv[1].get("price")], key=lambda kv: -kv[1]["price"])
+            if not ps:
+                continue
+            link = f'<a href="/p/{it["_slug"]}/">{e(it["name"].strip())}</a>' if it.get("_slug") else e(it["name"].strip())
+            p_rows.append(f"<tr><td>{link}</td><td><b>{_yen(ps[0][1]['price'])}</b><br><small>{e(sname(ps[0][0]))}</small></td>"
+                          f"<td>{_yen(ps[-1][1]['price'])}</td><td>{it['n_shops']}</td></tr>")
+        top = aps[0]
+        pro3 = next((i for i in aps if "pro 3" in i["name"].lower()), None)
+        pro3_txt = (f"Lúc {upd} JST AirPods Pro 3 cao nhất {_yen(pro3['best'])} ({sname(pro3['best_shop'])}), {pro3['n_shops']} tiệm có giá."
+                    if pro3 else "Hiện chưa đủ tiệm báo giá AirPods Pro 3; gõ 'airpods pro 3' vào ô tìm để xem.")
+        body_aps = f"""
+<p class="upd">Giá cập nhật: {upd} JST (tự động mỗi giờ)</p>
+<p>Giá thu mua <b>AirPods mới chưa mở</b> ở các tiệm kaitori Nhật: AirPods Pro 3, Pro 2 (USB-C), AirPods 4 / 5, AirPods Max…
+Tiệm ghi theo <b>mã máy</b> in trên hộp (vd MFHP4J/A = AirPods Pro 3); cùng tên nhưng khác mã có thể khác giá. Bảng xếp theo số tiệm có giá.</p>
+<h2>Giá AirPods từng mẫu</h2>
+<div class="tw"><table class="pt"><thead><tr><th>Tên tiệm ghi</th><th>Cao nhất</th><th>Thấp nhất</th><th>Số tiệm</th></tr></thead><tbody>{''.join(p_rows)}</tbody></table></div>
+<h2>Điều kiện thu mua cần biết</h2>
+<ul class="tips">
+<li><b>Mới chưa mở (未開封)</b> mới được giá như bảng; đã mở hộp hoặc đã ghép nối thì thấp hơn hoặc tiệm báo giá riêng.</li>
+<li><b>Xem mã trên hộp:</b> mã kết thúc J/A là hàng Nhật; ZA/A là hàng HK/quốc tế, có tiệm ghi giá riêng.</li>
+<li><b>Mua sale rồi bán lại:</b> giá kai thường thấp hơn giá bán lẻ; xem giá ngay trước khi mua, chưa tính phí đi lại/gửi hàng.</li>
+</ul>
+<p class="cta"><a href="/vi/?q=airpods">Xem giá AirPods ở tất cả tiệm →</a></p>
+{FB}
+{vi_faq([("AirPods Pro 3 bán kai được bao nhiêu?", pro3_txt),
+         ("AirPods mẫu nào nhiều tiệm thu nhất?", f"{top['name'].strip()}: {top['n_shops']} tiệm có giá, cao nhất {_yen(top['best'])} ({sname(top['best_shop'])})."),
+         ("Gõ tìm AirPods thế nào?", "Gõ 'airpods pro 3', 'airpods 4', 'airpods max' hoặc mã máy (MFHP4J/A…) vào ô tìm trên web; hoặc quét mã vạch trên hộp.")])}
+<p class="small">Giá là giá công khai trên web các tiệm cho hàng mới chưa mở; giá thực tế có thể khác. Không phải lời khuyên mua bán hay đầu tư.</p>"""
+        vi_page("/guide/gia-kai-airpods/", "Giá kai AirPods Pro 3, AirPods 4, Max hôm nay ở các tiệm Nhật | Kaitori Price",
+                "Giá thu mua AirPods mới (AirPods Pro 3, Pro 2 USB-C, AirPods 4/5, AirPods Max) ở các tiệm kaitori Nhật theo từng mã máy. Tự cập nhật mỗi giờ.",
+                "Giá AirPods", "🎧 Giá thu mua AirPods hôm nay", body_aps)
+
     # box thẻ One Piece (25/11: người dùng tìm "op13", "op-13" ×3 ngày 24/11; chưa có trang VI). Chỉ món ≥3 tiệm để tránh số lạ (carton, 1 tiệm)
     import re as _re
     def _opcode(n):
@@ -1163,6 +1201,7 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
                                    card("/guide/gia-kai-galaxy-a25/", "📱", "Giá thu mua Galaxy A25 hôm nay", "Từng mã máy (SC-53F, SCG33, SM-A253…) → giá từng tiệm"),
                                    card("/guide/gia-kai-instax-cheki/", "📸", "Giá thu mua チェキ (instax) hôm nay", "mini Evo, mini 99, WIDE… từng màu → giá từng tiệm"),
                                    card("/guide/gia-kai-may-anh-powershot/", "📷", "Giá thu mua máy ảnh Canon PowerShot hôm nay", "G7 X Mark III, bản 30th, V1 → giá từng tiệm"),
+                                   card("/guide/gia-kai-airpods/", "🎧", "Giá thu mua AirPods hôm nay", "AirPods Pro 3, AirPods 4/5, Max → giá từng tiệm theo mã máy"),
                                    card("/guide/gia-kai-box-one-piece/", "🏴‍☠️", "Giá thu mua box thẻ One Piece hôm nay", "OP-xx, EB-xx, PRB từng set → giá từng tiệm"),
                                    card("/guide/tiem-kaitori/", "📍", "Danh sách tiệm kaitori (Tokyo, Osaka, Nagoya)",
                                          "Địa chỉ, giờ mở cửa, ga gần nhất, link bản đồ của các tiệm web đang so giá")]

@@ -328,3 +328,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **FB Thảo Diệp (ngày 3):** 5/5 bình luận không link (32K ×2, 53K ×3); không cảnh báo.
 - **Lịch tự động:** lịch lặp hết hạn sau 7 ngày: kiểm tra mỗi giờ (25/11 23:22), radar thị trường và CEO sáng (26/11) đã hết — chờ user bảo tạo lại.
 - **Chờ user:** (1) tạo lại các lịch đã hết hạn; (2) Search Console (hẹn 25/11, chưa xem được); (3) Yahoo Client ID / 楽天 App ID cho bot PS5 Pro; (4) A8 楽天/UQ; (5) kênh LINE OpenChat / Telegram giá — chỉ đề xuất.
+
+### 30/11/2026 (web; FB "Thảo Diệp" xong tuần khởi động; lịch CEO chạy lại sau 27–29/11 hết hạn)
+- **Cloudflare 3 ngày qua:** 27/11 72 lượt truy cập / 167 lượt xem · 28/11 66/126 · **29/11 (CN) 25/45**. Nguồn 29/11: gõ thẳng/Zalo/LINE 21, Yahoo検索 4, Facebook 0, Google 0. Path: / 15, /c/card/ 9, /vi/ 9, /c/phone/ 5, AirPods Pro 3 3.
+  - Đợt tăng 25–28/11 là khách không nguồn vào trang chủ JP (/ 114 lượt 27/11 → 57 → 15). 29/11 rơi mạnh; chưa rõ CN hay hết đợt chia sẻ → xem lại 01/12.
+  - events_report 29/11: 27 máy (mới 19, quay lại 8 = 29%, thấp hơn 42–51% tuần trước). Vào từ link 14 (18PM 5, trang chủ 4, Duo 3). **Bấm sang tiệm 7**: ゲストモバイル 5 (AirPods Pro 3 ×4, 14 Pro), 森森 2 (AirPods Pro 3, PS5 Pro). Không có lượt tìm. Dải "lần trước bạn xem": hiện 17, bấm 0.
+- **FB Thảo Diệp 29/11:** 5/5 không link (53K ×2, 32K ×2, 85K 1); cả tuần 23–29/11 không checkpoint/cảnh báo. Từ 30/11: ≤2/lượt, ~nửa có link (chưa có trả lời user về phương án thận trọng).
+- **Trend (có nguồn):** không có tin 24h mới về giá kai iPhone; Switch 2/PS5 không giảm giá thân máy dịp BF ở Nhật (selectra); AirPods Pro 3 Amazon US 179$ (MacRumors 16/11). Bốc thăm mới đã thêm sáng nay: GEO ハドウシーカー/30th tới 3/12, ドラゴンスター tới 2/12, エディオン 福袋 ポケカ tới 20/12. Radar: Apple CN/HK giữ giá, HKD 20,38円; kai Duo 512 393k (−2k), 18PM 256 227k.
+- **Đã làm:** (1) tạo lại 6 lịch web hết hạn (gia hạn kế 06/12); (2) **trang VI mới /guide/gia-kai-airpods/** (20 mẫu theo mã máy, AirPods Pro 3 32.600円 ゲストモバイル, FAQ; thẻ trong mục Hướng dẫn) — lý do: AirPods Pro 3 là món được bấm sang tiệm nhiều nhất 29/11 + đang Black Friday; sitemap 585.
+- **Chờ user:** (1) phương án link bình luận từ 30/11 (mặc định ~nửa có link); (2) Search Console; (3) Yahoo Client ID / 楽天 App ID; (4) A8 楽天/UQ; (5) kênh LINE OpenChat / Telegram giá — chỉ đề xuất.
