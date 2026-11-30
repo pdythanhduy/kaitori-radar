@@ -573,7 +573,9 @@
         // 23/11: "ちぇき" (gõ hiragana) không ra; tên trên web là チェキ
         .replace(/ちぇき/g, "チェキ")
         // 25/11: bộ gõ Telex lọt dấu khi gõ "powershot" ("poư", "poơers"); "psv1" = PowerShot V1
-        .replace(/oơ/g, "ow").replace(/ơ/g, "ow").replace(/ư/g, "w").replace(/^ps(?=v\d)/, "powershot");
+        .replace(/oơ/g, "ow").replace(/ơ/g, "ow").replace(/ư/g, "w").replace(/^ps(?=v\d)/, "powershot")
+        // 30/11: "ベブレド" (gõ tắt) không ra; tên trên web là ベイブレード
+        .replace(/ベ[イー]?ブレ[ーイ]?ド|beyblade|ベイブ(?!レ)/g, "ベイブレード");
       const q0 = st.q.normalize("NFKC").toLowerCase();
       const q = nq(q0.replace(/\s/g, ""));
       // 15/11: "ipad pro m4" không ra vì tên là "iPad Pro 13インチ M4…" → cả cụm không thấy thì tìm theo từng từ (đủ mọi từ)
