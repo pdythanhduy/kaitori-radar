@@ -1,21 +1,23 @@
-# Trend nóng hôm nay (lịch săn trend ghi; bình luận Thảo Diệp đọc để chọn góc)
+# Trend — quét 30/11/2026 18:20 JST
 
-**Quét lúc 30/11 12:20 JST** (giá site/data 11:41). Không mở nhóm FB; cộng đồng lấy từ fb_warmup.md.
+## ⚡ Giá đổi mạnh (giá web tiệm cao nhất, so 29/11)
+- 30th CELEBRATION FUTURISTIC BOX: 45.000 → 37.000 (−18%, モバイル一番 dẫn; 1丁目 36.000, 当番 34.500, ルデヤ/森森 30.000). 7 ngày trước 44.000.
+- 【M2】インフェルノX: 15.500 → 14.000 (−10%; 森森/当番/ルデヤ 14.000).
+- 【M7】ハドウシーカー: 6.800 → 6.200 (−9%; 当番 dẫn; 1丁目 5.900). Đầu tuần 27/11 là 7.100.
+- Box 30th thường: 16.000 → 15.000 (−6%, sáng nay đã thấy); 7 ngày trước 18.000.
+- メガドリームex 10.600 → 10.000 (−6%); メガブレイブ PC set 14.400 → 13.000 (−10%).
+- iPhone / Duo: phẳng cả ngày (18PM 256 22.7万, Duo 256 35.4万 森森/ルデヤ). Switch 2 / PS5: không đổi ≥2%.
+- profit.json: chg = 0, không có dữ liệu đổi dấu.
 
-## ⚡ Giá đổi (so 29/11)
-- **Box Pokémon giảm:** 30th CELEBRATION 16.000 → **15.000** (−6%, cao nhất モバイル一番/森森/ホムラ/ケータイゴッド 15k; 25/11 còn 16.500). ハドウシーカー 6.800 → **6.400** (−6%, 1丁目; 27/11 lúc mới ra 7.100).
-- iPhone/Duo đứng giá: Duo 256 354k, Duo 512 393k, 18PM 256 227k (đỏ 森森/ルデヤ/1丁目; xanh ルデヤ 225,5k, 森森 225k), 18 Pro 256 209,5k, 17 256 143,7k.
-- Switch 2 日本語 54.750, PS5 Pro 230k — không đổi.
-
-## 🗣 Đang hỏi nhiều (bài Thảo Diệp gặp 29–30/11)
-1. Bán 18PM 256 đỏ/xanh, người bán mong 23m–23m5 → tiệm 22m55–22m7; người mua trong nhóm trả 22m6, đòi "cắt lỗ".
-2. Bài than "các tổng thu kai −2 −3 giờ giá kai sập lại muốn bán bằng kai" (32K 30/11) → tâm lý lo giá xuống.
-3. Hàng ngoài iPhone: moto g37j chưa bóc, Duo 512 trắng.
+## 🗣 Đang hỏi nhiều (Thảo Diệp gặp hôm nay, 53K/32K)
+- Bán 18PM 256 đỏ/xanh/trắng, mong 22.5–23.5 → tiệm 22.3–22.7 (trắng/đen bị trừ màu).
+- Duo 256 đen: người mua trả 35 man, tiệm 35.4.
+- Hỏi tiệm thu giá cao ở Kansai (Shiga/Kyoto/Osaka) — web chưa có thông tin tiệm Kansai.
 
 ## 📰 Tin
-- Bốc thăm bán lại ハドウシーカー đang mở: GEO 30/11 11:00 → 3/12 17:59, ドラゴンスター → 2/12 (đã có trên /guide/lich-san-hang/). Hàng ra thêm có thể là lý do giá box đang xuống (chưa có nguồn khẳng định).
-- PRICE BASE (11/2026): 18PM 256 thu 187k — thấp hơn mức 227k web tiệm mình theo dõi (mỗi nơi tính khác).
+- Không thấy tin mới 24–48h về giá/再販 Pokémon có nguồn rõ (WebSearch 18:20). Lottery đang mở: GEO / ドラゴンスター ハドウシーカー, EDION 福袋 (radar/events.json).
 
-## 🎯 Góc đề xuất (Thảo Diệp; từ 30/11 ~nửa có link, không link ở 85K)
-- Ai hỏi giá box ハドウシーカー/30th: nêu số hôm nay + "hôm qua còn 6m8 / 1m6" — chỉ số đã qua, không đoán đáy.
-- Người bán 18PM mong 23m+: nêu giá tiệm theo màu (đỏ 22m7, xanh 22m55, trắng/bạc 22m3–22m4) + giờ.
+## 🎯 Góc đề xuất cho bình luận Thảo Diệp
+- Ai bán box Pokémon: nhắc giá tiệm hôm nay đang xuống (30th 15.000, ハドウシーカー ~6.000–6.200), ghi giờ, KHÔNG dự đoán.
+- 18PM màu trắng/đen: nhắc trừ màu ~3.000–4.000円 so với đỏ.
+- Duo đen: 35.4 ở 森森/ルデヤ; người mua trả 35 là sát giá tiệm.

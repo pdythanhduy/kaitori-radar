@@ -105,3 +105,7 @@ Tài liệu cho đội CEO và các lịch săn trend: người bán đang lo g�
 - **Số thật (site/data 11:41):** ハドウシーカー 7.100 (27/11) → 6.800 → 6.400; 30th CELEBRATION 16.500 (25/11) → 16.000 → 15.000.
 - **Bối cảnh:** đợt bốc thăm bán lại ハドウシーカー mở 29–30/11 (GEO tới 3/12, ドラゴンスター tới 2/12 — theo bài X tổng hợp). Trong nhóm 32K có bài than giá kai "sập".
 - **Cách trả lời:** nêu giá đã qua + giờ, trang /guide/pokeca-box-kaitori/ và /guide/lich-san-hang/; không dự đoán, không khuyên ôm/xả.
+
+## 30/11 18:20 — Box Pokémon giảm tiếp trong ngày
+- FUTURISTIC BOX 45.000 → 37.000 (−18%), インフェルノX −10%, ハドウシーカー −9%, 30th −6% (giá web tiệm, site/data/cat/card.json so hist/card.json).
+- Trùng thời điểm nhiều đợt bốc thăm bán ハドウシーカー/30th (GEO 30/11–3/12, ドラゴンスター 29/11–2/12) — CHƯA xác nhận quan hệ nhân quả. Không thấy tin báo chí 24–48h.
