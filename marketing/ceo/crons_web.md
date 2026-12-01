@@ -30,3 +30,8 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 
 ## 01/12 — user DỪNG bình luận FB ("dừng comment đi vì bị chửi")
 - Đã xoá: FB bình luận Thảo Diệp (e45c9325) và FB xin vào nhóm (a90af724). KHÔNG tạo lại khi gia hạn 06/12 (7db1f662). Không mở Facebook trong bất kỳ lịch nào cho tới khi user bảo.
+
+## 01/12 23:15 — bot báo hàng (user yêu cầu, user tự mua)
+- radar/stock_watch.py --loop (nền, mỗi 3 phút): 価格.com PS5 Pro ≤160k, gamenv Yodobashi (chỉ tin Kansai), 楽天ブックス box Pokémon. Chỉ đọc, không lách chặn (Yodobashi/Bic/Joshin chặn → không đọc thẳng).
+- cron e9f43d95 · 4,19,34,49 9-21 · X Osaka PS5 Pro (Chrome 5dba7d37, chỉ đọc) → Telegram. Seen: marketing/ceo/x_osaka_seen.txt.
+- Khi gia hạn 06/12: tạo lại cron này + chạy lại stock_watch --loop.
