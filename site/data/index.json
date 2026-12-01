@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01 13:11",
+ "updated": "2026-12-01 13:42",
  "shops": {
   "morimori": {
    "name": "森森買取",
@@ -50,7 +50,7 @@
  "cats": {
   "phone": {
    "label": "スマホ",
-   "count": 1318,
+   "count": 1319,
    "multi": 512
   },
   "tablet": {
@@ -104,7 +104,7 @@
    "multi": 3
   }
  },
- "total": 9055,
+ "total": 9056,
  "status": {
   "mobile_ichiban:2": {
    "ok": true,
@@ -217,44 +217,44 @@
    "ts": "2026-12-01 10:53"
   },
   "mobile_ichiban:1": {
-   "ok": true,
-   "n": 10,
-   "ts": "2026-12-01 13:11"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='www.mobile-ichiban.com', port=443): Max retries exceeded with url: /Prod/1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mobile-ichiban.com', port=443) at 0x7892a",
+   "ts": "2026-12-01 13:41"
   },
   "mobile_ichiban:3": {
-   "ok": true,
-   "n": 20,
-   "ts": "2026-12-01 13:11"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='www.mobile-ichiban.com', port=443): Max retries exceeded with url: /Prod/3 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.mobile-ichiban.com', port=443) at 0x7892a",
+   "ts": "2026-12-01 13:41"
   },
   "homura:box": {
    "ok": true,
    "n": 69,
-   "ts": "2026-12-01 13:11"
+   "ts": "2026-12-01 13:42"
   },
   "morimori:0301": {
    "ok": true,
    "n": 211,
-   "ts": "2026-12-01 13:07"
+   "ts": "2026-12-01 13:37"
   },
   "morimori:0101": {
    "ok": true,
    "n": 123,
-   "ts": "2026-12-01 13:07"
+   "ts": "2026-12-01 13:37"
   },
   "morimori:0104": {
    "ok": true,
    "n": 74,
-   "ts": "2026-12-01 13:08"
+   "ts": "2026-12-01 13:38"
   },
   "morimori:2401010": {
    "ok": true,
    "n": 7,
-   "ts": "2026-12-01 13:08"
+   "ts": "2026-12-01 13:38"
   },
   "morimori:2401001": {
    "ok": true,
    "n": 27,
-   "ts": "2026-12-01 13:08"
+   "ts": "2026-12-01 13:38"
   },
   "rudeya:full": {
    "ok": true,
@@ -264,7 +264,7 @@
   "rudeya:hot": {
    "ok": true,
    "n": 301,
-   "ts": "2026-12-01 13:08"
+   "ts": "2026-12-01 13:38"
   },
   "panda:full": {
    "ok": true,
@@ -289,27 +289,27 @@
   "panda:hot": {
    "ok": true,
    "n": 339,
-   "ts": "2026-12-01 13:08"
+   "ts": "2026-12-01 13:38"
   },
   "guestmobile:hot": {
    "ok": true,
    "n": 143,
-   "ts": "2026-12-01 13:10"
+   "ts": "2026-12-01 13:40"
   },
   "toban:hot": {
    "ok": true,
    "n": 1165,
-   "ts": "2026-12-01 13:10"
+   "ts": "2026-12-01 13:40"
   },
   "keitaigod:hot": {
    "ok": true,
    "n": 297,
-   "ts": "2026-12-01 13:10"
+   "ts": "2026-12-01 13:40"
   },
   "ichome:hot": {
    "ok": true,
    "n": 383,
-   "ts": "2026-12-01 13:11"
+   "ts": "2026-12-01 13:42"
   },
   "ichome:full": {
    "ok": true,
