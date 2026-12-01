@@ -306,3 +306,25 @@ Dùng để: đếm số bình luận/ngày (tối đa 8), giãn cách giữa c�
 2026-11-15 | 20:23 | 53K | posts/1614086543367290 | [ngắn] cần mua 18PM trắng/xanh 256 Osaka (15 cmt) → xanh 229k, bạc 226k, rao 23 hơn tiệm 1–4k + /guide/gia-kai-iphone-18-pro-max/
 2026-11-15 | 20:53 | 32K | posts/1461274312644728 | [ngắn] cần 18PM trắng 512 → bạc 512 258k, đỏ/xanh 262k, app 274.8 + mời nhóm + /vi/?q=18 pro max 512
 2026-11-15 | 21:16 | Pokémon 96K (pokemonae) | posts/1760564678375157 | pokemon-daily 15/11 (hộp bom Deck MEGA) + link /guide/gia-kai-pokemon-box/
+2026-11-23 | 11:38 | 32K (807826924656140) – Thảo Diệp | permalink/1468896795215813 | Duo trắng 256/512 giá kai, không link
+2026-11-23 | 14:39 | 85K – Thảo Diệp | bài ẩn danh trade 17prm→18prm (14:24) | giá kai 18PM xanh / 17PM trắng, không link, chờ duyệt
+2026-11-28 | 11:39 | 32K (807826924656140) · Thảo Diệp | posts/1474155141356645 | 18PM 256 xanh/trắng giá kai, không link
+2026-11-28 | 14:38 | 53K (713324666776820) · Thảo Diệp | posts/1627508168691794 | 18 Pro 256 xanh giá kai, không link
+2026-11-28 | 17:39 | 32K (807826924656140) · Thảo Diệp | posts/1474439381328221 | 18PM 256 đỏ giá kai, không link
+2026-11-28 | 20:38 | 53K (713324666776820) · Thảo Diệp | posts/1627802231995721 | 18PM 256 trắng/bạc giá kai, không link
+2026-11-28 | 22:39 | 32K · Thảo Diệp | posts/1474488794656613 | Duo 256 trắng: 森森/ルデヤ 35m2, nightsky 35m4 (22h) · 5/5
+2026-11-29 | 11:39 | 53K · Thảo Diệp | posts/1628492598593351 | 18PM 256 đỏ 22m8 + bạc 22m4 = 45m2 vs hỏi 45m6 (11h) · 1/5
+2026-11-29 | 14:38 | 32K · Thảo Diệp | posts/1475322557906570 | 18PM 256 đỏ hỏi 22m7 = giá tiệm 森森/ルデヤ/1丁目 22m7 (14h) · 2/5
+2026-11-29 | 17:39 | 85K · Thảo Diệp | posts/1760787125019389 | moto g37j chưa bóc: ゲストモバイル 22k5, 1丁目 21k5 · không link · 3/5
+2026-11-29 | 20:38 | 53K · Thảo Diệp | posts/1628871125222165 | Duo 512 trắng: 1丁目/モバイル一番 39m3, 森森 39m1 · không link · 4/5
+2026-11-29 | 22:38 | 32K · Thảo Diệp | posts/1475620391210120 | 18PM 256 đỏ: 森森/ルデヤ/1丁目 22m7 · không link · 5/5
+2026-11-30 | 11:40 | 53K · Thảo Diệp | posts/1629625255146752 | 18PM 256 xanh: ルデヤ 22m55, 森森 22m5 · CÓ LINK · 1/10
+2026-11-30 | 11:40 | 32K · Thảo Diệp | posts/1476255664479926 | 18PM 256 đỏ: 森森/ルデヤ/1丁目 22m7 · không link · 2/10
+2026-11-30 | 14:40 | 53K · Thảo Diệp | posts/1629754448467166 | 18PM 256: 森森/ルデヤ/1丁目 22m7 (hỏi tiệm Kansai) · CÓ LINK · 3/10
+2026-11-30 | 14:40 | 32K · Thảo Diệp | posts/1476397721132387 | 18PM 256 trắng: ルデヤ/森森/1丁目 22m3 · không link · 4/10
+2026-11-30 | 17:39 | 53K · Thảo Diệp | posts/1629881838454427 | Duo 256 đen 35m4 + 18PM đỏ 22m7 (森森/ルデヤ) · CÓ LINK · 5/10
+2026-11-30 | 17:39 | 53K · Thảo Diệp | posts/1629883198454291 | 18PM 256 đỏ: 森森/ルデヤ/1丁目 22m7 · không link · 6/10
+2026-11-30 | 20:39 | 32K · Thảo Diệp | posts/1476647554440737 | 18PM 256 đỏ: 森森/ルデヤ/1丁目 22m7 · CÓ LINK · 7/10
+2026-11-30 | 20:39 | 32K · Thảo Diệp | posts/1476621721109987 | 18PM 256 trắng: 森森/ルデヤ 22m3 · không link · 8/10
+2026-11-30 | 22:39 | 53K · Thảo Diệp | ẩn danh StylishRabbit4457 | 18PM 256 đỏ: 森森/ルデヤ/1丁目 22m7 · CÓ LINK · 9/10
+2026-11-30 | 22:39 | 53K · Thảo Diệp | ẩn danh SereneParsnip3148 | 18PM 256 đỏ: 22m7 · không link · 10/10
