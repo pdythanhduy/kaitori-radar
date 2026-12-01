@@ -79,6 +79,23 @@ def rakuten_pokemon() -> list[dict]:
     return out
 
 
+# gamenv.net: người dùng báo tiệm đang bán (Yodobashi chặn script nên đọc gián tiếp qua đây)
+GAMENV = [("PS5 Pro ヨドバシ", "https://gamenv.net/ps5_yodobashi/"), ("PS5 Pro 販売", "https://gamenv.net/ps5pro_hanbai/")]
+TS = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日 (\d{1,2}):(\d{2})")
+
+
+def gamenv(url: str) -> list[dict]:
+    txt = page_text(url)
+    ms = list(TS.finditer(txt))
+    out = []
+    for k, m in enumerate(ms):
+        body = txt[m.end(): ms[k + 1].start() if k + 1 < len(ms) else m.end() + 300]
+        body = re.split(r" 返信", body)[0].strip()[:200]
+        when = datetime(int(m[1]), int(m[2]), int(m[3]), int(m[4]), int(m[5]), tzinfo=JST)
+        out.append({"when": when, "text": body, "id": f"{m[0]}|{body[:40]}"})
+    return out
+
+
 def kai_best(match: str, cat: str = "game") -> int | None:
     try:
         p = Path(__file__).resolve().parent.parent / "site" / "data" / "cat" / f"{cat}.json"
@@ -115,6 +132,21 @@ def run_once(alert: bool) -> None:
             notify(f"🚨 CÓ HÀNG GIÁ GẦN GỐC: {t['name']}\n{low:,}円 ở {r['shop'] or '?'} (giá gốc {t['retail']:,}){kai_s}\n"
                    f"👉 {t['url']}\n(bot chỉ báo — tự kiểm tra tiệm & tự mua)")
         state[t["name"]] = {"low": low, "shop": r["shop"], "ts": now}
+    # gamenv: tin người dùng báo đang bán, mới trong 6 giờ, chưa báo
+    seen = set(state.get("gamenv_seen", []))
+    for label, url in GAMENV:
+        try:
+            cs = gamenv(url)
+            fresh = [c for c in cs if datetime.now(JST) - c["when"] < timedelta(hours=6)
+                     and re.search(r"販売|入荷|在庫|あり|売って|並", c["text"]) and c["id"] not in seen]
+            print(f"{now} gamenv {label}: {len(cs)} tin, mới {len(fresh)}")
+            for c in fresh:
+                if alert:
+                    notify(f"🚨 {label}: {c['when']:%m/%d %H:%M} người dùng báo:\n「{c['text'][:150]}」\n👉 {url}\n(tin cộng đồng, chưa xác minh — tự kiểm tra)")
+                seen.add(c["id"])
+        except Exception as ex:
+            print(f"{now} gamenv {label}: lỗi {str(ex)[:80]} (bỏ qua)")
+    state["gamenv_seen"] = sorted(seen)[-300:]
     # box Pokémon trên 楽天ブックス: báo khi món chuyển sang bán được
     try:
         rb = rakuten_pokemon()
