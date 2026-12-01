@@ -2,18 +2,6 @@
  "_note": "Lịch phát hành / bốc thăm / bán online (Pokémon, iPhone, máy game). Mỗi mục phải có nguồn. Cron tin hot buổi sáng thêm/sửa mục đã kiểm chứng. date/end: YYYY-MM-DD (JST). match: chuỗi để tìm giá kai trong data (tuỳ chọn).",
  "events": [
   {
-   "date": "2026-11-17",
-   "end": "2026-11-24",
-   "kind": "lottery",
-   "title": "Pokémon Center Online: đợt bốc thăm bổ sung (追加抽選)",
-   "title_ja": "ポケモンセンターオンライン 追加抽選",
-   "where": "Pokémon Center Online",
-   "note": "Nhận đơn 11/17 15:00 → 11/24 16:59, gửi hàng 12/1–12/18. Sản phẩm cụ thể xem trên trang chính thức.",
-   "src": "https://nyuka-now.com/archives/2459",
-   "match": "",
-   "confirmed": true
-  },
-  {
    "date": "2026-11-27",
    "kind": "release",
    "title": "Phát hành gói mở rộng ハドウシーカー (M7)",
