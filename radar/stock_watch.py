@@ -80,7 +80,9 @@ def rakuten_pokemon() -> list[dict]:
 
 
 # gamenv.net: người dùng báo tiệm đang bán (Yodobashi chặn script nên đọc gián tiếp qua đây)
-GAMENV = [("PS5 Pro ヨドバシ", "https://gamenv.net/ps5_yodobashi/"), ("PS5 Pro 販売", "https://gamenv.net/ps5pro_hanbai/")]
+GAMENV = [("PS5 Pro ヨドバシ", "https://gamenv.net/ps5_yodobashi/"), ("PS5 Pro 販売", "https://gamenv.net/ps5pro_hanbai/"),
+          ("PS5 エディオン", "https://gamenv.net/edion_ps5/"), ("PS5 ノジマ", "https://gamenv.net/nojima_ps5/"),
+          ("PS5 ヤマダ", "https://gamenv.net/yamada_ps5/")]  # EDION/ノジマ chặn script (01/12) → đọc qua gamenv
 # 01/12: user ở Osaka → chỉ báo tin có nhắc khu vực Kansai
 OSAKA = r"梅田|大阪|なんば|難波|京都|神戸|三宮|関西|阪|堺|天王寺|あべの|吹田|豊中|枚方|高槻|茨木|守口|門真|東大阪|尼崎|西宮|伊丹|千里|競馬場"
 TS = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日 (\d{1,2}):(\d{2})")
