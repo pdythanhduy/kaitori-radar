@@ -1,35 +1,10 @@
 {
- "updated": "2026-12-01 08:46",
+ "updated": "2026-12-01 10:11",
  "sources": {
   "pokemon_center": "ok",
   "one_piece": "ok"
  },
  "events": [
-  {
-   "kind": "lottery",
-   "cat": "pokemon",
-   "date": "2026-12-01",
-   "title": "Pokémon Center Online: ポケモンカードゲーム30周年記念商品の抽選販売について",
-   "where": "Pokémon Center Online (cần tài khoản)",
-   "src": "https://www.pokemoncenter-online.com/news/?id=20261127",
-   "confirmed": true,
-   "auto": true,
-   "note": "Phần lớn suất trúng dành cho người đã xác minh danh tính ở プレイヤーズクラブ (thẻ My Number); xem thời hạn trong tin chính thức",
-   "end": "2026-12-07",
-   "_src": "pokemon_center"
-  },
-  {
-   "kind": "lottery",
-   "cat": "pokemon",
-   "date": "2026-11-20",
-   "title": "Pokémon Center Online: ポケモンカードゲーム カードイラストフィギュアコレクション 30th CELEBRATIONの抽選販売について",
-   "where": "Pokémon Center Online (cần tài khoản)",
-   "src": "https://www.pokemoncenter-online.com/news/?id=20261120",
-   "confirmed": true,
-   "auto": true,
-   "note": "Ngày là ngày đăng tin; Phần lớn suất trúng dành cho người đã xác minh danh tính ở プレイヤーズクラブ (thẻ My Number); xem thời hạn trong tin chính thức",
-   "_src": "pokemon_center"
-  },
   {
    "kind": "release",
    "cat": "onepiece",
