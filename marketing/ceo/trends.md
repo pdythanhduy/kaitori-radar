@@ -1,23 +1,18 @@
-# Trend — quét 30/11/2026 18:20 JST
+# Trend — quét 01/12/2026 12:20 JST (site/data 12:11, so với hist/*.json)
 
-## ⚡ Giá đổi mạnh (giá web tiệm cao nhất, so 29/11)
-- 30th CELEBRATION FUTURISTIC BOX: 45.000 → 37.000 (−18%, モバイル一番 dẫn; 1丁目 36.000, 当番 34.500, ルデヤ/森森 30.000). 7 ngày trước 44.000.
-- 【M2】インフェルノX: 15.500 → 14.000 (−10%; 森森/当番/ルデヤ 14.000).
-- 【M7】ハドウシーカー: 6.800 → 6.200 (−9%; 当番 dẫn; 1丁目 5.900). Đầu tuần 27/11 là 7.100.
-- Box 30th thường: 16.000 → 15.000 (−6%, sáng nay đã thấy); 7 ngày trước 18.000.
-- メガドリームex 10.600 → 10.000 (−6%); メガブレイブ PC set 14.400 → 13.000 (−10%).
-- iPhone / Duo: phẳng cả ngày (18PM 256 22.7万, Duo 256 35.4万 森森/ルデヤ). Switch 2 / PS5: không đổi ≥2%.
-- profit.json: chg = 0, không có dữ liệu đổi dấu.
+## ⚡ Giá đổi trong ngày (≥2% hoặc ≥3.000円, ≥3 tiệm)
+- iPhone 18 / Duo / 17: **không đổi** so với hôm qua. Duo 256 354k · 512 393k · 18PM 256 227k · 18 Pro 256 209,5k.
+- Lời/lỗ so với giá Apple: không mẫu nào đổi dấu. Còn lời: 17 Pro 256 (+2,2k), 17PM 256 (+0,2k). Toàn bộ Duo và 18 Pro/PM đang lỗ (−4,8k … −59,8k).
+- Box Pokémon tiếp tục giảm nhẹ: ハドウシーカー 6.200 → 6.000 (7 ngày 7.100), スペシャルBOXトウホク 10.000 → 8.000, ロケット団の栄光 19.500 → 19.000 (7 ngày 22.000), 30th デッキ エーフィ・ブラッキー 10.000 → 9.000.
+- Đứng giá sau đợt giảm 30/11: FUTURISTIC 37.000, インフェルノX 14.000, ニンジャスピナー 7.000, メガブレイブ 7.000.
+- PowerShot G7 X III 30th 193k → 188k (ルデヤ). Tay cầm PS5 GTA VI 15.050 → 15.500.
 
-## 🗣 Đang hỏi nhiều (Thảo Diệp gặp hôm nay, 53K/32K)
-- Bán 18PM 256 đỏ/xanh/trắng, mong 22.5–23.5 → tiệm 22.3–22.7 (trắng/đen bị trừ màu).
-- Duo 256 đen: người mua trả 35 man, tiệm 35.4.
-- Hỏi tiệm thu giá cao ở Kansai (Shiga/Kyoto/Osaka) — web chưa có thông tin tiệm Kansai.
+## 🗣 Cộng đồng
+- Đã DỪNG bình luận FB từ 01/12 (user yêu cầu) → không có quan sát nhóm mới. Lần cuối (30/11): hỏi giá kai iPhone 16/17 cũ, than box Pokémon "sập".
 
 ## 📰 Tin
-- Không thấy tin mới 24–48h về giá/再販 Pokémon có nguồn rõ (WebSearch 18:20). Lottery đang mở: GEO / ドラゴンスター ハドウシーカー, EDION 福袋 (radar/events.json).
+- Không tìm thấy tin báo chí 24–48h về giá kai iPhone hoặc box Pokémon. Bài nền: altema.jp/pokemoncard/pokekaboomend (cung tăng, ít người mua đi bán lại → giá giảm; bài cũ).
 
-## 🎯 Góc đề xuất cho bình luận Thảo Diệp
-- Ai bán box Pokémon: nhắc giá tiệm hôm nay đang xuống (30th 15.000, ハドウシーカー ~6.000–6.200), ghi giờ, KHÔNG dự đoán.
-- 18PM màu trắng/đen: nhắc trừ màu ~3.000–4.000円 so với đỏ.
-- Duo đen: 35.4 ở 森森/ルデヤ; người mua trả 35 là sát giá tiệm.
+## 🎯 Góc đề xuất (chỉ dùng khi user cho bình luận lại)
+- Box Pokémon: nêu 7 ngày ハドウシーカー 7.100 → 6.000, ロケット団 22.000 → 19.000, kèm /guide/pokeca-box-kaitori/. Không dự đoán đáy.
+- iPhone: chỉ 17 Pro 256 / 17PM 256 còn cao hơn giá Apple; Duo/18 Pro đều thấp hơn.
