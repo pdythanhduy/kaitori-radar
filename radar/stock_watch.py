@@ -81,6 +81,8 @@ def rakuten_pokemon() -> list[dict]:
 
 # gamenv.net: người dùng báo tiệm đang bán (Yodobashi chặn script nên đọc gián tiếp qua đây)
 GAMENV = [("PS5 Pro ヨドバシ", "https://gamenv.net/ps5_yodobashi/"), ("PS5 Pro 販売", "https://gamenv.net/ps5pro_hanbai/")]
+# 01/12: user ở Osaka → chỉ báo tin có nhắc khu vực Kansai
+OSAKA = r"梅田|大阪|なんば|難波|京都|神戸|三宮|関西|阪|堺|天王寺|あべの|吹田|豊中|枚方|高槻|茨木|守口|門真|東大阪|尼崎|西宮|伊丹|千里|競馬場"
 TS = re.compile(r"(\d{4})年(\d{1,2})月(\d{1,2})日 (\d{1,2}):(\d{2})")
 
 
@@ -138,7 +140,8 @@ def run_once(alert: bool) -> None:
         try:
             cs = gamenv(url)
             fresh = [c for c in cs if datetime.now(JST) - c["when"] < timedelta(hours=6)
-                     and re.search(r"販売|入荷|在庫|あり|売って|並", c["text"]) and c["id"] not in seen]
+                     and re.search(r"販売|入荷|在庫|あり|売って|並", c["text"])
+                     and re.search(OSAKA, c["text"]) and c["id"] not in seen]
             print(f"{now} gamenv {label}: {len(cs)} tin, mới {len(fresh)}")
             for c in fresh:
                 if alert:
