@@ -109,3 +109,7 @@ Tài liệu cho đội CEO và các lịch săn trend: người bán đang lo g�
 ## 30/11 18:20 — Box Pokémon giảm tiếp trong ngày
 - FUTURISTIC BOX 45.000 → 37.000 (−18%), インフェルノX −10%, ハドウシーカー −9%, 30th −6% (giá web tiệm, site/data/cat/card.json so hist/card.json).
 - Trùng thời điểm nhiều đợt bốc thăm bán ハドウシーカー/30th (GEO 30/11–3/12, ドラゴンスター 29/11–2/12) — CHƯA xác nhận quan hệ nhân quả. Không thấy tin báo chí 24–48h.
+
+## 01/12 18:20 — Box Pokémon giảm tuần thứ 2
+- 151 BOX 46.500 (7 ngày trước) → 40.500, インフェルノX 16.400 → 13.000, ロケット団の栄光 22.000 → 19.000 (giá web tiệm, site/data/cat/card.json so hist). 30th pack box nhích lại 16.000.
+- Không có tin báo chí 24–48h giải thích (WebSearch 01/12). Chỉ nói số đã qua.
