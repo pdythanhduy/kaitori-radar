@@ -1,0 +1,127 @@
+"""Quét món MUA rẻ hơn giá kai (01/12/2026, user: "thấy gì bán có lời thì tìm hiểu scan gửi link cho tôi mua, học hỏi mỗi ngày").
+
+Cách làm: với mỗi món có mã máy (key "model:…") ở ≥3 tiệm kai, tìm trên 価格.com → "最安価格" (giá bán rẻ nhất
+đang đăng) so với giá kai cao nhất. Chênh ≥ max(3.000円, 5%) → đưa vào danh sách, gửi Telegram kèm link 価格.com.
+CHỈ ĐỌC trang công khai, chậm (2 giây/request), không đăng nhập/mua. Giá 価格.com có thể chưa gồm phí ship,
+tiệm có thể hết hàng → user tự kiểm tra trước khi mua.
+
+Chạy:  python -m radar.deal_scan            (quét + in + ghi marketing/ceo/deals.json)
+       python -m radar.deal_scan --send     (thêm: gửi Telegram top 10)
+       python -m radar.deal_scan --limit 40 (chỉ quét 40 món giá kai cao nhất)
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+import time
+import urllib.parse
+from datetime import datetime
+from pathlib import Path
+
+import requests
+
+from radar.stock_watch import JST, UA, page_text, notify
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = Path(__file__).parent / "deal_ids.json"     # mã máy → K-id 価格.com ("" = không tìm thấy)
+OUT = ROOT / "marketing" / "ceo" / "deals.json"
+SKIP_CATS = {"phone", "card"}                       # iPhone đã có bảng lời/lỗ theo giá Apple; thẻ không có trên 価格.com
+SHOP = {"toban": "当番", "rudeya": "ルデヤ", "keitaigod": "携帯ゴッド", "guestmobile": "ゲストモバイル", "panda": "パンダ",
+        "morimori": "森森", "ichome": "1丁目", "mobile_ichiban": "モバイル一番", "homura": "ホムラ"}
+
+
+def norm(s: str) -> str:
+    return re.sub(r"[\s\-/()（）]", "", s).upper()
+
+
+def candidates(limit: int) -> list[dict]:
+    out, seen = [], set()
+    for f in sorted((ROOT / "site" / "data" / "cat").glob("*.json")):
+        if f.stem in SKIP_CATS:
+            continue
+        j = json.loads(f.read_text(encoding="utf-8"))
+        for i in (j if isinstance(j, list) else j.get("items", [])):
+            k = i.get("key", "")
+            if not k.startswith("model:") or i.get("n_shops", 0) < 3 or i.get("best", 0) < 15000:
+                continue
+            model = k[6:]
+            base = re.sub(r"-(?:[A-Z]{1,3}|[A-Z]\d)$", "", model)   # bỏ hậu tố màu (WH-1000XM6-TM → WH-1000XM6)
+            model = base if len(norm(base)) >= 5 and not model.endswith("J/A") else model
+            if norm(model) in seen or len(norm(model)) < 5:
+                continue
+            seen.add(norm(model))
+            out.append({"model": model, "name": i["name"].strip(), "best": i["best"], "shop": i.get("best_shop"),
+                        "n": i["n_shops"], "cat": f.stem, "slug": i.get("_slug")})
+    return sorted(out, key=lambda x: -x["best"])[:limit]
+
+
+def kakaku_id(model: str) -> str:
+    u = "https://kakaku.com/search_results/" + urllib.parse.quote(model.encode("shift_jis", "ignore")) + "/"
+    s = requests.get(u, headers=UA, timeout=20).content.decode("shift_jis", "ignore")
+    m = re.search(r"imp: '[^']*?#(K\d{10})#", s) or re.search(r"kakaku\.com/item/(K\d{10})/", s.split("<body", 1)[-1])
+    return m[1] if m else ""
+
+
+def kakaku_low(kid: str, model: str) -> dict | None:
+    t = page_text(f"https://kakaku.com/item/{kid}/")
+    title = t[:200]
+    # đúng mã máy, có ranh giới 2 đầu (ILCE-1 ≠ ILCE-1M2, GFX100S ≠ KLP-FGFX100S)
+    pat = r"(?<![A-Z0-9])" + r"[\s\-]?".join(map(re.escape, re.sub(r"[\s\-]", "", model.upper()))) + r"(?![A-Z0-9])"
+    if not re.search(pat, title.upper()):
+        return None
+    m = re.search(r"最安価格\s*([\d,]+)\s*円", t)
+    if not m:
+        return None
+    s = re.search(r"\(最安\)\s*\S+\s*(在庫あり|在庫なし|お取り寄せ|\S+)\s*(?:店頭販売あり\s*)?(\S+)", t)
+    return {"low": int(m[1].replace(",", "")), "stock": s[1] if s else "?", "seller": s[2] if s else "?",
+            "title": re.sub(r"\s*価格比較.*", "", title).strip()[:80]}
+
+
+def main() -> None:
+    limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else 150
+    cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    deals, near, checked = [], [], 0
+    for c in candidates(limit):
+        try:
+            if c["model"] not in cache:
+                cache[c["model"]] = kakaku_id(c["model"])
+                time.sleep(2)
+            kid = cache[c["model"]]
+            if not kid:
+                continue
+            r = kakaku_low(kid, c["model"])
+            time.sleep(2)
+            checked += 1
+            if not r:
+                continue
+            gain = c["best"] - r["low"]
+            if r["low"] < 0.6 * c["best"]:          # giá rẻ vô lý (phụ kiện / sai máy / hàng cũ) → bỏ
+                continue
+            if gain > -0.03 * r["low"]:          # gần hoà vốn → ghi để theo dõi (CEO học)
+                near.append({"name": c["name"][:50], "low": r["low"], "best": c["best"], "gain": gain, "url": f"https://kakaku.com/item/{kid}/"})
+            if gain >= max(3000, 0.05 * r["low"]):
+                deals.append({**c, **r, "gain": gain, "pct": round(100 * gain / r["low"], 1),
+                              "url": f"https://kakaku.com/item/{kid}/"})
+                print(f"+{gain:,} ({deals[-1]['pct']}%) {c['name'][:40]} mua {r['low']:,} ({r['seller']}, {r['stock']}) → kai {c['best']:,}")
+        except Exception as ex:
+            print(f"lỗi {c['model']}: {str(ex)[:60]}")
+    CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    deals.sort(key=lambda d: -d["gain"])
+    now = datetime.now(JST).strftime("%Y-%m-%d %H:%M")
+    OUT.write_text(json.dumps({"updated": now, "checked": checked, "deals": deals,
+                               "near": sorted(near, key=lambda d: -d["gain"])[:30]}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"{now}: kiểm {checked} món, {len(deals)} món mua < kai")
+    if "--send" in sys.argv:
+        if not deals:
+            return
+        lines = [f"💰 <b>Mua rẻ hơn giá kai</b> ({now[5:]}, kiểm {checked} món trên 価格.com)"]
+        for d in deals[:10]:
+            lines.append(f"• {d['name'][:45]}: mua {d['low']:,}円 ({d['seller']}, {d['stock']}) → kai {d['best']:,}円 "
+                         f"({SHOP.get(d['shop'], d['shop'])}) = <b>+{d['gain']:,}</b> ({d['pct']}%)\n  {d['url']}")
+        lines.append("⚠️ Giá 価格.com có thể chưa gồm ship / hết hàng; kai là giá web tiệm cho hàng mới chưa mở — tự kiểm tra trước khi mua.")
+        notify("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()
