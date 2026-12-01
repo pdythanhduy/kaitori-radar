@@ -53,12 +53,38 @@ def check(t: dict) -> dict:
     return {"low": low, "shop": shop}
 
 
-def kai_best(match: str) -> int | None:
+RB_URL = ("https://books.rakuten.co.jp/search?sitem=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%89"
+          "%E3%82%B2%E3%83%BC%E3%83%A0%20%E6%8B%A1%E5%BC%B5%E3%83%91%E3%83%83%E3%82%AF&g=006&s=6")  # ポケモンカードゲーム 拡張パック, mới nhất
+BAD = ("できない", "切れ", "終了", "売り切れ")
+
+
+def rakuten_pokemon() -> list[dict]:
+    """楽天ブックス: box Pokémon (30 gói) + trạng thái. orderable=True khi có nút cho vào giỏ hoặc trạng thái bán được."""
+    r = requests.get(RB_URL, headers=UA, timeout=20)
+    r.raise_for_status()
+    out = []
+    for b in re.split(r"<h3", r.text)[1:]:
+        a = re.search(r'href="(https://books\.rakuten\.co\.jp/rb/\d+/)[^"]*"[^>]*>(.*?)</a>', b, re.S)
+        if not a:
+            continue
+        name = re.sub(r"<[^>]+>|\s+", " ", html.unescape(a[2])).strip()
+        if "ポケモンカード" not in name:
+            continue
+        st = re.search(r'item__stock"><i[^>]*></i><em>(.*?)</em>', b)
+        pr = re.search(r"item__price.*?<span>([\d,]+)</span>", b, re.S)
+        status = st[1].strip("* ") if st else ""
+        orderable = ("かごに入れる" in b) or bool(status and not any(x in status for x in BAD))
+        out.append({"url": a[1], "name": name, "status": status or "(không ghi)", "price": int(pr[1].replace(",", "")) if pr else None,
+                    "orderable": orderable})
+    return out
+
+
+def kai_best(match: str, cat: str = "game") -> int | None:
     try:
-        p = Path(__file__).resolve().parent.parent / "site" / "data" / "cat" / "game.json"
+        p = Path(__file__).resolve().parent.parent / "site" / "data" / "cat" / f"{cat}.json"
         j = json.loads(p.read_text(encoding="utf-8"))
         items = j if isinstance(j, list) else j.get("items", [])
-        hit = sorted([i for i in items if match in i["name"] and i.get("n_shops", 0) >= 2], key=lambda i: -i["best"])
+        hit = sorted([i for i in items if match and match in i["name"] and i.get("n_shops", 0) >= 2], key=lambda i: -i["best"])
         return hit[0]["best"] if hit else None
     except Exception:
         return None
@@ -89,6 +115,22 @@ def run_once(alert: bool) -> None:
             notify(f"🚨 CÓ HÀNG GIÁ GẦN GỐC: {t['name']}\n{low:,}円 ở {r['shop'] or '?'} (giá gốc {t['retail']:,}){kai_s}\n"
                    f"👉 {t['url']}\n(bot chỉ báo — tự kiểm tra tiệm & tự mua)")
         state[t["name"]] = {"low": low, "shop": r["shop"], "ts": now}
+    # box Pokémon trên 楽天ブックス: báo khi món chuyển sang bán được
+    try:
+        rb = rakuten_pokemon()
+        prev = state.get("rakuten_pokemon", {})
+        ok = [x for x in rb if x["orderable"]]
+        print(f"{now} 楽天ブックス Pokémon: {len(rb)} món, bán được {len(ok)}")
+        for x in ok:
+            if alert and not prev.get(x["url"]):
+                key = re.sub(r"【.*?】|\(.*?\)|ポケモンカードゲーム|スカーレット＆バイオレット|MEGA|拡張パック|強化|ハイクラスパック", " ", x["name"]).split()
+                kai = kai_best(key[0], "card") if key else None
+                kai_s = f" · kai box cao nhất {kai:,}円" if kai else ""
+                pr_s = f"{x['price']:,}円" if x["price"] else "?"
+                notify(f"🚨 楽天ブックス CÓ THỂ ĐẶT: {x['name'][:80]}\n{pr_s} · {x['status']}{kai_s}\n👉 {x['url']}\n(bot chỉ báo — tự kiểm tra & tự mua)")
+        state["rakuten_pokemon"] = {x["url"]: x["orderable"] for x in rb}
+    except Exception as ex:
+        print(f"{now} 楽天ブックス: lỗi {str(ex)[:80]} (bỏ qua)")
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
