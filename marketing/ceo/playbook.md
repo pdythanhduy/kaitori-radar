@@ -73,6 +73,10 @@ Năm 1997, Kakaku.com bắt đầu chỉ là bảng so giá các tiệm điện 
 - Ghi 1 dòng "Học được" mới nhất vào marketing/ceo/comment_style.md (kiểu nào kéo nhiều hơn, câu mở đầu nào tự nhiên, chỗ nào còn giống máy) và sửa phần Nguyên tắc/Ví dụ nếu cần.
 - Mốc: 06/11 ≈ 3,7 lượt FB/bình luận (bình luận dài); sáng 07/11 ≈ 1,3.
 
+## Bình luận có link trả lời đúng câu hỏi giá (01/12)
+- 30/11 Thảo Diệp: 10 bình luận, 5 có link /vi/ → web 68 lượt truy cập (gấp 2,7 lần hôm trước), Facebook 20, /vi/ 56 lượt xem. Ngày 23–29/11 không link: Facebook 0–3/ngày.
+- Cách làm hiệu quả: trả lời bài "bán 18PM 256 <màu> giá X" bằng giá tiệm + tên tiệm + giờ, link ở cuối. Chưa thấy bị xoá ở 32K/53K (vẫn hiện sau 2h). Theo dõi tiếp; nếu có checkpoint thì giảm ngay.
+
 ## Tự sửa thay vì sửa tay (10/11)
 - Lượt nào phải sửa tay nội dung tự động (số sai, món lạ, so lệch) **2 lần trở lên** thì lượt CEO sáng hôm sau sửa luôn code tạo nội dung (group_posts.py, pokemon_insight.py, comment...), có kiểm thử, ghi vào bảng "Đang thử".
 - Quy tắc số liệu đã học: so với **mức đa số tiệm** (trung vị), không so với 1 tiệm thấp lẻ; món đưa vào bài phải **≥3–4 tiệm**; biến động **>±40%** trong vài ngày gần như luôn là lỗi ghép mẫu; bài Pokémon không lẫn ONE PIECE.

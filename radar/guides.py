@@ -694,8 +694,12 @@ mua đủ giá. Bảng dưới lấy <b>đúng ghi chú các tiệm đăng trên
             return ""
         head = "".join(f"<th>{e(COL_VI.get(c, c))}</th>" for c in cols)
         trs = []
+        # 01/12: trang gộp nhiều mẫu (đời 16) → ghi cả tên mẫu, không chỉ dung lượng
+        mixed = len({re.sub(r"\s*\d+(GB|TB).*", "", it["name"]) for it, *_ in rows}) > 1
         for it, bsid, bp, per in rows:
             cap = (re.search(r"(\d+(GB|TB))", it["name"]) or [None, it["name"]])[1]
+            if mixed:
+                cap = it["name"].replace("iPhone ", "").strip()
             link = f'<a href="/p/{it["_slug"]}/">{e(cap)}</a>' if it.get("_slug") else e(cap)
             msrp = it.get("msrp")
             cells = "".join(f"<td>{_yen(per[c][1])}<br><small>{e(sname(per[c][0]))}</small></td>" if c in per else "<td>—</td>" for c in cols)
@@ -719,13 +723,21 @@ mua đủ giá. Bảng dưới lấy <b>đúng ghi chú các tiệm đăng trên
         ("gia-kai-iphone-17", "iPhone 17", r"iPhone 17 \d", "iPhone 17 (bản thường, không phải Pro / Air)"),
         # 14/11: 17e được tìm/bấm (search "17e", 17e 256 → tiệm), hay là máy MNP; 6 tiệm có giá
         ("gia-kai-iphone-17e", "iPhone 17e", r"iPhone 17e \d", "iPhone 17e (bản giá rẻ, ra 3/2026)"),
+        # 01/12: 30/11 có 9 lượt vào từ link "iPhone16"; đời 16 (16/Plus/Pro/Pro Max/16e) 5–7 tiệm có giá, chưa có trang VI
+        ("gia-kai-iphone-16", "iPhone 16", r"iPhone 16(e| Plus| Pro Max| Pro)? \d", "iPhone 16, 16 Plus, 16 Pro, 16 Pro Max, 16e"),
     ]:
         models = sorted([i for i in phones if re.match(rx, i["key"]) and i["n_shops"] >= 2], key=_iphone_order)
+        if slug == "gia-kai-iphone-16":  # _iphone_order chỉ hiểu 18/Duo/Air → xếp theo mẫu rồi dung lượng
+            _v = lambda n: 0 if "Pro Max" in n else 1 if " Pro " in n else 2 if "Plus" in n else 4 if "16e" in n else 3
+            _c = lambda n: int((re.search(r"(\d+)(GB|TB)", n) or [0, 0, ""])[1]) * (1024 if "TB" in n else 1)
+            models.sort(key=lambda i: (_v(i["name"]), _c(i["name"])))
         if not models:
             continue
         cols, rows = color_rows(models)
         top = rows[0] if rows else None
         top_cap = (re.search(r"(\d+(GB|TB))", top[0]["name"]) or [None, ""])[1] if top else ""
+        if top and slug == "gia-kai-iphone-16":
+            top_cap = top[0]["name"].replace("iPhone ", "").strip()
         top_txt = (f"Bản {e(top_cap)} đang được trả cao nhất "
                    f"<b>{_yen(top[2])}</b> ở {e(sname(top[1]))}.") if top else ""
         faq = [
@@ -737,7 +749,7 @@ mua đủ giá. Bảng dưới lấy <b>đúng ghi chú các tiệm đăng trên
         # 19/11: Duo 512/2TB vừa chuyển từ lời sang lỗ so với giá Apple → câu hỏi "mua Apple bán kai còn lời không" (số tự cập nhật)
         pl = [((re.search(r"(\d+(GB|TB))", m["name"]) or [None, m["name"]])[1], m["best"] - m["msrp"])
               for m in models if m.get("msrp") and m.get("best")]
-        if pl and not slug.startswith("gia-kai-iphone-17"):
+        if pl and not slug.startswith(("gia-kai-iphone-17", "gia-kai-iphone-16")):
             faq.insert(1, (f"Mua {label} giá Apple rồi bán kai còn lời không?",
                            "Theo giá lúc " + updated + " JST (giá kai cao nhất trừ giá Apple, chưa tính điểm thẻ/phí gửi): "
                            + ", ".join(f"{c} {'lời' if d >= 0 else 'lỗ'} {abs(d):,}円".replace(",", ".") for c, d in pl)
@@ -747,7 +759,7 @@ mua đủ giá. Bảng dưới lấy <b>đúng ghi chú các tiệm đăng trên
 <p>Bảng giá thu mua (kai, 買取) <b>{e(ask)}</b> máy mới chưa mở ở <b>{n_shops} tiệm kaitori</b> lớn ở Nhật. {top_txt}
 Cùng một máy mà các tiệm trả lệch nhau vài nghìn tới hơn chục nghìn yên, nên so giá trước khi bán.</p>
 <h2>Giá kai {e(label)} hôm nay theo dung lượng và màu</h2>
-{color_table(models, apple=not slug.startswith("gia-kai-iphone-17"))}
+{color_table(models, apple=not slug.startswith(("gia-kai-iphone-17", "gia-kai-iphone-16")))}
 <p class="small">Cột theo màu: giá cao nhất của màu đó ở các tiệm có bảng giá riêng từng màu (đã trừ màu). "—" là chưa có tiệm nào ghi giá riêng cho màu đó.
 Bấm dung lượng để xem giá cả {n_shops} tiệm và biểu đồ giá.</p>
 <h2>Mẹo bán được giá cao</h2>
@@ -1186,6 +1198,7 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
                                card("/guide/gia-kai-iphone-17-pro/", "💴", "Giá kai iPhone 17 Pro hôm nay", "Máy mới chưa mở, từng dung lượng, từng màu"),
                                card("/guide/gia-kai-iphone-17/", "💴", "Giá kai iPhone 17 hôm nay", "Bản thường, máy mới chưa mở, từng dung lượng, từng màu"),
                                card("/guide/gia-kai-iphone-17e/", "💴", "Giá kai iPhone 17e hôm nay", "Máy mới chưa mở, 256GB / 512GB, từng màu"),
+                               card("/guide/gia-kai-iphone-16/", "💴", "Giá kai iPhone 16 / 16 Pro / Pro Max hôm nay", "Đời 16 + 16e, máy mới chưa mở, từng dung lượng, từng màu"),
                                card("/guide/gia-kai-iphone-duo/", "💴", "Giá kai iPhone Duo hôm nay", "Từng dung lượng, đen / trắng, so giá Apple"),
                                card("/guide/gia-iphone-giam/", "📉", "Giá kai iPhone giảm: huỷ, bán hay giữ?", "Bảng giá mới nhất 9 tiệm + cách tính lời lỗ"),
                                card("/guide/huy-iphone/", "❌", "Cách huỷ đơn iPhone không mất phí", "Apple Store, docomo, au, SoftBank, Rakuten: huỷ trước khi gửi hàng"),
