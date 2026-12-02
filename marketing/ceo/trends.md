@@ -1,20 +1,20 @@
-# Trend — quét 02/12/2026 12:20 JST
+# Trend — quét 02/12/2026 18:20 JST
 
-## ⚡ Giá đổi mạnh trong ngày (giá web tiệm, site/data/cat so hist; ≥3 tiệm)
-- Box Pokémon đời S&V giảm tiếp tuần thứ 3:
-  - ホワイトフレア BOX 19.500 → 17.000 (−12,8%; 25/11: 21.500) — 1丁目 dẫn
-  - ブラックボルト デラックス BOX 23.000 → 21.000 (−8,7%; 25/11: 25.500)
-  - ロケット団の栄光 BOX 19.000 → 17.500 (−7,9%; 25/11: 22.000)
-  - ブラックボルト BOX 21.000 → 20.000 (−4,8%); バトルパートナーズ 9.200 → 8.600 (−6,5%)
-  - ステラミラクル / ナイトワンダラー / 変幻の仮面 ~−3%
-- Nhích lên nhẹ: ハドウシーカー 6.000 → 6.200 (+3%), OP-18 5.800 → 6.000.
-- iPhone 18 / Duo / 17, Switch 2, PS5: không món nào đổi ≥2% hay ≥3.000円 trong ngày.
+## ⚡ Giá đổi trong ngày (giá web tiệm cao nhất, site/data/cat so hist; ≥3 tiệm)
+- Box S&V cũ vẫn giảm (từ trưa đến giờ không hồi):
+  - ブラックボルト デラックス 23.000 → 21.000 (−8,7%, 1丁目)
+  - ホワイトフレア 19.500 → 18.000 (−7,7%; trưa 17.000 → hồi nhẹ, 当番)
+  - ロケット団の栄光 19.000 → 18.000 (−5,3%), バトルパートナーズ 9.200 → 8.600 (−6,5%)
+- Box M-series mới nhích lên: ハドウシーカー 6.000 → 6.500 (+8,3%, 当番), インフェルノX 13.000 → 14.000 (+7,7%), 30th 16.000 → 16.500 (+3%).
+- Special BOX: トウホク 8.000 → 9.000, フクオカ 8.000 → 8.800 (ホムラ 1 tiệm dẫn), ヒロシマ −500.
+- Game: PS5 DE 30th (CFI-2000B30) 92.000 → 96.000 (+4.000, 1丁目); PS Portal 30th −2.000 (森森).
+- iPhone 18 / Duo / 17, Switch 2: không đổi ≥2% hay ≥3.000円.
 
 ## 🗣 Cộng đồng
-- Không có ghi chép mới (bình luận FB đã dừng từ 01/12). Mối lo đang mở: box Pokémon "sập" (market-concerns 30/11–01/12), Duo dưới giá Apple.
+- Không có ghi chép mới (bình luận FB dừng từ 01/12). Mối lo mở: box Pokémon "sập" (3 tuần), Duo dưới giá Apple.
 
 ## 📰 Tin (24–48h)
-- Không có tin báo chí mới giải thích đợt giảm box (WebSearch 02/12). Bài nền: dime.jp — giá thu iPhone cuối năm có thể chững vì máy mới tăng giá (không rõ ngày đăng, chỉ tham khảo).
+- Không có tin báo chí mới về giá/再販 box (WebSearch 18:20). ハドウシーカー ra 27/11 (price-base).
 
-## 🎯 Góc đề xuất (nếu sau này bình luận lại)
-- Người hỏi bán box S&V cũ: nêu giá đã qua + giờ (vd ホワイトフレア 17.000 1丁目 12:14), link /guide/pokeca-box-kaitori/; không dự đoán đáy, không khuyên ôm/xả.
+## 🎯 Góc đề xuất (nếu bình luận lại)
+- Phân biệt: box S&V cũ đang giảm, box mới (ハドウシーカー/インフェルノX) hồi lại hôm nay — nêu giá + giờ, link /guide/pokeca-box-kaitori/; không dự đoán.
