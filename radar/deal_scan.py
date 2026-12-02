@@ -48,7 +48,8 @@ def candidates(limit: int) -> list[dict]:
             model = k[6:]
             base = re.sub(r"-(?:[A-Z]{1,3}|[A-Z]\d)$", "", model)   # bỏ hậu tố màu (WH-1000XM6-TM → WH-1000XM6)
             model = base if len(norm(base)) >= 5 and not model.endswith("J/A") else model
-            if norm(model) in seen or len(norm(model)) < 5:
+            if norm(model) in seen or len(norm(model)) < 5 or re.fullmatch(r"[\d.\-]+MM", norm(model))                     or not re.search(r"\d", norm(model).replace("360", "")):   # 28-200MM, INSTA360 = quá chung
+
                 continue
             seen.add(norm(model))
             out.append({"model": model, "name": i["name"].strip(), "best": i["best"], "shop": i.get("best_shop"),
@@ -63,12 +64,27 @@ def kakaku_id(model: str) -> str:
     return m[1] if m else ""
 
 
-def kakaku_low(kid: str, model: str) -> dict | None:
+TOK = re.compile(r"\d+(?:\.\d+)?-\d+(?:\.\d+)?MM|[A-Z]+\d+[A-Z\d]*|\d+[A-Z]+[A-Z\d]*")
+JUNK = re.compile(r"^\d+(?:GB|TB|K|W|MAH|CM|G|MM|TH|ND|RD|ST)$")
+
+
+def name_tokens(name: str) -> set[str]:
+    """Mã/tiêu cự trong tên tiệm ghi (A075, X5, 25-200MM…) — phải có trong tiêu đề 価格.com (02/12: 25-200 bị so với 28-200, X5 với X4)."""
+    out = {x.replace("-", "") for x in TOK.findall(name.upper()) if not JUNK.match(x)}
+    return {x for x in out if len(x) >= 2}
+
+
+def kakaku_low(kid: str, model: str, name: str = "") -> dict | None:
     t = page_text(f"https://kakaku.com/item/{kid}/")
     title = t[:200]
     # đúng mã máy, có ranh giới 2 đầu (ILCE-1 ≠ ILCE-1M2, GFX100S ≠ KLP-FGFX100S)
     pat = r"(?<![A-Z0-9])" + r"[\s\-]?".join(map(re.escape, re.sub(r"[\s\-]", "", model.upper()))) + r"(?![A-Z0-9])"
     if not re.search(pat, title.upper()):
+        return None
+    tn = norm(title)
+    miss = [x for x in name_tokens(name) if x not in tn]
+    if miss:
+        print(f"  bỏ {model}: tên tiệm có {miss} nhưng 価格.com là '{title[:50]}'")
         return None
     m = re.search(r"最安価格\s*([\d,]+)\s*円", t)
     if not m:
@@ -90,7 +106,7 @@ def main() -> None:
             kid = cache[c["model"]]
             if not kid:
                 continue
-            r = kakaku_low(kid, c["model"])
+            r = kakaku_low(kid, c["model"], c["name"])
             time.sleep(2)
             checked += 1
             if not r:
@@ -102,7 +118,7 @@ def main() -> None:
                 near.append({"name": c["name"][:50], "low": r["low"], "best": c["best"], "gain": gain, "url": f"https://kakaku.com/item/{kid}/"})
             if gain >= max(3000, 0.05 * r["low"]):
                 deals.append({**c, **r, "gain": gain, "pct": round(100 * gain / r["low"], 1),
-                              "url": f"https://kakaku.com/item/{kid}/"})
+                              "url": f"https://kakaku.com/item/{kid}/", "check": gain > 0.2 * r["low"]})
                 print(f"+{gain:,} ({deals[-1]['pct']}%) {c['name'][:40]} mua {r['low']:,} ({r['seller']}, {r['stock']}) → kai {c['best']:,}")
         except Exception as ex:
             print(f"lỗi {c['model']}: {str(ex)[:60]}")
