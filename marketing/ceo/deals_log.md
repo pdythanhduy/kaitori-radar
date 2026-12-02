@@ -4,3 +4,9 @@
 - Bản đầu: so giá rẻ nhất 価格.com với giá kai cao nhất (món có mã máy, ≥3 tiệm, ≥15.000円; bỏ iPhone/thẻ). Top 60 (máy ảnh đắt): 0 món lời. Đang chạy quét đủ.
 - Quét đủ 23:39: kiểm 147 món (có mã máy + tìm thấy trên 価格.com), 4 món mua < kai: Tamron 25-200 G2 +19.200 (27%), Insta360 X5 +10.001 (23%), WH-1000XM4 +8.986 (24%), Tamron 150-500 +9.318 (8%). Gần hoà: PS5 Pro 7000B01 +5.000 (dưới ngưỡng 5%), Nikkor Z 28-75 +2.420.
 - Bài học: chênh >20% đáng ngờ — cần kiểm đúng ngàm (Sony E / Nikon Z), hàng mới hay cũ, kai có điều kiện (tem bảo hành, mua trong n tháng). Việc tiếp: lọc theo ngàm cho ống kính; đánh dấu deal >20% "cần kiểm".
+
+### 02/12
+- **Sửa trước khi quét:** 2/4 deal hôm qua là SAI MÁY — Tamron 25-200 (A075) bị so với trang 価格.com 28-200 (A071) vì mã "28-200MM" quá chung; Insta360 X5 so với X4 (mã "INSTA360"). Đã thêm: bỏ mã chỉ là tiêu cự/tên hãng, mã trong tên tiệm (A075, X5, 25-200MM) phải có trong tiêu đề 価格.com, cờ ⚠️ khi chênh >20%. Kiểm tra quá chặt với PS5 (tiêu đề ghi プレイステーション5) và FZ55RD2A → đã nới.
+- **Kết quả (11:04):** kiểm 123 món, **1 deal**: WH-1000XM4 mua 36.814円 (携帯空間) → kai 45.800 = +8.986 (24%, ⚠️ trang 価格.com là màu ミッドナイトブルー (LM) — tiệm kai có thể chỉ giá đó cho màu đen). Telegram đã gửi.
+- Gần hoà vốn: PS5 Pro 7000B01 228k vs 233k (+5.000, dưới 5%), WH-ULT900N −3, Technics AZ100 −203, Switch 2 JP −980.
+- **Bài học:** giá mới trên 価格.com hầu như không thấp hơn giá kai đa số món (thị trường hiệu quả); deal thật hiếm và thường là màu/biến thể lạ hoặc lỗi ghép. Nguồn khác cần thêm: giá sale 楽天/Yahoo (cần API ID của user), Amazon タイムセール (bị chặn script). Ngưỡng giữ nguyên.

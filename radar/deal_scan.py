@@ -82,7 +82,9 @@ def kakaku_low(kid: str, model: str, name: str = "") -> dict | None:
     if not re.search(pat, title.upper()):
         return None
     tn = norm(title)
-    miss = [x for x in name_tokens(name) if x not in tn]
+    tn += "PS5PLAYSTATION5" if "プレイステーション5" in title or "PLAYSTATION5" in tn else ""   # tên Nhật của PS5
+    nm = norm(model)
+    miss = [x for x in name_tokens(name) if x not in tn and not x.startswith(nm) and x not in nm]  # FZ55RD2A ~ FZ55RD
     if miss:
         print(f"  bỏ {model}: tên tiệm có {miss} nhưng 価格.com là '{title[:50]}'")
         return None
