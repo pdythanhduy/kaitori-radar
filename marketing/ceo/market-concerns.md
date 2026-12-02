@@ -113,3 +113,7 @@ Tài liệu cho đội CEO và các lịch săn trend: người bán đang lo g�
 ## 01/12 18:20 — Box Pokémon giảm tuần thứ 2
 - 151 BOX 46.500 (7 ngày trước) → 40.500, インフェルノX 16.400 → 13.000, ロケット団の栄光 22.000 → 19.000 (giá web tiệm, site/data/cat/card.json so hist). 30th pack box nhích lại 16.000.
 - Không có tin báo chí 24–48h giải thích (WebSearch 01/12). Chỉ nói số đã qua.
+
+## 02/12 12:20 — Box S&V cũ giảm tuần thứ 3
+- ホワイトフレア 21.500 (25/11) → 17.000, ブラックボルト DX 25.500 → 21.000, ロケット団の栄光 22.000 → 17.500 (giá web tiệm cao nhất, site/data/cat/card.json so hist). ハドウシーカー nhích lại 6.200.
+- Không có tin báo chí 24–48h giải thích (WebSearch 02/12). Chỉ nói số đã qua.
