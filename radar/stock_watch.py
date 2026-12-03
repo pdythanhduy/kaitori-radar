@@ -144,7 +144,8 @@ def run_once(alert: bool) -> None:
             cs = gamenv(url)
             fresh = [c for c in cs if datetime.now(JST) - c["when"] < timedelta(hours=6)
                      and re.search(r"販売|入荷|在庫|あり|売って|並", c["text"])
-                     and re.search(OSAKA, c["text"]) and c["id"] not in seen]
+                     and re.search(OSAKA, c["text"]) and c["id"] not in seen
+                     and not re.search(r"なし|無し|ない|売り切れ|完売|終了|ません|なかった", c["text"])]  # 04/12: tránh báo tin "không có hàng"
             print(f"{now} gamenv {label}: {len(cs)} tin, mới {len(fresh)}")
             for c in fresh:
                 if alert:
