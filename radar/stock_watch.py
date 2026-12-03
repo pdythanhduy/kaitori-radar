@@ -55,7 +55,8 @@ def check(t: dict) -> dict:
 
 RB_URL = ("https://books.rakuten.co.jp/search?sitem=%E3%83%9D%E3%82%B1%E3%83%A2%E3%83%B3%E3%82%AB%E3%83%BC%E3%83%89"
           "%E3%82%B2%E3%83%BC%E3%83%A0%20%E6%8B%A1%E5%BC%B5%E3%83%91%E3%83%83%E3%82%AF&g=006&s=6")  # ポケモンカードゲーム 拡張パック, mới nhất
-BAD = ("できない", "切れ", "終了", "売り切れ")
+BAD = ("できない", "切れ", "終了", "売り切れ", "期間外", "停止")
+GOOD = ("在庫あり", "予約受付中", "ご注文できます", "通常", "お取り寄せ", "残りわずか")  # 04/12: "販売期間外" bị báo nhầm → chỉ báo khi trạng thái rõ là mua được
 
 
 def rakuten_pokemon() -> list[dict]:
@@ -73,7 +74,7 @@ def rakuten_pokemon() -> list[dict]:
         st = re.search(r'item__stock"><i[^>]*></i><em>(.*?)</em>', b)
         pr = re.search(r"item__price.*?<span>([\d,]+)</span>", b, re.S)
         status = st[1].strip("* ") if st else ""
-        orderable = ("かごに入れる" in b) or bool(status and not any(x in status for x in BAD))
+        orderable = not any(x in status for x in BAD) and (("かごに入れる" in b) or any(x in status for x in GOOD))
         out.append({"url": a[1], "name": name, "status": status or "(không ghi)", "price": int(pr[1].replace(",", "")) if pr else None,
                     "orderable": orderable})
     return out
