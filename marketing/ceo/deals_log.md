@@ -10,3 +10,10 @@
 - **Kết quả (11:04):** kiểm 123 món, **1 deal**: WH-1000XM4 mua 36.814円 (携帯空間) → kai 45.800 = +8.986 (24%, ⚠️ trang 価格.com là màu ミッドナイトブルー (LM) — tiệm kai có thể chỉ giá đó cho màu đen). Telegram đã gửi.
 - Gần hoà vốn: PS5 Pro 7000B01 228k vs 233k (+5.000, dưới 5%), WH-ULT900N −3, Technics AZ100 −203, Switch 2 JP −980.
 - **Bài học:** giá mới trên 価格.com hầu như không thấp hơn giá kai đa số món (thị trường hiệu quả); deal thật hiếm và thường là màu/biến thể lạ hoặc lỗi ghép. Nguồn khác cần thêm: giá sale 楽天/Yahoo (cần API ID của user), Amazon タイムセール (bị chặn script). Ngưỡng giữ nguyên.
+
+### 03/12
+- **Kết quả (11:02):** kiểm 123 món, **1 deal** (giống 02/12): WH-1000XM4 36.814円 (携帯空間) → kai 45.800 = +8.986 (24%, ⚠️). Trang 価格.com là bản màu ミッドナイトブルー (LM) riêng — giá kai tiệm có thể chỉ cho màu đen → coi là "cần hỏi tiệm", chưa phải deal chắc.
+- Bộ lọc mới chạy đúng: chỉ còn 1 món bị loại (CFI-ZCP1J30 → trang DualSense Edge, đúng là khác máy); PS5 không còn bị loại nhầm.
+- Gần hoà vốn: Xbox Series S +1.015, PS5 Slim CFI-2200B01 +700 (dưới ngưỡng), WH-ULT900N 0, Switch 2 JP −980, Switch 2 Zelda −1.300.
+- WebSearch "定価超え 新品 買取 12月" không ra món cụ thể có nguồn 48h.
+- **Bài học:** 2 ngày liền chỉ 1 deal và cùng 1 món → nguồn 価格.com đã cạn; cần nguồn giá sale theo giờ (楽天/Yahoo API cần ID của user, hoặc ニンテンドー/ソニー store khi có đợt bán). Lần sau: nếu tiêu đề 価格.com có màu (LM/[色]) mà tên tiệm kai không ghi màu → thêm cờ "khác màu?".
