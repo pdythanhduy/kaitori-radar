@@ -274,7 +274,7 @@ def page(title: str, desc: str, path: str, body: str, ld: list, updated: str, no
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#334155">
 <link rel="stylesheet" href="/page.css?v=10">
-<script src="/ga.js?v=7"></script>
+<script src="/ga.js?v=8"></script>
 {lds}
 </head>
 <body>

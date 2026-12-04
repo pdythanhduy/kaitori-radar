@@ -84,8 +84,9 @@
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
     var card = a.closest(".card"), item = card ? (card.querySelector(".c-name") || {}).textContent : (document.querySelector("h1") || {}).textContent;
     if (/sponsored/.test(a.rel)) return window.kpTrack("affiliate_click", { program: a.textContent.replace("→", "").trim(), item: (item || "").trim().slice(0, 100) });
-    var shop = a.matches("a.sh") ? (a.querySelector(".sn b") || {}).textContent : a.closest(".pt") ? a.textContent : a.matches(".sbest") ? (a.querySelector("b") || {}).textContent : "";
+    var shop = a.matches("a.sh") ? (a.querySelector(".sn b") || {}).textContent : (a.closest(".pt") && a.host && a.host !== location.host) ? a.textContent : a.matches(".sbest") ? (a.querySelector("b") || {}).textContent : "";
     if (shop) return window.kpTrack("shop_click", { shop: shop.trim(), item: (item || "").trim().slice(0, 100) });
+    if (a.closest(".pt") && /^\/p\//.test(a.getAttribute("href") || "")) return window.kpTrack("guide_item", { item: a.textContent.trim().slice(0, 100) });  // 04/12: bấm mẫu trong bảng trang hướng dẫn (trước bị ghi nhầm là shop_click)
     if (a.closest("#qpick")) return window.kpTrack("qpick_click", { item: a.textContent.trim() });  // 10/11: chip 🔥 Hay xem trên trang chủ
     if (/\/guide\//.test(a.getAttribute("href") || "")) window.kpTrack("guide_click", { item: a.getAttribute("href") });
   }, true);

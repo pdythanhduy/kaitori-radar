@@ -22,7 +22,7 @@ JST = timezone(timedelta(hours=9))
 
 LABEL = {
     "search": "🔎 Tìm nhiều", "search_none": "❓ Tìm mà KHÔNG ra kết quả", "shop_click": "🏪 Bấm sang tiệm",
-    "affiliate_click": "🤝 Bấm link đối tác", "land": "🚪 Vào từ link", "guide_click": "📚 Mở bài hướng dẫn",
+    "affiliate_click": "🤝 Bấm link đối tác", "land": "🚪 Vào từ link", "guide_click": "📚 Mở bài hướng dẫn", "guide_item": "📋 Bấm mẫu trong bảng hướng dẫn",
     "drill": "🗂 Lọc danh mục", "watch_add": "⭐ Theo dõi giá", "push_on": "🔔 Bật thông báo", "stock_add": "📦 Thêm máy của tôi",
     "share": "📤 Chia sẻ", "profit_teaser": "💹 Mở bảng lời/lỗ", "profit_open": "💹 Bấm mẫu trong bảng lời/lỗ",
     "scan_open": "📷 Mở quét mã vạch", "scan_ok": "📷 Quét ra giá", "scan_miss": "📷 Quét không ra",
