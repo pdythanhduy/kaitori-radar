@@ -2,17 +2,6 @@
  "_note": "Lịch phát hành / bốc thăm / bán online (Pokémon, iPhone, máy game). Mỗi mục phải có nguồn. Cron tin hot buổi sáng thêm/sửa mục đã kiểm chứng. date/end: YYYY-MM-DD (JST). match: chuỗi để tìm giá kai trong data (tuỳ chọn).",
  "events": [
   {
-   "date": "2026-11-27",
-   "kind": "release",
-   "title": "Phát hành gói mở rộng ハドウシーカー (M7)",
-   "title_ja": "拡張パック ハドウシーカー（M7）発売",
-   "where": "Toàn quốc",
-   "note": "Giá 1 gói các trang ghi khác nhau (200円 / 360円), xem trang chính thức. Một số cửa hàng (イトーヨーカドー・アリオ) bốc thăm, mua 11/27–11/29.",
-   "src": "https://snkrdunk.com/articles/15950/",
-   "match": "ハドウシーカー",
-   "confirmed": true
-  },
-  {
    "kind": "lottery",
    "cat": "pokemon",
    "date": "2026-11-30",
@@ -96,6 +85,30 @@
    "src": "https://x.com/riekilab/status/2127779880892780825",
    "confirmed": false,
    "match": "PlayStation5 Pro"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-05",
+   "end": "2026-12-06",
+   "time": "23:59",
+   "title": "エディオン: bốc thăm box 30th CELEBRATION + スターターセットex イーブイex (mới thêm)",
+   "where": "エディオン (online, hội viên)",
+   "note": "Chỉ hội viên エディオン, xác thực SMS. Nguồn tài khoản tổng hợp — kiểm tra trang エディオン trước khi đăng ký.",
+   "src": "https://x.com/nagi_toreka/status/2128987118609510405",
+   "confirmed": false,
+   "match": "30th CELEBRATION"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-05",
+   "end": "2026-12-06",
+   "title": "平和堂 (Kansai): bốc thăm 10 loại box ポケカ",
+   "where": "平和堂 các tiệm (Shiga/Kyoto/Osaka…)",
+   "note": "Đăng ký qua app HOP (平和堂). Danh sách món & tiệm: xem nguồn. Tài khoản tổng hợp, chưa xác minh.",
+   "src": "https://x.com/pokeca_pokemon/status/2128989475657142286",
+   "confirmed": false
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
