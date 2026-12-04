@@ -1,18 +1,20 @@
-# Trend — quét 03/12/2026 18:20 JST (cập nhật từ 12:20)
+# Trend — quét 04/12/2026 12:20 JST
 
 ## ⚡ Giá đổi trong ngày (giá web tiệm cao nhất, site/data/cat so hist; ≥3 tiệm)
-- Box Pokémon nhịp nhỏ, không món hot nào ≥5%:
-  - Giảm: メガブレイブ ポケモンセンターセット 13.000 → 12.000 (−7,7%, 当番), スノーハザード 10.000 → 9.500 (−5%), ナイトワンダラー −2%.
-  - Tăng: ハドウシーカー 6.500 → 6.900 (+6,2%, 当番; ngày thứ 2 hồi, 18:20), 30th プレミアムデッキ エーフィ・ブラッキー 9.000 → 9.500 (+5,6%), OP-18 7.000 (+3%).
-- Phone: Galaxy A25 (Y!mobile) 17.200 → 17.700, OPPO A5 楽天版 19.500 → 20.200 (máy 1円 chuyển mạng).
-- Game: Xbox Series S 80.200 → 89.200 (+11%, 1 tiệm dẫn 森森 — số lạ, chưa tin).
-- iPhone 18 / Duo / 17, Switch 2, PS5: không đổi ≥2% hay ≥3.000円.
+- Box Pokémon giảm mạnh ở 2 box đắt:
+  - 【SV3】黒炎の支配者 17.500 → 14.500 (−17%; 森森 hạ 17.500 → 14.500, 1丁目 14.500; 7 ngày trước 18.300).
+  - 【M2】インフェルノX 14.000 → 12.500 (−10,7%; 当番 14.000 → 11.800, cao nhất giờ 1丁目 12.500; 7 ngày trước 16.400).
+  - Giảm nhẹ: テラスタルフェスex 16.000 → 15.000, メガブレイブ/ニンジャスピナー/メガシンフォニア −500 (≈−7%), 超電ブレイカー 26.000 → 25.000.
+  - Tăng: ハドウシーカー 6.900 → 7.000 (当番, ngày thứ 3 hồi), OP-17 6.500 → 7.000 (+7,7%, 1丁目).
+- Game: PS5 デジタル 30周年 CFI-2000B30 96.000 → 100.000 (+4.000, 1丁目).
+- Phone: iPhone 16 Plus 256GB 130.000 → 133.000 (ケータイゴッド); Galaxy Z Fold8 Ultra 280.000 (1丁目, +27.000 — 1 tiệm, chưa tin).
+- iPhone 18 / Duo / 17, Switch 2, PS5 Pro: không đổi ≥2% hay ≥3.000円.
 
 ## 🗣 Cộng đồng
-- Không có ghi chép mới (bình luận FB dừng). Mối lo mở: box S&V cũ giảm 3 tuần; box mới hồi 2 ngày.
+- Không có ghi chép mới (bình luận FB dừng). Mối lo mở: box S&V cũ giảm tuần 4; box M-series (インフェルノX) cũng giảm.
 
 ## 📰 Tin (24–48h)
-- Không có tin 再販 ハドウシーカー/box mới trong tuần (WebSearch 12:20). ハドウシーカー ra 27/11 (pokemon-card.com).
+- PCO bốc thăm hàng 30 năm 1–7/12 (pokemoncenter-online.com, thông báo 27/11). Không thấy tin 再販 box khác trong tuần.
 
 ## 🎯 Góc đề xuất (nếu bình luận lại)
-- Người hỏi bán ハドウシーカー: giá kai nhích lại 2 ngày (6.900 当番 18:14) — nêu số + giờ, link /guide/pokeca-box-kaitori/; không dự đoán.
+- Người giữ 黒炎の支配者/インフェルノX: giá kai vừa hạ 11–17% trong ngày — nêu số + giờ + tiệm (14.500 森森/1丁目, 12.500 1丁目), link /guide/gia-kai-pokemon-box/; không dự đoán.

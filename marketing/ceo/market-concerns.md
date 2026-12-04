@@ -117,3 +117,6 @@ Tài liệu cho đội CEO và các lịch săn trend: người bán đang lo g�
 ## 02/12 12:20 — Box S&V cũ giảm tuần thứ 3
 - ホワイトフレア 21.500 (25/11) → 17.000, ブラックボルト DX 25.500 → 21.000, ロケット団の栄光 22.000 → 17.500 (giá web tiệm cao nhất, site/data/cat/card.json so hist). ハドウシーカー nhích lại 6.200.
 - Không có tin báo chí 24–48h giải thích (WebSearch 02/12). Chỉ nói số đã qua.
+
+## 04/12 12:20 — Box đắt giảm mạnh trong ngày
+- 黒炎の支配者 17.500 → 14.500 (森森 hạ giá), インフェルノX 14.000 → 12.500 (当番 hạ còn 11.800). Box S&V cũ giảm tuần 4; nay lan sang box M-series. Nguồn: giá web tiệm (site/data/cat, hist card.json). Không thấy tin 再販 có nguồn giải thích.
