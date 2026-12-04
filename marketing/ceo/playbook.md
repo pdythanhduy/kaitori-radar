@@ -89,3 +89,4 @@ Năm 1997, Kakaku.com bắt đầu chỉ là bảng so giá các tiệm điện 
 - Programmatic SEO: ahrefs.com/blog/zapier-seo-case-study/, zapier.com/blog/programmatic-seo, upgrowth.in (bài về Nomad List)
 
 Lưu ý: số liệu traffic, doanh thu trong các nguồn trên phần lớn là ước tính hoặc tự công bố. Chỉ dùng để tham khảo hướng đi.
+- (04/12) Bot báo mua hàng: chỉ báo khi có tín hiệu TÍCH CỰC rõ (whitelist), không suy từ 'không thấy chữ xấu' — báo nhầm làm mất lòng tin user.

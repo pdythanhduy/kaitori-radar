@@ -1047,6 +1047,44 @@ Chỉ gồm mẫu có <b>từ 3 tiệm</b> báo giá; xếp theo số tiệm có
                 "Giá thu mua iPad mới (iPad, iPad Air M4, iPad Pro M5, iPad mini) ở các tiệm kaitori Nhật theo từng mã máy. Tự cập nhật mỗi giờ.",
                 "Giá iPad", "📱 Giá thu mua iPad hôm nay", body_ip)
 
+    # Android (04/12: 03/12 có tìm "oppo reno 13a"; 87 mẫu Pixel/Galaxy/OPPO/AQUOS/Xperia có ≥3 tiệm, chưa có trang VI)
+    ands = sorted([i for i in items.get("phone", []) if "iphone" not in i["name"].lower() and i["n_shops"] >= 3
+                   and re.search(r"pixel|galaxy|oppo|aquos|xperia|xiaomi|redmi|motorola|moto ", i["name"].lower())
+                   and "fitbit" not in i["name"].lower()],
+                  key=lambda i: (-i["n_shops"], -i["best"]))
+    if ands:
+        a_rows = []
+        for it in ands[:40]:
+            ps = sorted([kv for kv in it["prices"].items() if kv[1] and kv[1].get("price")], key=lambda kv: -kv[1]["price"])
+            if not ps:
+                continue
+            link = f'<a href="/p/{it["_slug"]}/">{e(it["name"].strip())}</a>' if it.get("_slug") else e(it["name"].strip())
+            a_rows.append(f"<tr><td>{link}</td><td><b>{_yen(ps[0][1]['price'])}</b><br><small>{e(sname(ps[0][0]))}</small></td>"
+                          f"<td>{_yen(ps[-1][1]['price'])}</td><td>{it['n_shops']}</td></tr>")
+        top = ands[0]
+        hi = max(ands, key=lambda i: i["best"])
+        body_an = f"""
+<p class="upd">Giá cập nhật: {upd} JST (tự động mỗi giờ)</p>
+<p>Giá thu mua <b>điện thoại Android mới chưa mở</b> ở các tiệm kaitori Nhật: Google Pixel, Galaxy, OPPO Reno A, AQUOS, Xperia…
+Chỉ gồm mẫu có <b>từ 3 tiệm</b> báo giá; xếp theo số tiệm có giá. Máy nhà mạng (docomo/au/SoftBank/楽天) và bản SIM-free có thể khác giá.</p>
+<h2>Giá Android từng mẫu</h2>
+<div class="tw"><table class="pt"><thead><tr><th>Tên tiệm ghi</th><th>Cao nhất</th><th>Thấp nhất</th><th>Số tiệm</th></tr></thead><tbody>{''.join(a_rows)}</tbody></table></div>
+<h2>Điều kiện thu mua cần biết</h2>
+<ul class="tips">
+<li><b>Mới chưa mở (未開封)</b> mới được giá như bảng; đã mở hộp/kích hoạt thì thấp hơn.</li>
+<li><b>Máy nhà mạng:</b> cần 残債なし / 判定○ (không còn nợ trả góp); nhiều tiệm yêu cầu đã mở khoá SIM.</li>
+<li><b>Mã máy:</b> cùng tên nhưng mã khác (vd OPG08, SHG15, SM-S942Q) theo nhà mạng — đối chiếu mã trên hộp.</li>
+</ul>
+<p class="cta"><a href="/vi/?q=pixel">Xem giá Pixel ở tất cả tiệm →</a></p>
+{FB}
+{vi_faq([("Điện thoại Android nào nhiều tiệm thu nhất?", f"{top['name'].strip()}: {top['n_shops']} tiệm có giá, cao nhất {_yen(top['best'])} ({sname(top['best_shop'])}), lúc {upd} JST."),
+         ("Android nào giá kai cao nhất?", f"{hi['name'].strip()}: cao nhất {_yen(hi['best'])} ({sname(hi['best_shop'])})."),
+         ("Gõ tìm Android thế nào?", "Gõ tên máy ('pixel 10a', 'reno 13a', 'galaxy s26') hoặc mã máy (OPG08, SHG15…) vào ô tìm trên web; hoặc quét mã vạch trên hộp.")])}
+<p class="small">Giá là giá công khai trên web các tiệm cho hàng mới chưa mở; giá thực tế có thể khác. Không phải lời khuyên mua bán hay đầu tư.</p>"""
+        vi_page("/guide/gia-kai-dien-thoai-android/", "Giá kai điện thoại Android (Pixel, Galaxy, OPPO) hôm nay ở các tiệm Nhật | Kaitori Price",
+                "Giá thu mua điện thoại Android mới (Google Pixel, Galaxy, OPPO Reno A, AQUOS, Xperia) ở các tiệm kaitori Nhật. Tự cập nhật mỗi giờ.",
+                "Giá Android", "🤖 Giá thu mua điện thoại Android hôm nay", body_an)
+
     # tai nghe Sony (02/12: WF-1000XM6 3 lượt xem 30/11; deal_scan thấy WH-1000XM4 giá 価格.com < kai; 77 món audio Sony, chưa có trang VI)
     sns = sorted([i for i in items.get("audio", []) if re.match(r"model:(?:WH|WF)-", i.get("key", "")) and i["n_shops"] >= 3],
                  key=lambda i: (-i["best"]))
@@ -1290,6 +1328,7 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
                                    card("/guide/gia-kai-may-anh-powershot/", "📷", "Giá thu mua máy ảnh Canon PowerShot hôm nay", "G7 X Mark III, bản 30th, V1 → giá từng tiệm"),
                                    card("/guide/gia-kai-airpods/", "🎧", "Giá thu mua AirPods hôm nay", "AirPods Pro 3, AirPods 4/5, Max → giá từng tiệm theo mã máy"),
                                    card("/guide/gia-kai-ipad/", "📱", "Giá thu mua iPad hôm nay", "iPad, iPad Air M4, iPad Pro M5 → giá từng tiệm theo mã máy"),
+                                   card("/guide/gia-kai-dien-thoai-android/", "🤖", "Giá thu mua điện thoại Android hôm nay", "Pixel, Galaxy, OPPO Reno A, AQUOS, Xperia → giá từng tiệm"),
                                    card("/guide/gia-kai-tai-nghe-sony/", "🎧", "Giá thu mua tai nghe Sony hôm nay", "WH-1000XM6/XM5, WF-1000XM6/XM5, LinkBuds → giá từng tiệm"),
                                    card("/guide/gia-kai-box-one-piece/", "🏴‍☠️", "Giá thu mua box thẻ One Piece hôm nay", "OP-xx, EB-xx, PRB từng set → giá từng tiệm"),
                                    card("/guide/tiem-kaitori/", "📍", "Danh sách tiệm kaitori (Tokyo, Osaka, Nagoya)",

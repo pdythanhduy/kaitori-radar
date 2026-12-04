@@ -363,3 +363,11 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Đã làm:** **trang VI mới /guide/gia-kai-ipad/** (30 mẫu iPad/Air/Pro có ≥3 tiệm, FAQ tự tính, thẻ trong mục Hướng dẫn); sitemap 584. Hôm qua: trang tai nghe Sony; deal_scan sửa lỗi ghép sai máy (2/4 deal 01/12 sai).
 - **Thí nghiệm:** dải "lần trước bạn xem" lần đầu có 1 bấm / 41 hiện — giữ tới 06/12 rồi quyết.
 - **Chờ user:** (1) đăng nhập lại X (lịch bốc thăm + X Osaka tắt từ 02/12); (2) bình luận FB lại hay không; (3) Search Console; (4) Yahoo Client ID / 楽天 App ID (bot nhanh + nguồn deal sale); (5) A8; (6) kênh LINE/Telegram giá — chỉ đề xuất.
+
+### 04/12/2026 (web; FB bình luận dừng; X đăng xuất từ 02/12)
+- **Hôm qua (03/12):** Cloudflare **49 lượt truy cập / 109 lượt xem** (02/12: 42/101). Nguồn: gõ thẳng/Zalo/LINE 46, Yahoo検索 2, Facebook 1, Google 0. Path: / 83, /vi/ 8, /c/card/ 6, AirPods Pro 3 3. Điện thoại 32 / máy tính 17.
+  - events_report: **39 máy** (02/12: 34), mới 25, quay lại 14 = 35%. Vào từ link 34 (18PM 10 + "18promax 256" 8, iPhone16 3). **Bấm sang tiệm 3** (02/12: 14): モバイル一番 2 (18PM 256/1TB), ゲストモバイル 1 (AirPods Pro 3). Tìm 6, không ra 0 ("oppo reno 13a", "switch ソフト"). Dải "lần trước bạn xem": hiện 44, bấm 1.
+- **Nhận định:** lượt vào tăng 3 ngày liền không cần FB (30→42→49), nhưng bấm sang tiệm thấp (3) — khách 18PM xem giá rồi đi. Có tìm Android (Reno 13A) mà chưa có trang VI.
+- **Trend (có nguồn):** 京东 giảm 700元 iPhone 18 Pro từ 01/12 (IT之家); PCO bốc thăm 30th 1–7/12 (đã có, tự động); Switch 2 không có tin giảm giá (bán giảm 37%, Notebookcheck); PS5 Pro không đợt mở. events.json không đổi (X đăng xuất).
+- **Đã làm:** (1) **trang VI mới /guide/gia-kai-dien-thoai-android/** (40 mẫu Pixel/Galaxy/OPPO/AQUOS/Xperia ≥3 tiệm; top Pixel 9a 256GB 78k 5 tiệm; FAQ tự tính; thẻ trong Hướng dẫn); sitemap 586. (2) stock_watch: sửa báo nhầm 楽天ブックス "販売期間外" (user phàn nàn) — chỉ báo khi có tín hiệu mua được rõ; gamenv bỏ tin phủ định.
+- **Chờ user:** (1) đăng nhập lại X hoặc cho tạm dừng lịch X Osaka; (2) Search Console; (3) Yahoo Client ID / 楽天 App ID; (4) A8; (5) kênh LINE/Telegram giá — chỉ đề xuất.
