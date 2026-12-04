@@ -83,6 +83,19 @@
    "note": "Mỗi tiệm có trang nhận đơn riêng; ngày là ngày đăng tin",
    "src": "https://x.com/tcg_chusen/status/2127534465052545137",
    "confirmed": false
+  },
+  {
+   "kind": "lottery",
+   "cat": "game",
+   "date": "2026-12-01",
+   "end": "2026-12-13",
+   "time": "23:59",
+   "title": "ノジマオンライン: bốc thăm 新春福袋 PS5 Pro giá gốc 137.980円",
+   "where": "ノジマオンライン",
+   "note": "Bốc thăm trước (事前抽選) túi phúc năm mới; 137.980円 gồm thuế, miễn ship; nhận đơn tới 13/12 23:59 (theo bài X tổng hợp, chưa xem trang ノジマ — trang chặn script)",
+   "src": "https://x.com/riekilab/status/2127779880892780825",
+   "confirmed": false,
+   "match": "PlayStation5 Pro"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",

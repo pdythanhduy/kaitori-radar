@@ -1,6 +1,7 @@
 # PS5 Pro – theo dõi X (lần quét gần nhất)
-**03/12 ~12:40 JST**
-- Kai (site/data): PS5 Pro 2025 (CFI-7100B01) cao nhất 236.000円 (森森), 6 tiệm (+1.000 so 02/12). CFI-7000B01 236.000 (森森), 4 tiệm. Sony 2TB 137.980 → chênh ~98.000円.
-- X: KHÔNG đọc được — X đăng xuất trong Chrome của user (từ 02/12, đã báo Telegram).
-- 抽選 đã biết: không có đợt PS5 Pro mở (radar sáng 03/12: Sony Store đóng 7/10).
-- Không gửi Telegram (kai đổi <5.000, không thấy 抽選 mới).
+**04/12 ~12:50 JST** (X đăng nhập lại, đọc được)
+- Kai (site/data): CFI-7100B01 cao nhất 240.000円 (パンダ), 6 tiệm (森森 238.000, 1丁目/モバイル一番 237.700); +4.000 so 03/12. CFI-7000B01 238.000 (森森), 4 tiệm. Sony 2TB 137.980 → chênh ~102.000円.
+- 抽選 MỚI: ノジマオンライン 新春福袋 PS5 Pro 事前抽選, giá 137.980円 (gồm thuế, miễn ship), hạn 13/12 23:59 (nguồn X tổng hợp: x.com/riekilab/status/2127779880892780825, x.com/pikacoinpika/status/2128411246840156309; chưa xác nhận trang ノジマ).
+- Khác: ヨドバシ 福袋 PS5 đã có kết quả (1 người báo tỉ lệ 133 lần, 02/12). PlayStation 123 campaign "抽選でPS5が当たる" là quà tặng, không phải mua.
+- Giá thu trên X: GLink 237.000 (03/12), 藤枝鑑定団 180.000 (3 máy đầu, 04/12), bài X nhắc 森森/ホムラ 237.000 (03/12 17h).
+- Telegram: đã gửi (抽選 mới).
