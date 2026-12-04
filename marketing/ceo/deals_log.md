@@ -21,3 +21,10 @@
 ## 04/12 — Bài học: báo nhầm 楽天ブックス
 - Bot báo "có thể đặt" 5 box Pokémon nhưng trạng thái là 販売期間外 (không mua được). Nguyên nhân: logic "không thấy chữ xấu = mua được". User: "Chán ghê, bot CEO vụng về quá".
 - Sửa: chỉ báo khi có tín hiệu TÍCH CỰC rõ (かごに入れる/在庫あり/予約受付中); gamenv bỏ tin phủ định. Quy tắc: alert mua hàng phải dựa trên whitelist, không dựa trên blacklist.
+
+### 04/12
+- **Kết quả (11:02):** kiểm 123 món, **1 deal** (ngày thứ 3 liên tiếp cùng món): WH-1000XM4 36.355円 (測定の森, 在庫あり) → kai 45.800 (ゲストモバイル) = +9.445 (26%). Trang 価格.com vẫn là màu ミッドナイトブルー (LM) → "hỏi tiệm", chưa chắc.
+- Gần hoà vốn: PS5 Slim CFI-2200B01 +1.100, WH-ULT900N +168, ATH-TWX9MK2 −539, Switch 2 JP −700, WF-1000XM6 −982.
+- WebSearch "定価以上 買取 12月" không ra món cụ thể có nguồn 48h (box デュエマ DM26-RP3 còn dưới giá gốc — price-base).
+- **Cải tiến code:** (1) cờ màu: tiêu đề 価格.com có [màu] mà tên tiệm kai không ghi → Telegram ghi "⚠️ màu X — hỏi tiệm"; (2) không gửi lại Telegram deal y hệt lần trước (cùng link, giá không rẻ hơn) để bớt tin lặp.
+- **Bài học:** 価格.com đã cạn deal; cần nguồn sale theo giờ (楽天/Yahoo API — chờ ID user).

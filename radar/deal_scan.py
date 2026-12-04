@@ -92,13 +92,19 @@ def kakaku_low(kid: str, model: str, name: str = "") -> dict | None:
     if not m:
         return None
     s = re.search(r"\(最安\)\s*\S+\s*(在庫あり|在庫なし|お取り寄せ|\S+)\s*(?:店頭販売あり\s*)?(\S+)", t)
+    col = re.search(r"\[([^\]]{1,20})\]", title)
     return {"low": int(m[1].replace(",", "")), "stock": s[1] if s else "?", "seller": s[2] if s else "?",
-            "title": re.sub(r"\s*価格比較.*", "", title).strip()[:80]}
+            "title": re.sub(r"\s*価格比較.*", "", title).strip()[:80],
+            "color": col[1] if col and col[1] not in name else ""}   # 04/12: màu trên 価格.com mà tên tiệm kai không ghi
 
 
 def main() -> None:
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else 150
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+    try:   # 04/12: deal y hệt lần trước (cùng link, giá không rẻ hơn) → không gửi lại Telegram
+        prev = {d["url"]: d["low"] for d in json.loads(OUT.read_text(encoding="utf-8")).get("deals", [])}
+    except Exception:
+        prev = {}
     deals, near, checked = [], [], 0
     for c in candidates(limit):
         try:
@@ -131,12 +137,16 @@ def main() -> None:
                                "near": sorted(near, key=lambda d: -d["gain"])[:30]}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{now}: kiểm {checked} món, {len(deals)} món mua < kai")
     if "--send" in sys.argv:
+        deals = [d for d in deals if d["url"] not in prev or d["low"] < prev[d["url"]]]
         if not deals:
+            print("không có deal mới so với lần trước → không gửi")
             return
         lines = [f"💰 <b>Mua rẻ hơn giá kai</b> ({now[5:]}, kiểm {checked} món trên 価格.com)"]
         for d in deals[:10]:
             lines.append(f"• {d['name'][:45]}: mua {d['low']:,}円 ({d['seller']}, {d['stock']}) → kai {d['best']:,}円 "
-                         f"({SHOP.get(d['shop'], d['shop'])}) = <b>+{d['gain']:,}</b> ({d['pct']}%)\n  {d['url']}")
+                         f"({SHOP.get(d['shop'], d['shop'])}) = <b>+{d['gain']:,}</b> ({d['pct']}%)\n  {d['url']}"
+                         + (f"\n  ⚠️ 価格.com là màu {d['color']} — hỏi tiệm kai có cùng giá không" if d.get("color") else "")
+                         + ("\n  ⚠️ cần kiểm (chênh >20%: đúng mẫu/ngàm/màu?)" if d.get("check") and not d.get("color") else ""))
         lines.append("⚠️ Giá 価格.com có thể chưa gồm ship / hết hàng; kai là giá web tiệm cho hàng mới chưa mở — tự kiểm tra trước khi mua.")
         notify("\n".join(lines))
 
