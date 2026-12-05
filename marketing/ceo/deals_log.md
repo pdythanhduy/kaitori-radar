@@ -28,3 +28,10 @@
 - WebSearch "定価以上 買取 12月" không ra món cụ thể có nguồn 48h (box デュエマ DM26-RP3 còn dưới giá gốc — price-base).
 - **Cải tiến code:** (1) cờ màu: tiêu đề 価格.com có [màu] mà tên tiệm kai không ghi → Telegram ghi "⚠️ màu X — hỏi tiệm"; (2) không gửi lại Telegram deal y hệt lần trước (cùng link, giá không rẻ hơn) để bớt tin lặp.
 - **Bài học:** 価格.com đã cạn deal; cần nguồn sale theo giờ (楽天/Yahoo API — chờ ID user).
+
+### 05/12
+- **Kết quả (11:02):** kiểm 123 món, **2 deal**: (1) **Xbox Series X Digital EP2-00708** 109.980円 (Amazon.co.jp, 在庫あり) → kai 116.700 (ルデヤ; 1丁目 116.500, 森森 116.300) = **+6.720 (6,1%)** — món mới, 5 tiệm kai có giá, màu duy nhất (ロボット ホワイト) nên cờ màu là báo thừa; (2) WH-1000XM4 36.077円 (携帯空間) → kai 45.800 = +9.723 — ngày thứ 4, vẫn màu ミッドナイトブルー (hỏi tiệm).
+- Gần hoà vốn: WH-ULT900N +200, PS5 Slim CFI-2200B01 +1, ATH-TWX9MK2 −539, Switch 2 JP −700.
+- WebSearch "定価超え 新品 12月" không ra món cụ thể có nguồn 48h (price-base Switch 2 JP 44–52,5k, khớp kai 54,5k).
+- **Sửa code:** deal_scan đọc nhầm người bán = "無料" khi dòng 最安 có điểm thưởng ("1,100 円相当") → bỏ qua phần điểm; kiểm thử Xbox → Amazon.co.jp / 在庫あり.
+- **Bài học:** máy game (Xbox) bắt đầu có chênh khi Amazon giảm giá; lần sau cờ màu nên bỏ qua khi [..] chỉ là dung lượng + màu duy nhất. Vẫn cần nguồn sale theo giờ (楽天/Yahoo API — chờ ID user).

@@ -91,7 +91,7 @@ def kakaku_low(kid: str, model: str, name: str = "") -> dict | None:
     m = re.search(r"最安価格\s*([\d,]+)\s*円", t)
     if not m:
         return None
-    s = re.search(r"\(最安\)\s*\S+\s*(在庫あり|在庫なし|お取り寄せ|\S+)\s*(?:店頭販売あり\s*)?(\S+)", t)
+    s = re.search(r"\(最安\)\s*(?:[\d,]+\s*円相当\s*)?\S+\s*(在庫あり|在庫なし|お取り寄せ|\S+)\s*(?:店頭販売あり\s*)?(\S+)", t)
     col = re.search(r"\[([^\]]{1,20})\]", title)
     return {"low": int(m[1].replace(",", "")), "stock": s[1] if s else "?", "seller": s[2] if s else "?",
             "title": re.sub(r"\s*価格比較.*", "", title).strip()[:80],
