@@ -1085,6 +1085,42 @@ Chỉ gồm mẫu có <b>từ 3 tiệm</b> báo giá; xếp theo số tiệm có
                 "Giá thu mua điện thoại Android mới (Google Pixel, Galaxy, OPPO Reno A, AQUOS, Xperia) ở các tiệm kaitori Nhật. Tự cập nhật mỗi giờ.",
                 "Giá Android", "🤖 Giá thu mua điện thoại Android hôm nay", body_an)
 
+    # 30th CELEBRATION (05/12: 04/12 món được bấm sang tiệm nhiều nhất (5), vào từ link "30" ×4, nhiều đợt bốc thăm; chưa có trang VI)
+    c30 = sorted([i for i in items.get("card", []) if re.search(r"30th", i["name"], re.I) and not i["name"].startswith("PSA")
+                  and i["n_shops"] >= 2], key=lambda i: (-i["n_shops"], -i["best"]))
+    if c30:
+        c_rows = []
+        for it in c30[:20]:
+            ps = sorted([kv for kv in it["prices"].items() if kv[1] and kv[1].get("price")], key=lambda kv: -kv[1]["price"])
+            if not ps:
+                continue
+            link = f'<a href="/p/{it["_slug"]}/">{e(it["name"].strip())}</a>' if it.get("_slug") else e(it["name"].strip())
+            c_rows.append(f"<tr><td>{link}</td><td><b>{_yen(ps[0][1]['price'])}</b><br><small>{e(sname(ps[0][0]))}</small></td>"
+                          f"<td>{_yen(ps[-1][1]['price'])}</td><td>{it['n_shops']}</td></tr>")
+        top = c30[0]
+        hi = max(c30, key=lambda i: i["best"])
+        body_c30 = f"""
+<p class="upd">Giá cập nhật: {upd} JST (tự động mỗi giờ)</p>
+<p>Giá thu mua <b>Pokémon 30th CELEBRATION</b> (kỷ niệm 30 năm) mới chưa mở ở các tiệm kaitori Nhật: box 拡張パック 30th CELEBRATION (M6a),
+FUTURISTIC BOX, プレミアムデッキセット, カードセット 9種… Chỉ gồm món có <b>từ 2 tiệm</b> báo giá; xếp theo số tiệm có giá.</p>
+<h2>Giá 30th CELEBRATION từng món</h2>
+<div class="tw"><table class="pt"><thead><tr><th>Tên tiệm ghi</th><th>Cao nhất</th><th>Thấp nhất</th><th>Số tiệm</th></tr></thead><tbody>{''.join(c_rows)}</tbody></table></div>
+<h2>Điều kiện thu mua cần biết</h2>
+<ul class="tips">
+<li><b>Box còn シュリンク</b> (màng co nguyên) mới được giá như bảng; mất màng / đã mở thì tiệm không thu hoặc giảm mạnh.</li>
+<li><b>Mua nhiều box:</b> vài tiệm giá khác khi bán theo カートン (thùng) hoặc giới hạn số lượng — xem trang từng món.</li>
+<li><b>Đang có nhiều đợt bốc thăm</b> (Pokémon Center, エディオン, GEO…): xem <a href="/guide/lich-san-hang/">lịch săn hàng</a> kèm giá kai từng đợt.</li>
+</ul>
+<p class="cta"><a href="/vi/?q=30th">Xem giá 30th ở tất cả tiệm →</a></p>
+{FB}
+{vi_faq([("Box 30th CELEBRATION bán kai được bao nhiêu?", f"{top['name'].strip()}: cao nhất {_yen(top['best'])} ({sname(top['best_shop'])}), {top['n_shops']} tiệm có giá, lúc {upd} JST."),
+         ("Món 30th nào giá kai cao nhất?", f"{hi['name'].strip()}: cao nhất {_yen(hi['best'])} ({sname(hi['best_shop'])})."),
+         ("Bốc thăm 30th ở đâu?", "Xem trang Lịch săn hàng (/guide/lich-san-hang/): các đợt đang mở, hạn và điều kiện, cập nhật mỗi sáng.")])}
+<p class="small">Giá là giá công khai trên web các tiệm cho hàng mới chưa mở; giá thực tế có thể khác. Không phải lời khuyên mua bán hay đầu tư.</p>"""
+        vi_page("/guide/gia-kai-30th-celebration/", "Giá kai Pokémon 30th CELEBRATION hôm nay ở các tiệm Nhật | Kaitori Price",
+                "Giá thu mua box Pokémon 30th CELEBRATION (M6a), FUTURISTIC BOX, プレミアムデッキセット ở các tiệm kaitori Nhật. Tự cập nhật mỗi giờ.",
+                "Giá 30th CELEBRATION", "🎂 Giá thu mua Pokémon 30th CELEBRATION hôm nay", body_c30)
+
     # tai nghe Sony (02/12: WF-1000XM6 3 lượt xem 30/11; deal_scan thấy WH-1000XM4 giá 価格.com < kai; 77 món audio Sony, chưa có trang VI)
     sns = sorted([i for i in items.get("audio", []) if re.match(r"model:(?:WH|WF)-", i.get("key", "")) and i["n_shops"] >= 3],
                  key=lambda i: (-i["best"]))
@@ -1322,6 +1358,7 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
         ("shop", "🏪 Bán cho tiệm", [card("/guide/lich-san-hang/", "📅", "Lịch bốc thăm & phát hành: Pokémon, One Piece, máy game", "抽選 / ngày bán sắp tới + giá kai tiệm đang thu, đọc từ trang chính thức mỗi ngày"),
                                    card("/guide/lich-pokemon/", "📅", "Lịch phát hành & bốc thăm thẻ Pokémon", "Ngày bán, bốc thăm sắp tới + giá kai hiện tại"),
                                    card("/guide/gia-kai-pokemon-box/", "🃏", "Giá thu mua hộp thẻ Pokémon hôm nay", "Tên gọi trong nhóm (Box 30th, set 9…) → giá từng tiệm"),
+                                   card("/guide/gia-kai-30th-celebration/", "🎂", "Giá thu mua Pokémon 30th CELEBRATION", "Box M6a, FUTURISTIC BOX, デッキセット → giá từng tiệm + lịch bốc thăm"),
                                    card("/guide/gia-kai-may-game/", "🎮", "Giá thu mua máy game hôm nay", "Switch 2, PS5, PS5 Pro, Portal… → giá từng tiệm"),
                                    card("/guide/gia-kai-galaxy-a25/", "📱", "Giá thu mua Galaxy A25 hôm nay", "Từng mã máy (SC-53F, SCG33, SM-A253…) → giá từng tiệm"),
                                    card("/guide/gia-kai-instax-cheki/", "📸", "Giá thu mua チェキ (instax) hôm nay", "mini Evo, mini 99, WIDE… từng màu → giá từng tiệm"),

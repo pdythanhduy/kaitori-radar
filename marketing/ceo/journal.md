@@ -371,3 +371,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Trend (có nguồn):** 京东 giảm 700元 iPhone 18 Pro từ 01/12 (IT之家); PCO bốc thăm 30th 1–7/12 (đã có, tự động); Switch 2 không có tin giảm giá (bán giảm 37%, Notebookcheck); PS5 Pro không đợt mở. events.json không đổi (X đăng xuất).
 - **Đã làm:** (1) **trang VI mới /guide/gia-kai-dien-thoai-android/** (40 mẫu Pixel/Galaxy/OPPO/AQUOS/Xperia ≥3 tiệm; top Pixel 9a 256GB 78k 5 tiệm; FAQ tự tính; thẻ trong Hướng dẫn); sitemap 586. (2) stock_watch: sửa báo nhầm 楽天ブックス "販売期間外" (user phàn nàn) — chỉ báo khi có tín hiệu mua được rõ; gamenv bỏ tin phủ định.
 - **Chờ user:** (1) đăng nhập lại X hoặc cho tạm dừng lịch X Osaka; (2) Search Console; (3) Yahoo Client ID / 楽天 App ID; (4) A8; (5) kênh LINE/Telegram giá — chỉ đề xuất.
+
+### 05/12/2026 (web; FB bình luận dừng; X đăng nhập lại từ 04/12)
+- **Hôm qua (04/12):** Cloudflare **53 lượt truy cập / 78 lượt xem** (03/12: 49/109). Nguồn: gõ thẳng/Zalo/LINE 45, **Facebook 6**, Yahoo検索 2, Google 0. Path: / 34, /vi/ 13, **/guide/pokeca-box-kaitori/ 7**, Duo 256 5, AirPods Pro 3 4, **M6a 30th 3**. Điện thoại 33 / máy tính 20.
+  - events_report: **37 máy** (03/12: 39), mới 27, quay lại 10 = 27% (thấp nhất tuần). Vào từ link 20 (18PM 9, trang chủ 5, "30" 4). **Bấm sang tiệm 11** (03/12: 3): **30th CELEBRATION 5** (từ trang box + trang món), AirPods Pro 3 → ゲストモバイル 2. Tìm 2 (vr2, フィルム), không ra 0. Dải "lần trước bạn xem": hiện 25, bấm 0.
+- **Nhận định:** lượt vào giữ ~50/ngày không FB (4 ngày tăng/giữ). Box 30th CELEBRATION là món kéo bấm tiệm nhiều nhất + đang có rất nhiều đợt bốc thăm (PCO 1–7/12, エディオン, 平和堂, GEO…) → nhu cầu tra giá kai 30th cao. Tỉ lệ quay lại giảm (41% → 27%).
+- **Trend (có nguồn):** không có tin 24h mới về giá kai iPhone (PRICE BASE 11/2026 18PM 256 187k, thấp hơn kai web 230k); Switch 2/PS5 không giảm giá thân máy (selectra); ポケカ tháng 12 chỉ có PCO 30th 1–7/12 (chính thức). Bốc thăm thêm sáng nay: エディオン 30th + イーブイex (hạn 6/12), 平和堂 10 box (hạn 6/12). Radar: kai 18PM 256 230k (+1k), Duo 512 393k, HKD 20,56円.
+- **Đã làm:** **trang VI mới /guide/gia-kai-30th-celebration/** (4 món ≥2 tiệm: M6a 17.000円 1丁目 7 tiệm, FUTURISTIC BOX 37.000円; FAQ; link sang lịch săn hàng; thẻ cạnh box Pokémon); sitemap 590.
+- **Thí nghiệm:** dải "lần trước bạn xem" 25 hiện / 0 bấm hôm qua (tổng ~2 bấm/170 hiện) → xem lại 06/12, nghiêng về tắt.
+- **Chờ user:** (1) Search Console; (2) Yahoo Client ID / 楽天 App ID; (3) A8; (4) kênh LINE/Telegram giá — chỉ đề xuất.
