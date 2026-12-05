@@ -36,3 +36,10 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 - cron e9f43d95 · 4,19,34,49 9-21 · X Osaka PS5 Pro (Chrome 5dba7d37, chỉ đọc) → Telegram. Seen: marketing/ceo/x_osaka_seen.txt.
 - Khi gia hạn 06/12: tạo lại cron này + chạy lại stock_watch --loop.
 - cron e966194d · 27 10 · CEO săn món có lời: radar/deal_scan.py --send → Telegram, log marketing/ceo/deals_log.md. Tạo lại khi gia hạn 06/12.
+
+## Gia hạn 06/12/2026 07:41
+- Xoá + tạo lại (10 lịch, đều tạo 22/11–01/12): radar thị trường e349422c (23 8) · radar HK cc7ff919 (33 13) · Chuyển mạng 1円 5a80581b (13 9 T2,T5) · CEO 6b7c1f2b (47 8) · săn trend 309617a7 (47 11,17) · kiểm tra web mỗi giờ c078592f (52 9-22) · PS5 Pro X 34a742f7 (17 12) · lịch săn hàng 抽選 2795abce (13 8) · X Osaka PS5 Pro 57b687e5 (4,19,34,49 9-21) · CEO săn món có lời fc39aec3 (27 10).
+- Prompt mới: các lịch đọc X dừng ngay nếu gặp trang xác minh x.com/account/access (X bắt xác minh chống bot từ 05/12 ~12:35; bot không vượt, chờ user tự xác minh). CEO/săn trend bỏ hẳn phần FB.
+- KHÔNG tạo lại FB Thảo Diệp (bình luận/xin vào nhóm) — user dừng 01/12. Lịch FB cũ Thành Duy vẫn TẮT.
+- stock_watch --loop vẫn chạy (log 07:39 06/12).
+- Lượt gia hạn kế: 3110f8ea → 12/12 7:41.
