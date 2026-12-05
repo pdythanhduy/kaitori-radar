@@ -1,20 +1,21 @@
-# Trend — quét 04/12/2026 18:20 JST (cập nhật từ 12:20)
+# Trend — quét 05/12/2026 12:20 JST
 
 ## ⚡ Giá đổi trong ngày (giá web tiệm cao nhất, site/data/cat so hist; ≥3 tiệm)
-- Box Pokémon (giữ nguyên từ 12:20, không giảm thêm):
-  - 【SV3】黒炎の支配者 17.500 → 14.500 (−17%; 森森 hạ, 1丁目 14.500).
-  - 【M2】インフェルノX 14.000 → 12.500 (−10,7%; 当番 hạ còn 11.800).
-  - −500 (≈−7%): メガブレイブ, ニンジャスピナー; テラスタルフェスex 16.000 → 15.000; 超電ブレイカー 25.000.
-  - Tăng: 30th CELEBRATION 16.800 → 17.200 (+2,4%, 1丁目), OP-17 7.000 (+7,7%), ハドウシーカー 7.000 (当番).
-- Game: PS5 デジタル 30周年 CFI-2000B30 96.000 → 105.000 (+9.000, 1丁目 — tăng tiếp từ 100.000 lúc 12:20).
-- Phone: iPhone 16 Plus 256GB 133.000 (+3.000, ケータイゴッド). iPhone 18 / Duo / 17, Switch 2, PS5 Pro: không đổi ≥2% hay ≥3.000円.
+- Box Pokémon HỒI sau 4 tuần giảm:
+  - 【M2】インフェルノX 12.500 → 14.000 (+12%, 当番 dẫn; 7 ngày trước 15.500)
+  - 30th CELEBRATION FUTURISTIC BOX 37.000 → 39.000 (+5%, 当番; 7 ngày trước 45.000)
+  - giảm nhẹ: メガブレイブ 6.500 → 6.000 (森森), レイジングサーフ 13.000 → 12.500 (1丁目)
+- iPhone: 18 Pro Max / Duo đứng giá (18PM 256 230k, Duo 512 393k — radar sáng). 17 Pro Max 1TB 241.300 → 245.300 (+4.000, ゲストモバイル).
+- PS5 tay cầm GTA VI limited 16.800 → 16.000 (森森); Switch 2 / PS5 thân máy không đổi ≥2%.
 
-## 🗣 Cộng đồng
-- Không có ghi chép mới (bình luận FB dừng). Mối lo mở: box S&V cũ + M-series giảm (market-concerns 04/12).
+## 🗣 Chủ đề đang hỏi nhiều (web + market-concerns.md; bình luận FB đang dừng)
+- Box Pokémon giảm 4 tuần liền → "đã chạm đáy chưa?" (hôm nay hồi nhẹ ở box M-series/FUTURISTIC).
+- Bốc thăm 30th CELEBRATION dày đặc (PCO 1–7/12, エディオン/平和堂 tới 6/12) → người trúng hỏi bán ở đâu được giá.
+- Khách web vào nhiều nhất: 18 Pro Max, Duo, box 30th (events_report 04/12).
 
-## 📰 Tin (24–48h)
-- PCO bốc thăm hàng 30 năm tới 7/12 (pokemoncenter-online.com). ノジマ 福袋 PS5 Pro giá gốc, hạn 13/12 (tin X tổng hợp, đã thêm lịch).
-- Không có tin mới về giá thu iPhone 18 tháng 12 (gori.me: Duo giảm ~15% ở Nhật, bài cũ).
+## 📰 Tin (24–48h, có nguồn)
+- Không có tin mới 24–48h về giá kai iPhone 18 / tái bán Pokémon tuần này (WebSearch 05/12). PCO bốc thăm 30th 1–7/12 vẫn đang mở (pokemoncenter-online.com/news/?id=20261127).
 
-## 🎯 Góc đề xuất (nếu bình luận lại)
-- Người giữ PS5 30周年 bản Digital: kai vừa lên 105.000 (1丁目) — nêu số + giờ; người hỏi box đắt: 黒炎/インフェルノX vừa hạ 11–17%, link /guide/gia-kai-pokemon-box/; không dự đoán.
+## 🎯 Góc đề xuất (khi bình luận lại / bài nhóm)
+- "Box 30th / FUTURISTIC hôm nay hồi lại 39k (当番) sau khi rơi từ 45k — trúng bốc thăm thì so giá ở kaitoriprice.com/guide/gia-kai-30th-celebration/".
+- Chỉ nói số đã qua, không đoán đáy, không khuyên giữ/bán.

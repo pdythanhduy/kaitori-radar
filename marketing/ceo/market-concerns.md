@@ -120,3 +120,6 @@ Tài liệu cho đội CEO và các lịch săn trend: người bán đang lo g�
 
 ## 04/12 12:20 — Box đắt giảm mạnh trong ngày
 - 黒炎の支配者 17.500 → 14.500 (森森 hạ giá), インフェルノX 14.000 → 12.500 (当番 hạ còn 11.800). Box S&V cũ giảm tuần 4; nay lan sang box M-series. Nguồn: giá web tiệm (site/data/cat, hist card.json). Không thấy tin 再販 có nguồn giải thích.
+
+## 05/12 12:20 — Box Pokémon hồi nhẹ sau 4 tuần giảm
+- インフェルノX 12.500 → 14.000 (+12%), FUTURISTIC BOX 37.000 → 39.000 (+5%) (当番 nâng; giá web tiệm, site/data/cat so hist card.json). Vẫn thấp hơn 7 ngày trước (15.500 / 45.000). Không có tin có nguồn giải thích; chưa phải xu hướng.
