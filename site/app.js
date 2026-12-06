@@ -116,6 +116,106 @@
     }).join("") + "</div>";
   }
 
+  // ================= 📅 "Hôm nay" (/vi/, 06/12/2026): giá kai iPhone biến động · bốc thăm Pokémon · món ♥ — lý do mở web mỗi ngày
+  // Dữ liệu: data/today.json (radar/pages.py today_json, sinh lúc build) + data/cat/*.json cho món ♥. Mỗi phần tự xử lý
+  // lúc đang tải / trống / lỗi để phần khác và ô tìm kiếm vẫn chạy. Mốc "lần bạn xem" lưu trong kp_mine.watch[id].v = {p, t}
+  // (theo ID phiên bản cat|key), chỉ cập nhật khi mở chi tiết món đó (markViewed).
+  const jstNow = () => new Date(Date.now() + 9 * 36e5);
+  const jstDay = (d = jstNow()) => d.toISOString().slice(0, 10);
+  const WDV = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
+  const dShow = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); if (!m) return ""; const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return `${+m[3]}/${+m[2]} (${WDV[d.getUTCDay()]})`; };
+  const tsShow = (ts) => { const m = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})/.exec(ts || ""); if (!m) return ""; return m[1] === jstDay() ? m[2] : `${dShow(m[1]).split(" ")[0]} ${m[2]}`; };
+  const vqUrl = (name, id) => `/vi/?q=${encodeURIComponent(name)}&item=${encodeURIComponent(id)}`;
+  const ICO_SHARE = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg>';
+  const dYen = (d) => `${d > 0 ? "▲" : "▼"}${Math.abs(d).toLocaleString("ja-JP")}円`;
+  let todayData = null, todayErr = false, todayShown = false;
+  function markViewed(it) {
+    if (!it || !it.best) return;
+    const w = mine.watch[idOf(it)]; if (!w) return;
+    w.v = { p: it.best, t: Date.now() }; w.seen = it.best;
+    try { saveMine(); } catch {}
+  }
+  function todayOn() { return lang === "vi" && st.view === "home" && !st.q; }
+  async function renderToday() {
+    const el = $("#today"); if (!el) return;
+    el.hidden = !todayOn(); if (el.hidden) return;
+    const box = (cls, title, body, more = "") => `<div class="td-c ${cls}"><div class="td-h"><h2>${title}</h2>${more}</div>${body}</div>`;
+    const wait = '<div class="td-e">Đang tải…</div>';
+    const paint = (mv, ev, wl) => { el.innerHTML = `<div class="td-in"><div class="td-t">📅 Hôm nay <small>${esc(dShow(jstDay()))} · giờ Nhật (JST)</small></div><div class="td-g">${mv}${ev}${wl}</div></div>`; };
+    const mvBox = (b) => box("td-mv", "📱 Giá kai iPhone biến động", b, '<small>so với hôm qua</small>');
+    const evBox = (b) => box("td-ev", "🎟 Bốc thăm Pokémon", b, '<a class="td-more" href="/guide/lich-pokemon/" data-tk="cal">Xem lịch đầy đủ →</a>');
+    const wlBox = (b, n) => box("td-wl", "♥ Món mình theo dõi", b, n ? '<button class="td-more" data-v="mine" type="button">Xem tất cả →</button>' : "");
+    if (!todayData && !todayErr) paint(mvBox(wait), evBox(wait), wlBox(wait, 0));
+    const [d, wl] = await Promise.all([
+      todayData || todayErr ? todayData : fetch("data/today.json" + bust).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => (todayData = j)).catch(() => { todayErr = true; return null; }),
+      todayWatch().catch(() => '<div class="td-e">Chưa tải được giá món đã lưu, thử tải lại trang.</div>'),
+    ]);
+    if (!todayOn()) { el.hidden = true; return; }
+    const err = '<div class="td-e">Chưa tải được dữ liệu, thử tải lại trang sau.</div>';
+    paint(mvBox(d ? todayMovers(d) : err), evBox(d ? todayEvents(d) : err), wlBox(wl, Object.keys(mine.watch).length));
+    if (!todayShown) { todayShown = true; window.kpTrack?.("today_show", { n: Object.keys(mine.watch).length ? "watch" : "nowatch" }); }
+  }
+  function todayMovers(d) {
+    // chỉ món có mốc đúng ngày hôm qua (pages.py đã lọc); dữ liệu cũ (build hôm trước) thì không gọi là "hôm nay"
+    const rows = (d.movers || []).filter((m) => m && m.best && m.d && d.today === jstDay()).slice(0, 3);
+    if (!rows.length) return '<div class="td-e">Hôm nay giá kai iPhone chưa đổi đáng kể so với hôm qua.</div>';
+    return '<ul class="td-l">' + rows.map((m) => `<li><a class="td-i" href="${esc(vqUrl(m.name, m.id))}" data-tk="item" data-n="${esc(m.name)}">
+      <span class="td-n">${esc(m.name)}</span><span class="td-p">${yen(m.best)} <b class="${m.d > 0 ? "up" : "dn"}">${dYen(m.d)}</b></span>
+      <small>${esc(SH[m.shop]?.name || m.shop)} trả cao nhất · cập nhật ${esc(tsShow(m.ts))}</small></a>
+      <button class="td-sh" type="button" data-url="${esc(location.origin + vqUrl(m.name, m.id))}" data-title="${esc(m.name)}" data-text="${esc(`${m.name}: giá thu mua cao nhất ${yen(m.best)} (${SH[m.shop]?.name || ""}), ${dYen(m.d)} so với hôm qua`)}" aria-label="Chia sẻ">${ICO_SHARE}</button></li>`).join("") + "</ul>";
+  }
+  function todayEvents(d) {
+    const now = jstNow().toISOString();
+    const td = now.slice(0, 10), hm = now.slice(11, 16);
+    const evs = (d.events || []).filter((x) => {
+      if (!x?.date) return false;
+      const end = x.end || x.date;
+      return end > td || (end === td && (!x.end_time || hm < x.end_time));
+    }).map((x) => ({ ...x, open: x.date <= td }));
+    const lot = evs.filter((x) => x.kind === "lottery" || x.kind === "online");
+    const use = (lot.length >= 3 ? lot : lot.concat(evs.filter((x) => !lot.includes(x))))
+      .sort((a, b) => (b.official - a.official) || (b.open - a.open) || ((a.open ? a.end || a.date : a.date).localeCompare(b.open ? b.end || b.date : b.date)))
+      .slice(0, 3);
+    if (!use.length) return '<div class="td-e">Hiện chưa có đợt bốc thăm nào đang mở. Xem lịch để biết đợt sắp tới.</div>';
+    const KL = { lottery: "Bốc thăm", online: "Bán online", release: "Phát hành" };
+    return '<ul class="td-l">' + use.map((x) => {
+      const last = x.open && (x.end || x.date) === td;
+      const stt = x.open ? (last ? '<b class="td-st hot">Hết hạn hôm nay</b>' : '<b class="td-st on">Đang mở</b>') : '<b class="td-st soon">Sắp mở</b>';
+      const deadline = `${dShow(x.end || x.date)}${x.end_time ? " " + x.end_time : ""}`;
+      const when = x.open ? (x.end || x.end_time ? `Hạn ${deadline}` : `Ngày ${dShow(x.date)}`) : `Mở ${dShow(x.date)}${x.time ? " " + x.time : ""}${x.end || x.end_time ? ` → hạn ${deadline}` : ""}`;
+      const calUrl = location.origin + "/guide/lich-pokemon/#" + encodeURIComponent(x.id || "");
+      const src = x.src ? `<a class="td-src" href="${esc(x.src)}" target="_blank" rel="noopener nofollow" data-tk="src" data-n="${esc(x.title)}">${x.official ? "Trang đăng ký / thông báo chính thức ↗" : "Nguồn tin (chưa xác nhận chính thức) ↗"}</a>` : "";
+      return `<li><div class="td-i"><span class="td-n">${stt} ${KL[x.kind] && !x.title.toLowerCase().includes(KL[x.kind].toLowerCase()) ? esc(KL[x.kind]) + " · " : ""}${esc(x.title)}</span><small>${esc(when)} · ${esc(x.where || "")}</small>${src}</div>
+        <button class="td-sh" type="button" data-url="${esc(calUrl)}" data-title="${esc(x.title)}" data-text="${esc(`${KL[x.kind] || ""} Pokémon: ${x.title} (${when})`)}" data-ev="1" aria-label="Chia sẻ">${ICO_SHARE}</button></li>`;
+    }).join("") + "</ul>";
+  }
+  async function todayWatch() {
+    const ids = Object.keys(mine.watch);
+    if (!ids.length) return '<div class="td-e">Bấm <b>♡</b> trên thẻ giá của món bạn quan tâm (vd iPhone đang giữ) — mỗi ngày giá mới sẽ hiện ở đây.</div>';
+    const m = await mineItems(), now = Date.now();
+    const rows = ids.map((id) => ({ id, w: mine.watch[id], it: m.get(id) }))
+      .map((x) => ({ ...x, base: x.w.v?.p ?? x.w.seen, d: x.it && (x.w.v?.p ?? x.w.seen) ? x.it.best - (x.w.v?.p ?? x.w.seen) : 0 }))
+      .sort((a, b) => (!!b.it - !!a.it) || (Math.abs(b.d) - Math.abs(a.d)));
+    return '<ul class="td-l">' + rows.slice(0, 5).map(({ w, it, base, d }) => {
+      if (!it) return `<li><div class="td-i"><span class="td-n">${esc(w.name || "")}</span><small>Hiện không tiệm nào đăng giá</small></div></li>`;
+      const ago = w.v?.t ? T().recAgo((now - w.v.t) / 36e5) : "";
+      const chg = !base ? "<small>Chưa có mốc so sánh</small>" : d ? `<small><b class="${d > 0 ? "up" : "dn"}">${dYen(d)}</b> từ lần bạn xem${ago ? ` (${ago})` : ""}</small>` : `<small>Không đổi từ lần bạn xem${ago ? ` (${ago})` : ""}</small>`;
+      return `<li><a class="td-i" href="${esc(vqUrl(it.name, idOf(it)))}" data-tk="watch" data-n="${esc(it.name)}"><span class="td-n">${esc(it.name)}</span><span class="td-p">${yen(it.best)} <small>· ${esc(SH[it.best_shop]?.name || "")}</small></span>${chg}</a></li>`;
+    }).join("") + "</ul>";
+  }
+  async function shareLink(url, title, text, kind) {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, text, url });
+        window.kpTrack?.("today_share", { step: kind, item: title });
+        return;
+      } catch (err) { if (err?.name === "AbortError") return; }
+    }
+    try { await navigator.clipboard.writeText(text + "\n" + url); } catch { toast(url); return; }
+    window.kpTrack?.("today_share", { step: kind, item: title });
+    toast(T().linkCopied);
+  }
+
   // ================= static text
   function applyLang() {
     document.documentElement.lang = lang;
@@ -528,6 +628,10 @@
     $("#hint").textContent = $("#mhint").textContent = st.q ? T().hintQ(st.q, view.length.toLocaleString()) : T().hintCat(T().cats[st.cat], view.length.toLocaleString(), CATS[st.cat]?.multi?.toLocaleString() || 0);
     renderFacets(); renderActive(); renderQuick(); paint(true);
     if (st.q && st.q === landQ && view.length && view.length <= 3) noteSeen(view[0]);
+    if (landItem && !viewedLandItem && view.length === 1 && idOf(view[0]) === landItem) {
+      viewedLandItem = true;
+      markViewed(view[0]);
+    }
     // 07/11/2026: vào từ link (?q= trong bình luận FB) → chỉ hiện câu trả lời (thẻ giá), ẩn thanh lọc/sắp xếp; đo lúc thẻ giá lọt vào màn hình
     const landing = !!st.q && st.q === landQ && view.length > 0 && view.length <= 3;
     document.body.classList.toggle("landq", landing);
@@ -544,6 +648,7 @@
     if (document.body.classList.contains("side-open")) updApply();
   }
   async function render() {
+    if (st.q !== landQ) landItem = "";
     // 12/11: gõ tên nhóm hàng chung chung tiếng Việt ("thẻ", "thẻ bài", "máy game") không ra món nào → mở thẳng nhóm hàng
     if (st.q) {
       const g = st.q.normalize("NFC").toLowerCase().replace(/\s/g, "");
@@ -559,6 +664,7 @@
     const ttl = st.q ? `「${st.q}」` : st.view === "cat" ? (lang === "ja" ? CAT_JA[st.cat] : T().cats[st.cat]) : "";
     document.title = ttl ? `${ttl} ${lang === "ja" ? "買取価格比較｜買取プライス" : "– so sánh giá thu mua｜Kaitori Price"}` : (lang === "ja" ? TITLE0 : "Kaitori Price｜So sánh giá thu mua iPhone, máy game, thẻ Pokémon ở Nhật");
     chips(); renderRecent();
+    renderToday();
     // thống kê: 1 page_view mỗi lần đổi màn hình, gửi SAU khi URL đã cập nhật
     const pv = (url) => { history.replaceState(null, "", new URL(url, location.href).href); if (url !== lastPv) { lastPv = url; window.kpPage?.(); } };
     if (st.view === "deals" && !st.q) { pv("?v=deals"); return renderDeals(); }
@@ -567,8 +673,13 @@
     if (st.view === "home" && !st.q) { renderNews(); renderPfTeaser(); }
     if (!listMode) { pv("./"); return; }
     $("#hint").textContent = "…";
-    if (st.q && /^\d{8,14}$/.test(st.q.trim())) { if (await openByJan(st.q.trim(), "typed")) return; }
-    if (st.q) {
+    if (!landItem && st.q && /^\d{8,14}$/.test(st.q.trim())) { if (await openByJan(st.q.trim(), "typed")) return; }
+    if (landItem) {
+      const item = landItem, cat = item.split("|", 1)[0];
+      const [items] = await Promise.all([loadCat(cat), loadHist(cat)]);
+      if (landItem !== item) return;
+      base = items.filter((it) => idOf(it) === item);
+    } else if (st.q) {
       // từ lóng hay gõ trong nhóm FB: "18 prm" / "18pm" = 18 Pro Max, "ip18" = iPhone 18, gõ thiếu "iphon"
       const nq = (s) => s.replace(/(?:mark|mk)([2-5])(?!\d)/g, (_, d) => "mark" + ["", "", "ii", "iii", "iv", "v"][d]).replace(/prm|pro?max/g, "promax").replace(/(\d)pm(?=\d|$)/g, "$1promax")
         .replace(/^ip(?=\d)/, "iphone").replace(/iphon(?!e)/g, "iphone").replace(/dou|duoo/g, "duo")
@@ -608,9 +719,10 @@
       base = (await Promise.all([loadCat(st.cat), loadHist(st.cat)]))[0];
     }
     refresh();
-    pv(st.q ? "./?q=" + encodeURIComponent(st.q) : "?c=" + st.cat);
+    const itemParam = landItem ? "&item=" + encodeURIComponent(landItem) : "";
+    pv(st.q ? "./?q=" + encodeURIComponent(st.q) + itemParam : "?c=" + st.cat);
   }
-  let lastPv = null, sidx = null, landQ = "", priceSeen = false;
+  let lastPv = null, sidx = null, landQ = "", landItem = "", viewedLandItem = false, priceSeen = false;
   function clearFilters() { for (const k in st.f) st.f[k].clear(); st.price = 0; st.multi = st.gap = false; }
 
   // ================= Của tôi
@@ -624,7 +736,7 @@
     if (!Object.keys(mine.watch).length) { $("#news").innerHTML = ""; updMineBadge(0); return; }
     const m = await mineItems(), ch = changedWatch(m), t = T();
     updMineBadge(ch.length);
-    if (!ch.length) { $("#news").innerHTML = ""; return; }
+    if (!ch.length || lang === "vi") { $("#news").innerHTML = ""; return; }  // VI: món ♥ đã hiện trong mục "Hôm nay"
     const li = ch.slice(0, 4).map(({ w, it }) => { const d = it.best - w.seen;
       return `<li><span>${esc(it.name)}</span><b class="${d > 0 ? "up" : "dn"}">${d > 0 ? "▲" : "▼"}${Math.abs(d).toLocaleString()}円</b></li>`; }).join("");
     $("#news").innerHTML = `<button class="news" data-v="mine"><div class="news-t">🔔 ${t.newsTitle(ch.length)}</div><ul>${li}</ul><span class="news-go">${t.newsGo} →</span></button>`;
@@ -666,7 +778,11 @@
       ${await pushBox(watch)}
       ${watch.length ? `<div class="list">${wcards}</div>${gone ? `<ul class="wgone">${gone}</ul>` : ""}` : `<p class="mempty">${t.watchEmpty}</p>`}`;
     // đã xem → cập nhật mốc "lần trước"
-    for (const { id, it } of watch) if (it) mine.watch[id].seen = it.best;
+    for (const { id, it } of watch) if (it) {
+      const w = mine.watch[id];
+      w.v ??= { p: w.seen ?? 0 };
+      w.seen = it.best;
+    }
     saveMine(); updMineBadge(0);
   }
   // ================= 🔔 cảnh báo giá qua Web Push (Worker kaitori-push lưu đăng ký, cron gửi khi giá đạt điều kiện)
@@ -750,7 +866,7 @@
   function toggleWatch(id) {
     const it = REG.get(id);
     if (mine.watch[id]) delete mine.watch[id];
-    else if (it) mine.watch[id] = { cat: it.cat, key: it.key, name: it.name, seen: it.best, at: it.best };
+    else if (it) mine.watch[id] = { cat: it.cat, key: it.key, name: it.name, seen: it.best, at: it.best, v: { p: it.best, t: Date.now() } };
     saveMine();
     document.querySelectorAll(`.fav[data-id="${CSS.escape(id)}"]`).forEach((b) => { const on = !!mine.watch[id]; b.classList.toggle("on", on); b.textContent = on ? "♥" : "♡"; });
     document.querySelectorAll(`.bell[data-id="${CSS.escape(id)}"]`).forEach((b) => { const v = mine.watch[id]?.target; b.classList.toggle("on", !!v); b.textContent = v ? "🔔 " + yen(v) : T().bellBtn; });
@@ -758,6 +874,7 @@
     window.kpTrack?.(mine.watch[id] ? "watch_add" : "watch_remove", { item: it?.name || id });
     updMineBadge(0);
     if (pushOk) syncPush();
+    if (todayOn()) renderToday();
   }
   function addStock(id, btn) {
     const it = REG.get(id); if (!it) return;
@@ -774,13 +891,18 @@
   }
   document.addEventListener("click", (e) => {
     const ri = e.target.closest(".rec-i"); if (ri) { window.kpTrack?.("recent_click", { item: ri.dataset.q }); st.q = ri.dataset.q; $("#q").value = st.q; window.scrollTo({ top: 0 }); return render(); }
-    const so = e.target.closest("a.sh, a.sbest"); if (so) { const c = so.closest(".card"); noteSeen(REG.get(c?.querySelector("[data-id]")?.dataset.id)); }
+    const so = e.target.closest("a.sh, a.sbest"); if (so) {
+      const it = REG.get(so.closest(".card")?.querySelector("[data-id]")?.dataset.id);
+      noteSeen(it); markViewed(it);
+    }
     const sh = e.target.closest(".shr"); if (sh) { e.preventDefault(); return shareItem(REG.get(sh.dataset.id)); }
+    const tsh = e.target.closest(".td-sh"); if (tsh) { e.preventDefault(); return shareLink(tsh.dataset.url, tsh.dataset.title, tsh.dataset.text, tsh.dataset.ev ? "today_ev" : "today_item"); }
+    const tk = e.target.closest("#today [data-tk]"); if (tk) window.kpTrack?.("today_" + tk.dataset.tk, { item: tk.dataset.n || tk.getAttribute("href") || "" });
     const ch = e.target.closest(".crow-h"); if (ch) {
       const w = ch.closest(".crow"), it = REG.get(ch.dataset.id), body = w.querySelector(".crow-b"); if (!it) return;
       const open = !w.classList.contains("open"); w.classList.toggle("open", open); ch.setAttribute("aria-expanded", open);
       body.innerHTML = open ? card(it) : "";
-      if (open) { window.kpTrack?.("row_open", { item: it.name }); noteSeen(it); }
+      if (open) { window.kpTrack?.("row_open", { item: it.name }); noteSeen(it); markViewed(it); }
       return;
     }
     const cb = e.target.closest(".chb"); if (cb) {
@@ -789,6 +911,7 @@
       if (!box.hidden) { box.hidden = true; cb.classList.remove("on"); return; }
       box.hidden = false; cb.classList.add("on"); box.innerHTML = "…";
       loadHist(it.cat).then(() => { box.innerHTML = bigChart(it); });
+      markViewed(it);
       window.kpTrack?.("chart_open", { item: it.name });
       return;
     }
@@ -801,6 +924,7 @@
       el.outerHTML = card(it);
       if (v) window.kpTrack?.("color_pick", { item: it.name, color: v });
       noteSeen(it);
+      markViewed(it);
       return;
     }
     const sm = e.target.closest(".shmore"); if (sm) { const box = sm.previousElementSibling; box.classList.toggle("clip"); if (!box.classList.contains("clip")) window.kpTrack?.("shops_more", {}); sm.textContent = box.classList.contains("clip") ? sm.textContent.replace("▴", "▾") : sm.textContent.replace("▾", "▴"); return; }
@@ -1146,6 +1270,8 @@
   if (sp.get("v") === "profit") st.view = "profit";
   if (sp.get("q")) { st.q = sp.get("q").trim().slice(0, 80); $("#q").value = st.q; }
   landQ = st.q;
+  const requestedItem = sp.get("item") || "";
+  if (landQ && requestedItem.includes("|") && Object.hasOwn(CATS, requestedItem.split("|", 1)[0])) landItem = requestedItem;
   applyLang();
   installPrompt();
   $("#top").innerHTML = top.slice(0, 18).map(card).join("");
