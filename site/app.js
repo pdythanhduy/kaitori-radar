@@ -323,7 +323,10 @@
     const t = T(), row = (i) => `<button class="mv-i" data-q="${esc(i.name)}"><span>${esc(i.name)}</span><b class="${i.mv > 0 ? "up" : "dn"}">${i.mv > 0 ? "▲" : "▼"}${Math.abs(i.mv).toLocaleString()}円</b><small>${yen(i.best)}</small></button>`;
     const col = (title, arr) => arr.length ? `<div class="mv-c"><h3>${title}</h3>${arr.slice(0, 3).map(row).join("")}</div>` : "";
     const h = col(t.upTitle, mv.up || []) + col(t.downTitle, mv.down || []);
-    return h ? `<div class="movers">${h}</div><p class="rk-more"><a href="${lang === "vi" ? "/vi/xep-hang/" : "/ranking/"}">🏆 ${lang === "vi" ? "Xem bảng xếp hạng đầy đủ (tăng/giảm 7 ngày, giá cao nhất) →" : "ランキングをもっと見る（7日間の値上がり・値下がり、高価買取）→"}</a></p>` : "";
+    // 06/12: bản tin giá mỗi ngày (/tin/, /news/) chưa có link từ trang chủ → thêm, cho khách lý do quay lại mỗi ngày
+    const daily = lang === "vi" ? "/tin/" : "/news/";
+    const dl = `<p class="rk-more"><a href="${daily}" onclick="window.kpTrack?.('daily_open',{})">📰 ${lang === "vi" ? "Bản tin giá mỗi ngày: món tăng/giảm mạnh, giá các món hot →" : "毎日の買取価格まとめ：値上がり・値下がり・人気商品 →"}</a></p>`;
+    return h ? `<div class="movers">${h}</div>${dl}<p class="rk-more"><a href="${lang === "vi" ? "/vi/xep-hang/" : "/ranking/"}">🏆 ${lang === "vi" ? "Xem bảng xếp hạng đầy đủ (tăng/giảm 7 ngày, giá cao nhất) →" : "ランキングをもっと見る（7日間の値上がり・値下がり、高価買取）→"}</a></p>` : "";
   }
   function card(it) {
     const t = T();
