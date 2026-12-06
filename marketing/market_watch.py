@@ -153,6 +153,10 @@ if __name__ == "__main__":
         print(msg)
     else:
         save(row)
+        if news.strip():   # 06/12: tin cũng hiện công khai trên bản tin /tin/<ngày>/ (radar/daily_notes.json)
+            sys.path.insert(0, str(ROOT))
+            from radar.notes import put
+            put("market", [x.strip(" •-") for x in news.strip().splitlines() if x.strip(" •-")], append="--append" in a)
         sys.path.insert(0, str(HERE))
         from daily_traffic import send
         send(msg)

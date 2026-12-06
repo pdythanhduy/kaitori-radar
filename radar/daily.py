@@ -81,6 +81,29 @@ def build(all_items: dict, all_hist: dict, shops: dict, updated: str, page, e, s
     sname = lambda s: shops.get(s, {}).get("name", s)  # noqa: E731
     href = lambda it: f'/p/{it["_slug"]}/' if it.get("_slug") else None  # noqa: E731
     urls = []
+    from .notes import load as _notes
+    notes = _notes()
+
+    def extra(d, lang):
+        """06/12: tin thị trường (VI) + món mua rẻ hơn giá kai (VI/JA) của ngày d, từ radar/daily_notes.json."""
+        n, out = notes.get(d, {}), ""
+        if lang == "vi" and n.get("market"):
+            out += ("<h2>📰 Tin thị trường trong ngày</h2><ul>" + "".join(f"<li>{e(x)}</li>" for x in n["market"][:8]) + "</ul>"
+                    '<p class="small">Tin tổng hợp có ghi nguồn và ngày; chỉ để tham khảo, không phải lời khuyên đầu tư.</p>')
+        ds = n.get("deals") or []
+        if ds:
+            vi = lang == "vi"
+            th = ("<tr><th>Món</th><th>Giá bán rẻ nhất (価格.com)</th><th>Giá kai cao nhất</th><th>Chênh</th></tr>" if vi
+                  else "<tr><th>商品</th><th>価格.com最安</th><th>最高買取価格</th><th>差額</th></tr>")
+            trs = "".join(f'<tr><td><a href="{e(x["url"])}" target="_blank" rel="noopener nofollow">{e(x["name"])}</a></td>'
+                          f'<td>{_yen(x["low"])}<br><small>{e(str(x.get("seller", "")))}</small></td>'
+                          f'<td>{_yen(x["best"])}<br><small>{e(str(x.get("shop", "")))}</small></td><td><b>+{_yen(x["gain"])}</b></td></tr>' for x in ds)
+            ts = e(n.get("deals_ts", ""))
+            out += ((f"<h2>💰 Mua rẻ hơn giá kai (kiểm lúc {ts})</h2>" if vi else f"<h2>💰 買取価格より安く買える商品（{ts}時点）</h2>")
+                    + f'<div class="tw"><table class="pt"><thead>{th}</thead><tbody>{trs}</tbody></table></div>'
+                    + ('<p class="small">Giá 価格.com có thể chưa gồm phí ship hoặc đã hết hàng; giá kai là giá web tiệm cho hàng mới chưa mở, có thể bị trừ theo màu. Tự kiểm tra trước khi mua. Không phải lời khuyên đầu tư.</p>' if vi
+                       else '<p class="small">価格.comの価格は送料別・在庫切れの場合があります。買取価格は新品未開封の公開価格で、色等で減額される場合があります。購入前に必ずご確認ください。</p>'))
+        return out
 
     def rows_for(d, lang):
         rows, n_up, n_dn, big = [], 0, 0, []
@@ -144,7 +167,7 @@ def build(all_items: dict, all_hist: dict, shops: dict, updated: str, page, e, s
                         + ("<p class=\"small\">Bài hôm nay tự cập nhật mỗi giờ theo giá mới nhất.</p>" if d == today else ""))
                 th = "<tr><th>Món</th><th>Giá thu cao nhất</th><th>So hôm trước</th></tr>"
                 body = (f"{lead}<h2>Bảng giá các món hot</h2><div class=\"tw\"><table class=\"pt\"><thead>{th}</thead><tbody>{''.join(rows)}</tbody></table></div>"
-                        f"<h2>Tăng mạnh trong ngày</h2>{mv_list(up, lang)}<h2>Giảm mạnh trong ngày</h2>{mv_list(dn, lang)}"
+                        f"<h2>Tăng mạnh trong ngày</h2>{mv_list(up, lang)}<h2>Giảm mạnh trong ngày</h2>{mv_list(dn, lang)}{extra(d, lang)}"
                         '<p class="cta"><a href="/vi/">Xem giá tất cả sản phẩm ở 9 tiệm →</a></p>'
                         '<p class="small">Giá là giá thu cao nhất công khai trên web các tiệm cho hàng mới chưa mở; giá thực tế có thể khác. '
                         "Không phải lời khuyên mua bán hay đầu tư.</p>"
@@ -159,7 +182,7 @@ def build(all_items: dict, all_hist: dict, shops: dict, updated: str, page, e, s
                         + ("<p class=\"small\">本日の記事は最新価格で毎時自動更新されます。</p>" if d == today else ""))
                 th = "<tr><th>商品</th><th>最高買取価格</th><th>前日比</th></tr>"
                 body = (f"{lead}<h2>注目商品の買取価格</h2><div class=\"tw\"><table class=\"pt\"><thead>{th}</thead><tbody>{''.join(rows)}</tbody></table></div>"
-                        f"<h2>値上がりした商品</h2>{mv_list(up, lang)}<h2>値下がりした商品</h2>{mv_list(dn, lang)}"
+                        f"<h2>値上がりした商品</h2>{mv_list(up, lang)}<h2>値下がりした商品</h2>{mv_list(dn, lang)}{extra(d, lang)}"
                         '<p class="cta"><a href="/">全商品の買取価格を比較する →</a></p>'
                         '<p class="small">各買取店の公開ページから自動取得した新品・未開封の最高買取価格です。実際の買取額は各店舗でご確認ください。</p>'
                         f"<p>{nav}</p>")

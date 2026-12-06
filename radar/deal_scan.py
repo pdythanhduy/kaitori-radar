@@ -136,6 +136,11 @@ def main() -> None:
     OUT.write_text(json.dumps({"updated": now, "checked": checked, "deals": deals,
                                "near": sorted(near, key=lambda d: -d["gain"])[:30]}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{now}: kiểm {checked} món, {len(deals)} món mua < kai")
+    # 06/12: hiện công khai trên bản tin /tin/<ngày>/ (user không xem Telegram); bỏ món nghi sai mẫu/màu
+    from radar.notes import put
+    put("deals", [{"name": d["name"][:60], "low": d["low"], "best": d["best"], "gain": d["gain"], "pct": d["pct"],
+                   "seller": d["seller"], "stock": d["stock"], "shop": SHOP.get(d["shop"], d["shop"]), "url": d["url"]}
+                  for d in deals if not d.get("check") and not d.get("color")][:10])
     if "--send" in sys.argv:
         deals = [d for d in deals if d["url"] not in prev or d["low"] < prev[d["url"]]]
         if not deals:

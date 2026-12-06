@@ -45,3 +45,4 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 - Lượt gia hạn kế: 3110f8ea → 12/12 7:41.
 - 06/12 09:40: X Osaka đổi từ 15 phút → 1 giờ/lần (19 10-21), ID 3334f735 (user yêu cầu, X bắt xác minh).
 - 06/12 09:50: user "quét X không ra kết quả, dừng đi, tập trung cái hút view" → XOÁ X Osaka (3334f735) + PS5 Pro X daily (34a742f7). Lịch săn hàng 抽選 giữ (nuôi trang /guide/lich-san-hang/), X chỉ là nguồn phụ, chủ yếu WebSearch. Lần gia hạn 12/12: KHÔNG tạo lại 2 lịch X này.
+- 06/12 10:20: user "gửi tele tôi không xem, đưa lên web hết" (báo cáo nội bộ vẫn Telegram). Dừng stock_watch (bu455exm1). Tin thị trường + HK + món mua rẻ hơn kai → radar/daily_notes.json → hiện trong bản tin /tin/<ngày>/ (+ deals ở /news/). Tạo lại: Radar thị trường f77abadb (23 8), Radar HK 92a03b48 (33 13, không Telegram), Săn món có lời 982912d9 (27 10, không --send). Lần gia hạn 12/12: dùng prompt mới, KHÔNG chạy lại stock_watch.
