@@ -394,3 +394,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 
 #### Tìm không ra – chưa có hàng
 - 06/12: "contax t2" (máy film cũ, không tiệm nào trong 9 tiệm thu hàng mới) → không thêm.
+- 06/12: trang mới /guide/giay-san-loi/ (user yêu cầu): giá gốc vs giá rao スニダン + cách bốc thăm từng đôi; 46/135 mẫu còn lời sau phí. Review 13/12 lượt xem.
