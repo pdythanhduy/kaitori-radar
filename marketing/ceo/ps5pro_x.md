@@ -5,3 +5,7 @@
 - Khác: ヨドバシ 福袋 PS5 đã có kết quả (1 người báo tỉ lệ 133 lần, 02/12). PlayStation 123 campaign "抽選でPS5が当たる" là quà tặng, không phải mua.
 - Giá thu trên X: GLink 237.000 (03/12), 藤枝鑑定団 180.000 (3 máy đầu, 04/12), bài X nhắc 森森/ホムラ 237.000 (03/12 17h).
 - Telegram: đã gửi (抽選 mới).
+
+### 05/12/2026
+- X bắt xác minh (/account/access) → không đọc được. Kai CFI-7100B01 cao nhất 240.000円 (森森, 6 tiệm). ノジマオンライン bốc thăm túi phúc PS5 Pro 137.980円 tới 13/12.
+- 06/12: user dừng lịch PS5 Pro X (không ra kết quả).
