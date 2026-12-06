@@ -44,3 +44,4 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 - stock_watch --loop vẫn chạy (log 07:39 06/12).
 - Lượt gia hạn kế: 3110f8ea → 12/12 7:41.
 - 06/12 09:40: X Osaka đổi từ 15 phút → 1 giờ/lần (19 10-21), ID 3334f735 (user yêu cầu, X bắt xác minh).
+- 06/12 09:50: user "quét X không ra kết quả, dừng đi, tập trung cái hút view" → XOÁ X Osaka (3334f735) + PS5 Pro X daily (34a742f7). Lịch săn hàng 抽選 giữ (nuôi trang /guide/lich-san-hang/), X chỉ là nguồn phụ, chủ yếu WebSearch. Lần gia hạn 12/12: KHÔNG tạo lại 2 lịch X này.
