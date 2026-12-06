@@ -1390,6 +1390,92 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
                 "Lịch bốc thăm (抽選), phát hành, bán online thẻ Pokémon, One Piece, máy game sắp tới ở Nhật, kèm giá kai tiệm đang thu. Cập nhật mỗi ngày từ trang chính thức.",
                 "Lịch săn hàng", "📅 Lịch bốc thăm & phát hành (Pokémon, One Piece, máy game)", body_all)
 
+    # ---------------------------------------------------------------- giày bán lại có lời (06/12, radar/sneakers.py đọc スニダン)
+    try:
+        import json as _json
+        from pathlib import Path as _P
+        snk = _json.loads((_P(__file__).parent / "sneakers.json").read_text(encoding="utf-8"))
+    except Exception:
+        snk = None
+    if snk and snk.get("items"):
+        today = (updated or "")[:10]
+        KIND = {"抽選": "🎟 Bốc thăm", "先着": "⚡ Bán ai nhanh được", "オンライン販売": "🛒 Bán online (ai nhanh được)",
+                "店頭販売": "🏬 Bán tại tiệm", "販売": "🛒 Bán"}
+        rows = []
+        for it in snk["items"]:
+            for m in it["models"]:
+                if it.get("msrp") and m.get("low"):
+                    net = int(m["low"] * 0.9) - it["msrp"]
+                    rows.append({**m, "msrp": it["msrp"], "net": net, "pct": round(100 * (m["low"] - it["msrp"]) / it["msrp"]),
+                                 "release": it.get("release") or "", "url": it["url"], "shops": it["shops"]})
+        def how(shops):
+            if not shops:
+                return '<span class="small">chưa có thông tin bán</span>'
+            return "".join(f'<li><b>{KIND.get(s["kind"], e(s["kind"]))}</b>: {e(s["text"])}</li>' for s in shops[:6])
+        def d(s):
+            return f"{int(s[8:10])}/{int(s[5:7])}" if len(s) == 10 else "?"
+        up = [it for it in snk["items"] if (it.get("release") or "9") >= today]
+        up.sort(key=lambda it: it.get("release") or "9")
+        def best_of(it):
+            ms = [r for r in rows if r["url"] == it["url"]]
+            return max(ms, key=lambda r: r["pct"]) if ms else None
+        up_html = []
+        for it in up[:40]:
+            b = best_of(it)
+            prem = (f'<span class="{"up" if b["pct"] > 0 else "dn"}">{b["pct"]:+d}%</span> (rao {_yen(b["low"])})' if b else "chưa có giá rao")
+            name = b["name"] if b else re.sub(r"^[\d/・]+発売｜|｜抽選/販売/定価情報$", "", it["title"])
+            up_html.append(f'<li class="snk"><div class="sh"><b>{e(d(it.get("release") or ""))}</b> · {e(name)}</div>'
+                           f'<div class="small">Giá gốc {_yen(it["msrp"])} · bán lại hiện {prem}</div>'
+                           f'<ul class="how">{how(it["shops"])}</ul>'
+                           f'<a class="small" href="https://snkrdunk.com{e(it["url"])}" target="_blank" rel="noopener nofollow">Chi tiết & cập nhật (スニダン) →</a></li>')
+        past = [r for r in rows if r["release"] and r["release"] < today]
+        win = sorted([r for r in past if r["net"] > 0], key=lambda r: -r["pct"])[:20]
+        lose = sorted([r for r in past if r["pct"] < 0], key=lambda r: r["pct"])[:8]
+        def tr(r):
+            return (f'<tr><td>{e(r["name"])}<br><span class="small">ra {e(d(r["release"]))}</span></td><td>{_yen(r["msrp"])}</td>'
+                    f'<td>{_yen(r["low"])}</td><td class="{"up" if r["pct"] > 0 else "dn"}">{r["pct"]:+d}%</td>'
+                    f'<td class="{"up" if r["net"] > 0 else "dn"}">{r["net"]:+,}円</td></tr>')
+        TH = "<tr><th>Mẫu</th><th>Giá gốc</th><th>Rao bán rẻ nhất</th><th>Chênh</th><th>Còn lại sau phí ~10%</th></tr>"
+        n_win = sum(1 for r in past if r["net"] > 0)
+        body = f"""
+<style>.snks{{list-style:none;padding:0;display:grid;gap:10px}}.snk{{border:1px solid #e4e4e7;border-radius:12px;padding:10px 12px;background:#fff}}
+.snk .how{{margin:6px 0;padding-left:18px;font-size:14px}}.up{{color:#15803d;font-weight:700}}.dn{{color:#b91c1c}}
+.gtbl{{width:100%;border-collapse:collapse;font-size:14px}}.gtbl td,.gtbl th{{border-bottom:1px solid #eee;padding:6px 4px;text-align:left}}
+@media(prefers-color-scheme:dark){{.snk{{background:#18181b;border-color:#3f3f46}}}}</style>
+<p>Giày <b>mới</b> mua đúng giá gốc (定価) rồi bán lại có lời không? Bảng dưới so <b>giá gốc</b> với <b>giá đang rao bán rẻ nhất</b>
+trên スニダン (sàn giày lớn nhất Nhật), kèm <b>cách mua / bốc thăm (抽選)</b> từng đôi. Cập nhật {e(snk["updated"][8:10] + "/" + snk["updated"][5:7])} lúc {e(snk["updated"][11:])}.</p>
+<p class="pt-note">Trong {len(past)} mẫu ra mắt gần đây chỉ <b>{n_win}</b> mẫu còn lời sau phí. Lời gần như chỉ ở <b>collab bốc thăm</b>
+(hãng giày × thương hiệu thời trang) và phải <b>đúng màu</b>. Giày bán đại trà mua giá gốc thường <b>lỗ</b>.</p>
+<nav class="toc"><b>Mục lục</b><ol><li><a href="#sap">Sắp bán / đang bốc thăm</a></li><li><a href="#loi">Đã ra – lời nhiều nhất</a></li>
+<li><a href="#lo">Đã ra – bị lỗ</a></li><li><a href="#cach">Cách bốc thăm & mua</a></li><li><a href="#ban">Bán ở đâu</a></li></ol></nav>
+<h2 id="sap">🎯 Sắp bán / đang bốc thăm</h2>
+<ul class="snks">{"".join(up_html) or "<li>Chưa có lịch mới.</li>"}</ul>
+<h2 id="loi">📈 Đã ra gần đây – lời nhiều nhất</h2>
+<div style="overflow-x:auto"><table class="gtbl">{TH}{"".join(tr(r) for r in win)}</table></div>
+<h2 id="lo">📉 Đã ra gần đây – mua giá gốc bị lỗ</h2>
+<div style="overflow-x:auto"><table class="gtbl">{TH}{"".join(tr(r) for r in lose)}</table></div>
+<p class="small">“Rao bán rẻ nhất” = giá thấp nhất đang đăng trên スニダン cho mọi size, <b>chưa phải giá đã bán</b>; size phổ biến (26–27.5cm) có thể khác.
+“Còn lại sau phí” = giá rao × 0,9 − giá gốc (ước tính phí sàn + ship ~10%). Không phải lời khuyên đầu tư.</p>
+<h2 id="cach">🎟 Cách bốc thăm (抽選) & mua giá gốc</h2>
+<ol class="tips">
+<li><b>Nike SNKRS</b> (app): đôi hot bán theo kiểu bốc thăm (Exclusive Access / 抽選) mở khoảng 9:00–9:30 ngày bán, đăng ký sẵn thẻ & địa chỉ.</li>
+<li><b>adidas CONFIRMED</b> (app): đăng ký bốc thăm trước ngày bán, cần tài khoản adiClub.</li>
+<li><b>Tiệm giày</b>: atmos (app), ABC-MART / GRAND STAGE, BILLY'S, mita sneakers, UNDEFEATED, KICKS LAB, BEAMS, Styles… thường bốc thăm qua app, LINE hoặc Instagram vài ngày trước. Thời gian từng tiệm ghi trong mỗi thẻ ở trên.</li>
+<li><b>Bán ai nhanh được (先着)</b>: vào app / trang đúng giờ mở bán, đã đăng nhập & lưu thẻ trước.</li>
+<li>Mỗi người <b>1 tài khoản</b>: dùng nhiều tài khoản vi phạm quy định, bị huỷ trúng thưởng.</li>
+</ol>
+<h2 id="ban">💴 Bán lại ở đâu</h2>
+<ul><li><b>スニダン</b>: kiểm định hàng thật, người mua tin tưởng, phí khoảng 8–10% + ship.</li>
+<li><b>メルカリ</b>: phí 10%, tự chụp ảnh, dễ gặp người mua trả giá.</li>
+<li><b>Tiệm thu giày</b> (atmos, 2nd STREET, kindal…): nhận tiền ngay nhưng thường thấp hơn giá rao.</li>
+<li>Giữ <b>nguyên hộp, tem, giấy</b>, chưa đi thử: mất hộp hoặc đã đi là giá giảm mạnh.</li></ul>
+<p class="small">Nguồn: lịch phát hành & thông tin bốc thăm từ <a href="https://snkrdunk.com/calendars" target="_blank" rel="noopener nofollow">スニダン</a>,
+đọc tự động mỗi ngày; thời gian có thể thay đổi — xem trang tiệm trước khi đăng ký.</p>
+<p class="cta"><a href="/guide/lich-san-hang/">📅 Lịch bốc thăm thẻ Pokémon, máy game →</a></p>"""
+        vi_page("/guide/giay-san-loi/", "Giày bán lại có lời: lịch bốc thăm 抽選 & giá rao bán | Kaitori Price",
+                "Đôi giày nào mua giá gốc bán lại có lời? So giá gốc với giá rao bán trên スニダン + lịch bốc thăm (抽選) Nike SNKRS, adidas, atmos, ABC-MART. Cập nhật mỗi ngày.",
+                "Giày bán lại có lời", "👟 Giày bán lại có lời: lịch bốc thăm & giá rao bán", body)
+
     # ---------------------------------------------------------------- trang tổng hợp (JA /guide/, VI /guide/vi/)
     # (path, icon, tiêu đề VI, mô tả VI, có bản tiếng Việt?) — nhóm theo mục để dễ tìm
     SECTIONS = [
@@ -1450,7 +1536,9 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
                                    card("/guide/tiem-kaitori/", "📍", "Danh sách tiệm kaitori (Tokyo, Osaka, Nagoya)",
                                          "Địa chỉ, giờ mở cửa, ga gần nhất, link bản đồ của các tiệm web đang so giá")]
                                    + [vcard(p) for p in ["/guide/yoyaku-kaitori/", "/guide/pokeca-box-kaitori/"] if p in have]),
-        ("buy", "🛒 Mua rẻ để bán lại", [card("/guide/meo-mua-re/", "🛒", "7 cách mua hàng giảm giá ở Nhật",
+        ("buy", "🛒 Mua rẻ để bán lại", [card("/guide/giay-san-loi/", "👟", "Giày bán lại có lời: lịch bốc thăm & giá rao",
+                                             "Giá gốc vs giá rao trên スニダン, cách bốc thăm SNKRS / adidas / atmos — cập nhật mỗi ngày"),
+                                        card("/guide/meo-mua-re/", "🛒", "7 cách mua hàng giảm giá ở Nhật",
                                              "Rakuten, Yahoo, Amazon, điểm điện máy, phiếu cổ đông, trang tích điểm, điện thoại 1 yên")]
                                        + [vcard(p) for p in ["/guide/kabunushi-yutai/"] if p in have]),
     ]
