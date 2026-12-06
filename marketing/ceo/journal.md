@@ -380,3 +380,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Đã làm:** **trang VI mới /guide/gia-kai-30th-celebration/** (4 món ≥2 tiệm: M6a 17.000円 1丁目 7 tiệm, FUTURISTIC BOX 37.000円; FAQ; link sang lịch săn hàng; thẻ cạnh box Pokémon); sitemap 590.
 - **Thí nghiệm:** dải "lần trước bạn xem" 25 hiện / 0 bấm hôm qua (tổng ~2 bấm/170 hiện) → xem lại 06/12, nghiêng về tắt.
 - **Chờ user:** (1) Search Console; (2) Yahoo Client ID / 楽天 App ID; (3) A8; (4) kênh LINE/Telegram giá — chỉ đề xuất.
+
+### 06/12/2026 (web; FB bình luận dừng; X bắt xác minh chống bot từ 05/12 trưa)
+- **Hôm qua (05/12):** Cloudflare **71 lượt truy cập / 96 lượt xem**, nhưng **26 lượt từ CH (bot)** → người thật (JP+VN) ≈ **44** (04/12: 53). Nguồn: gõ thẳng/Zalo/LINE 62, **Yahoo検索 6**, Facebook 2, ChatGPT 1. Path: / 27, /vi/ 14, /guide/pokeca-box-kaitori/ 6, **WF-1000XM5 5**, /c/game/ 4.
+  - events_report: **38 máy**, mới 28, quay lại 10 = 26%. Vào từ link 23 (18PM 7, Duo 3, Galaxy A25 3). **Bấm sang tiệm 7** (04/12: 11): ゲストモバイル 3, ケータイゴッド 2 — **Galaxy A25 bấm 4**. Tìm 4 lượt, 0 không ra.
+- **Nhận định:** khách thật ~45–50/ngày không FB, ổn định; Yahoo (JP) là nguồn tìm kiếm duy nhất đang lớn dần → cần trang tiếng Nhật theo model. Nhu cầu ngoài iPhone (Galaxy A25 đã có trang VI, tai nghe Sony) tiếp tục.
+- **Trend (có nguồn):** 京东 giảm 700元 iPhone 18 Pro từ 01/12 (đã ghi 04/12); HK01 先達 mới nhất 17/11; PS5 Pro chỉ có ノジマ túi phúc tới 13/12 (chưa xác nhận); ポケカ chỉ PCO 30th 1–7/12 (tự động). Không thêm events.
+- **Đã làm:** (1) **trang JP mới /guide/sony-headphone-kaitori/** (~22 mẫu WH/WF ≥3 tiệm, top WH-1000XM6 50.000円; FAQ; thẻ trong 買取ガイド); sitemap 591. (2) báo cáo Telegram hằng ngày: ước tính người thật (lọc nước ngoài/bot), đếm Yahoo/Bing là tìm kiếm, bỏ lời khuyên đăng FB.
+- **Thí nghiệm:** dải "lần trước bạn xem" 05/12: 17 hiện / 0 bấm (tổng ~2/190). Dải còn hiện giá đổi (đọc không cần bấm) → **gia hạn xem lại 13/12**, chưa tắt.
+- **Chờ user:** (1) xác minh X thủ công / giảm tần suất X Osaka; (2) Search Console; (3) Yahoo Client ID / 楽天 App ID; (4) A8; (5) kênh LINE/Telegram giá — chỉ đề xuất.

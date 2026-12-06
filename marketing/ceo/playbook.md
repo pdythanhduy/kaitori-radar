@@ -90,3 +90,7 @@ Năm 1997, Kakaku.com bắt đầu chỉ là bảng so giá các tiệm điện 
 
 Lưu ý: số liệu traffic, doanh thu trong các nguồn trên phần lớn là ước tính hoặc tự công bố. Chỉ dùng để tham khảo hướng đi.
 - (04/12) Bot báo mua hàng: chỉ báo khi có tín hiệu TÍCH CỰC rõ (whitelist), không suy từ 'không thấy chữ xấu' — báo nhầm làm mất lòng tin user.
+
+## Đọc số Cloudflare (06/12)
+- Lượt từ nước ngoài (CH/US/SG…) thường là bot → luôn so bằng **người thật = JP + VN**, không so tổng lượt.
+- Khi FB dừng, Yahoo検索 là nguồn tìm kiếm chính → ưu tiên thêm trang **tiếng Nhật** 「〇〇 買取価格比較」 cho món đang có lượt xem /p/ cao (WF-1000XM5, iPhone 18 Pro Max, Galaxy A25).

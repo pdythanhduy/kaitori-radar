@@ -150,6 +150,33 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
           [("予約買取をキャンセルするとどうなりますか？", "店舗によって異なります。キャンセル料や今後の予約制限がある場合もあるため、各店舗の規約を確認してください。"),
            ("予約した価格は必ずもらえますか？", "期限内に持ち込み、検品で条件を満たした場合に適用されるのが一般的です。")])
 
+    # ---------------------------------------------------------------- 3b. ソニー ヘッドホン/イヤホン (06/12: Yahoo検索から入る客が増加、WF-1000XM5 5PV/日 → 日本語の比較ページ)
+    sony = sorted([i for i in items.get("audio", []) if re.match(r"model:(?:WH|WF)-", i.get("key", "")) and i["n_shops"] >= 3],
+                  key=lambda i: -i["best"])[:24]
+    if sony:
+        top = sony[0]
+        body = f"""
+<p>ソニーのワイヤレスヘッドホン（WH-1000XMシリーズ）・完全ワイヤレスイヤホン（WF-1000XMシリーズ）の新品・未開封品は、
+<b>同じ型番でも買取店によって買取価格が異なります</b>。下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある型番）。</p>
+<p class="pt-note">現在の最高値は <b>{e(top['name'].strip())}</b> の {_yen(top['best'])}（{top['n_shops']}店舗で比較）です。</p>
+<h2>ソニー ヘッドホン・イヤホン 買取価格比較表（新品・未開封）</h2>
+{_table(sony, shops, e)}
+<p class="small">※型番をタップすると、全店舗の価格と価格推移を確認できます。色によって価格が異なる店舗があります。</p>
+<h2>高く売るためのポイント</h2>
+<ol class="tips">
+<li><b>型番の末尾（色コード）を確認</b><br>WH-1000XM6 BM（ブラック）、SM（プラチナシルバー）など、色で買取価格が変わる店舗があります。</li>
+<li><b>未開封・付属品完備</b><br>開封済みは「中古」扱いとなり、新品買取価格より大きく下がるのが一般的です。</li>
+<li><b>売る直前に比較</b><br>セールや新モデル発表の前後は相場が動きやすいため、直前に複数店舗を比べましょう。</li>
+</ol>
+<p class="cta"><a href="/c/audio/">オーディオの買取価格をすべて見る →</a></p>"""
+        write("/guide/sony-headphone-kaitori/",
+              "ソニー WH-1000XM6・WF-1000XM5 買取価格比較｜新品ヘッドホン・イヤホンを一番高く売る店 - 買取プライス",
+              "ソニーWH-1000XM6／XM5／XM4、WF-1000XM6／XM5など新品・未開封ヘッドホン・イヤホンの買取価格を大手買取店で毎時比較。最高買取価格の店舗がすぐわかります。",
+              "ソニー ヘッドホン・イヤホンの買取価格比較",
+              body,
+              [("WF-1000XM5の買取価格はどこが一番高い？", "時間帯によって最高値の店舗は変わります。本ページの比較表は大手買取店の公開価格を毎時更新しています。"),
+               ("開封済みでも買い取ってもらえますか？", "多くの店舗で中古として買取していますが、新品・未開封より価格は下がります。")])
+
     # ---------------------------------------------------------------- 4. 株主優待券 (JA + VI)
     src = ('<section><h2>参考 / Nguồn</h2><ul class="small">'
            '<li><a href="https://finance.yahoo.co.jp/quote/3048.T/incentive" rel="nofollow noopener" target="_blank">ビックカメラ 株主優待（Yahoo!ファイナンス）</a></li>'
@@ -1324,6 +1351,7 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
         "/guide/iphone-18-kaitori/": ("sell", "📱", "Bán iPhone 18 ở đâu được giá nhất", "Bảng giá 12 mẫu iPhone 18 / Duo ở 8 tiệm, mẹo màu bị trừ tiền, giấy tờ cần mang", False),
         "/guide/pokeca-box-kaitori/": ("sell", "🃏", "Giá thu mua hộp thẻ Pokémon", "Bảng 30 hộp thẻ so giá nhiều tiệm, mẹo màng co (シュリンク), giá thùng", False),
         "/guide/yoyaku-kaitori/": ("sell", "⏰", "Đặt trước khi bán (予約買取) là gì", "Cách giữ giá, hạn giữ giá, quy định huỷ cần chú ý", False),
+        "/guide/sony-headphone-kaitori/": ("sell", "🎧", "Giá thu mua tai nghe Sony (bản tiếng Nhật)", "WH-1000XM6/XM5, WF-1000XM6/XM5 so giá nhiều tiệm", "/guide/gia-kai-tai-nghe-sony/"),
         "/guide/kabunushi-yutai/": ("buy", "🎟", "Mua rẻ 20–30% bằng phiếu cổ đông", "ビックカメラ, エディオン, ヤマダ, ASICS / Onitsuka Tiger và 3 điều cần biết", "/guide/phieu-co-dong/"),
     }
     def card(href, icon, title, desc, tag=""):
