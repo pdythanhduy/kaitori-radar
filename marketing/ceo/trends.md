@@ -1,18 +1,21 @@
-# Trend — quét 06/12/2026 12:20 JST
+# Trend — quét 06/12/2026 18:20 JST (cập nhật từ 12:20)
 
 ## ⚡ Giá đổi trong ngày (giá web tiệm cao nhất, site/data/cat so hist; ≥3 tiệm)
-- iPhone 18 / Duo / 17: không món nào đổi ≥2% hay ≥3.000円. Bảng lời/lỗ: không mẫu nào đổi dấu.
-- Máy game: PlayStation Portal 30周年 35.800 → 37.800 (+2.000, パンダ); tay cầm GTA VI limited 16.000 → 15.500 (森森). Thân máy Switch 2 / PS5 đứng giá.
-- Box Pokémon: 【SV10】ロケット団の栄光 17.500 → 18.300 (+5%, 森森; 7 ngày trước 21.000); 【SV9A】熱風のアリーナ 16.600 → 15.800 (−5%); 30th プレミアムデッキ エーフィ・ブラッキー 9.600 → 10.200 (+6%, 当番).
+- iPhone Duo 2TB 565.000 → 550.000 (−15.000, đồng loạt 7/8 tiệm về 550.000; 携帯ゴッド 450.000). Duo 256/512/1TB đứng giá (354k/393k/465k).
+- iPhone 17 Pro Max 2TB 283.800 → 278.000 (−5.800, パンダ); 1TB 245.300 → 240.500 (−4.800, ルデヤ).
+- iPhone 18 Pro / Pro Max: không đổi ≥2%. Bảng lời/lỗ: không mẫu nào đổi dấu.
+- Máy game: PS Portal 30周年 35.800 → 37.800 (+2.000); thân máy Switch 2 / PS5 đứng giá.
+- Box: ロケット団の栄光 17.500 → 18.300 (+5%); 熱風のアリーナ 16.600 → 15.800 (−5%); 30th プレミアムデッキ エーフィ・ブラッキー 9.600 → 10.800 (+12%, 当番).
 
-## 🗣 Chủ đề đang hỏi nhiều (web events + market-concerns.md; bình luận FB đang dừng)
-- Web hôm nay (16 máy, 43% quay lại): vào từ "iPhone 18 Pro Max" / "18promax 256", "Oppo reno 13a", "instax"; AirPods 5 MKFT4J/A → ゲストモバイル 2 lượt bấm.
-- Bốc thăm PCO 30th hạn 7/12 → người trúng sắp tra giá box 30th.
-- Box giảm nhiều tuần → "đáy chưa?" (vẫn trái chiều theo từng box).
+## 🗣 Chủ đề đang hỏi nhiều (web events + market-concerns.md)
+- Web hôm nay: vào từ "iPhone 18 Pro Max" (7), "iPhone Duo" (2), "CFI-7100B01"; tìm "30th celebration box", "ps5 pro cfi-7100".
+- Duo bản to giảm → "bán Duo 2TB ngay hay giữ?" (chỉ nói số đã qua).
+- PCO bốc thăm 30th hạn 7/12 → người trúng tra giá box/deck 30th.
 
-## 📰 Tin (24–48h, có nguồn)
-- Không có tin mới 24–48h về giá kai iPhone 18 / tái bán Pokémon (WebSearch 06/12 12:20). PCO bốc thăm 30th 1–7/12 (pokemoncenter-online.com/news/?id=20261127).
+## 📰 Tin (có nguồn)
+- gori.me: giá thu Duo ở Mỹ −22% (256GB) đến −37% (2TB) so giá bán; Nhật 256GB ~−15% (số 14–15/11, gori.me/iphone/iphone-news/172617).
+- PCO bốc thăm 30th 1–7/12 (pokemoncenter-online.com/news/?id=20261127).
 
 ## 🎯 Góc đề xuất nội dung (web)
-- Trang 30th CELEBRATION: nhắc hạn PCO 7/12 + bảng giá box 30th hiện tại.
-- AirPods 5 đang được bấm → trang /guide/airpods-kaitori/ (mới 06/12) là đích tốt cho Yahoo.
+- Bản tin /tin/06/12: dòng "Duo 2TB −15.000 đồng loạt" + link trang Duo.
+- Trang 30th: deck エーフィ・ブラッキー lên 10.800 → nhắc hạn PCO 7/12.
