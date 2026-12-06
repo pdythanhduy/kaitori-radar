@@ -162,7 +162,8 @@
     return '<ul class="td-l">' + rows.map((m) => `<li><a class="td-i" href="${esc(vqUrl(m.name, m.id))}" data-tk="item" data-n="${esc(m.name)}">
       <span class="td-n">${esc(m.name)}</span><span class="td-p">${yen(m.best)} <b class="${m.d > 0 ? "up" : "dn"}">${dYen(m.d)}</b></span>
       <small>${esc(SH[m.shop]?.name || m.shop)} trả cao nhất · cập nhật ${esc(tsShow(m.ts))}</small></a>
-      <button class="td-sh" type="button" data-url="${esc(location.origin + vqUrl(m.name, m.id))}" data-title="${esc(m.name)}" data-text="${esc(`${m.name}: giá thu mua cao nhất ${yen(m.best)} (${SH[m.shop]?.name || ""}), ${dYen(m.d)} so với hôm qua`)}" aria-label="Chia sẻ">${ICO_SHARE}</button></li>`).join("") + "</ul>";
+      <div class="td-actions"><button class="td-sh" type="button" data-url="${esc(location.origin + vqUrl(m.name, m.id))}" data-title="${esc(m.name)}" data-text="${esc(`${m.name}: giá thu mua cao nhất ${yen(m.best)} (${SH[m.shop]?.name || ""}), ${dYen(m.d)} so với hôm qua`)}" aria-label="Chia sẻ">${ICO_SHARE}</button>
+      ${m.sell_url ? `<a class="td-more" href="${esc(m.sell_url)}" data-tk="sell" data-n="${esc(m.name)}">Bán ở đâu? →</a>` : ""}</div></li>`).join("") + "</ul>";
   }
   function todayEvents(d) {
     const now = jstNow().toISOString();

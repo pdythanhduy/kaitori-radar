@@ -18,6 +18,8 @@ import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from . import sell
+
 SITE = Path(__file__).resolve().parent.parent / "site"
 DATA = SITE / "data"
 BASE = "https://kaitoriprice.com"
@@ -273,7 +275,7 @@ def page(title: str, desc: str, path: str, body: str, ld: list, updated: str, no
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#334155">
-<link rel="stylesheet" href="/page.css?v=10">
+<link rel="stylesheet" href="/page.css?v=11">
 <script src="/ga.js?v=8"></script>
 {lds}
 </head>
@@ -332,12 +334,14 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
             + (f"、最安店との差は{yen(gap)}。" if gap > 0 else "。")
             + "毎時更新・価格推移グラフ付き。")
     trs = []
+    quotes = []
     for i, (sid, p) in enumerate(rows):
         sn = shops.get(sid, {}).get("name", sid)
         note = p.get("note", "").strip()
         if p.get("min") and p["min"] != p["price"]:
             note = f"色により{yen(p['min'])}〜"
         href = p["url"] + ("#:~:text=" + _q(p["n"].strip(), safe="").replace("-", "%2D") if p.get("n") else "")
+        quotes.append((sid, sn, p, href))
         trs.append(f'<tr class="{"top" if i == 0 else ""}"><td><a href="{e(href)}" target="_blank" rel="noopener nofollow">{e(sn)}</a>'
                    f'{f"<small>{e(note[:40])}</small>" if note else ""}</td><td class="p">{yen(p["price"])}</td>'
                    f'<td class="d">{"最高" if i == 0 else "−" + format(it["best"] - p["price"], ",")}</td></tr>')
@@ -353,6 +357,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
     if related:
         rel_html = "<section><h2>関連商品の買取価格</h2><ul class=\"rel\">" + "".join(
             f'<li><a href="/p/{r["_slug"]}/">{e(r["name"])}</a><b>{yen(r["best"])}</b></li>' for r in related) + "</ul></section>"
+    sell_panel = sell.render(it, quotes, e, yen)
     body = f"""<nav class="bc"><a href="/">トップ</a> › <a href="/c/{cat}/">{e(CAT_JA.get(cat, cat))}</a> › {e(name)}</nav>
 <h1>{e(name)} 買取価格比較</h1>
 <div class="sum"><div><span class="lb">最高買取価格</span><b class="big">{yen(it['best'])}</b><span class="sh">{e(best_name)}</span></div>
@@ -360,6 +365,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
 <p class="lead">{e(name)}（新品・未開封）の買取価格を大手買取店{it['n_shops']}店で比較しました。価格は高い順です。</p>
 <table class="pt"><thead><tr><th>買取店</th><th>買取価格</th><th>差額</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 <p class="upd">最終更新：{e(updated)} JST（毎時自動更新）</p>
+{sell_panel}
 {hist_html}
 {buy_html(it, name)}
 <p class="cta"><a href="/?q={e(series_of(name))}">「{e(series_of(name))}」の全モデルを比較する →</a></p>
@@ -447,8 +453,11 @@ def today_json(all_items: dict, all_hist: dict, updated: str) -> dict:
         if abs(d) < 1000:
             continue
         p = it["prices"].get(it["best_shop"], {})
-        mv.append({"id": f"phone|{it['key']}", "name": it["name"].strip(), "best": it["best"], "d": d, "prev": prev[-1][1],
-                   "shop": it["best_shop"], "ts": p.get("ts", updated), "n": it["n_shops"]})
+        mover = {"id": f"phone|{it['key']}", "name": it["name"].strip(), "best": it["best"], "d": d, "prev": prev[-1][1],
+                 "shop": it["best_shop"], "ts": p.get("ts", updated), "n": it["n_shops"]}
+        if it["key"] in sell.PILOT and it.get("_slug"):
+            mover["sell_url"] = f"/p/{it['_slug']}/#sell-today"
+        mv.append(mover)
     mv.sort(key=lambda x: (-abs(x["d"]), -x["best"]))
     evs = []
     for x in load_events(today):

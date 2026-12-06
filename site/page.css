@@ -13,6 +13,17 @@ h2{font-size:1.02rem;margin:1.6rem 0 .6rem}
 .sum .lb{display:block;font-size:.75rem;color:var(--muted)}
 .sum .big{font-size:1.8rem;font-weight:800;margin-right:.5rem;font-variant-numeric:tabular-nums}
 .sum .sh{color:var(--a);font-weight:700}
+.sell-today{scroll-margin-top:64px;margin:1.5rem 0;border-top:1px solid var(--line);padding-top:.4rem}
+.sell-control{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:.5rem 0}
+.sell-control select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.35rem;margin-left:.35rem}
+.sell-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.sell-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.3rem .75rem;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:.65rem .8rem}
+.sell-list small{display:block;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.sell-list small[hidden],.sell-control [hidden]{display:none}
+.sell-quote{text-align:right;font-variant-numeric:tabular-nums}
+.sell-note,.sell-actions{grid-column:1/-1}
+.sell-actions{display:flex;flex-wrap:wrap;gap:.15rem .85rem}
+.sell-actions a{padding:.25rem 0;font-size:.85rem}
 .gap{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:.4rem .7rem;font-size:.86rem}
 .lead{color:#3f3f46;font-size:.9rem}
 .pt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.9rem}

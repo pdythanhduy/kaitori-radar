@@ -674,4 +674,5 @@ a.td-i:hover .td-n{text-decoration:underline}
 .td-st.on{background:#dcfce7;color:#166534}.td-st.soon{background:#e0f2fe;color:#075985}.td-st.hot{background:#fee2e2;color:#991b1b}
 .td-sh{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:8px;width:32px;height:32px;display:grid;place-items:center;cursor:pointer}
 .td-sh:hover{color:var(--fg);border-color:#a1a1aa}
+.td-actions{display:grid;justify-items:end;gap:.2rem}
 .td-e{display:block;margin:4px 0;color:var(--muted);font-size:.8rem}

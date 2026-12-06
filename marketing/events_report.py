@@ -79,6 +79,9 @@ def summary(day_from: str, day_to: str, top: int = 6) -> str:
     if any(by.get(k) for k in ("today_show", "today_item", "today_src", "today_cal", "today_watch", "today_share")):
         c = lambda k: sum(by[k].values()) if by.get(k) else 0
         out.append(f"📅 Mục Hôm nay: hiện {c('today_show')}, bấm giá {c('today_item')}, mở đăng ký/nguồn {c('today_src')}, lịch đầy đủ {c('today_cal')}, món ♥ {c('today_watch')}; chia sẻ hoặc sao chép thành công {c('today_share')}")
+    if by.get("today_sell") or any(k.startswith("sell_today_") for k in by):
+        view, shops, reserve = (sum(by[f"sell_today_{k}"].values()) for k in ("view", "shop", "reserve"))
+        out.append(f"🏪 Bán ở đâu hôm nay: {sum(by['today_sell'].values())} lượt mở từ Hôm nay; {view} lượt thấy, {shops} lượt xem giá tiệm, {reserve} lượt xem cách giữ giá")
     if by.get("qpick_click"):  # 10/11: chip "🔥 Hay xem" trên trang chủ
         out.append("🔥 Bấm chip Hay xem: " + ", ".join(f"{k} ({n})" for k, n in by["qpick_click"].most_common(6)))
     if by.get("recent_click") or by.get("recent_show"):
