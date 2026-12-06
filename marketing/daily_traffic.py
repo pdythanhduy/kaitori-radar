@@ -7,6 +7,7 @@ Chạy thử:  python marketing/daily_traffic.py --dry   (in ra màn hình, khô
 """
 from __future__ import annotations
 
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timedelta, timezone
@@ -104,15 +105,18 @@ def report() -> str:
     notes = []
     fb, gg = y["ref"].get("Facebook", 0), y["ref"].get("Google", 0)
     if p["visits"] and y["visits"] < p["visits"] * 0.8:
-        notes.append("Lượt vào giảm rõ → hôm nay nên đăng 1 bài giá mới trong nhóm/trang.")
+        notes.append("Lượt vào giảm rõ (FB đã dừng từ 01/12 → trông vào tìm kiếm + khách quay lại).")
     elif p["visits"] and y["visits"] > p["visits"] * 1.2:
-        notes.append("Tăng tốt → giữ nhịp đăng bài + bình luận như hôm qua.")
+        notes.append("Tăng tốt so với hôm trước.")
     if fb > v * 0.6:
-        notes.append(f"Facebook mang về {fb * 100 // v}% → phụ thuộc FB, nên đều tay bài/bình luận.")
-    notes.append("Google: " + (f"{gg} lượt – bắt đầu có khách tìm kiếm 👍" if gg >= 5 else "gần như chưa có, SEO cần thêm thời gian."))
+        notes.append(f"Facebook mang về {fb * 100 // v}%.")
+    # 06/12: tính cả Yahoo/Bing (05/12 Yahoo 6 lượt mà báo cáo ghi "Google gần như chưa có")
+    se = sum(n for k, n in y["ref"].items() if re.search(r"google|yahoo|bing|duckduckgo", k, re.I))
+    notes.append("Tìm kiếm (Google/Yahoo/Bing): " + (f"{se} lượt 👍" if se >= 5 else f"{se} lượt – SEO cần thêm thời gian."))
     jp = y["cty"].get("JP", 0) + y["cty"].get("Japan", 0)
-    if jp and jp < v * 0.8:
-        notes.append(f"Chỉ {jp * 100 // v}% từ Nhật (phần còn lại phần lớn là bot của FB đọc link).")
+    real = jp + y["cty"].get("VN", 0)
+    if jp and jp < v * 0.8:   # 06/12: 05/12 có 26/71 lượt từ CH (bot) → ghi số người thật
+        notes.insert(0, f"Người thật (Nhật+VN) ≈ {real} lượt; {v - real} lượt từ nước khác, phần lớn là bot.")
     lines += ["", "💡 " + "\n💡 ".join(notes[:3])]
     try:  # hành vi: tìm gì, bấm sang tiệm nào (worker kaitori-push /stats)
         from events_report import summary
