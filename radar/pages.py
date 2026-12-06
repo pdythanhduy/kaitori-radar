@@ -430,11 +430,11 @@ def build_vi():
 
 
 def today_json(all_items: dict, all_hist: dict, updated: str) -> dict:
-    """site/data/today.json cho mục "Hôm nay" trên /vi/ (06/12/2026): biến động giá kai iPhone + bốc thăm Pokémon sắp tới.
+    """site/data/today.json dùng chung cho trang chủ tiếng Việt và tiếng Nhật.
 
     Lịch sử giá chỉ có 1 điểm/ngày (điểm hôm nay = giá hiện tại) → so với điểm của ĐÚNG ngày hôm qua; món thiếu điểm
     hôm qua (mới có, ngày nghỉ quét…) thì bỏ, không coi là 0. File nhỏ (~vài KB) để trang chủ khỏi tải hist 1,5MB."""
-    from .guides import ev_id, load_events
+    from .guides import ev_id, load_events, pokemon_event_ja
     today = (updated or "")[:10]
     try:
         yday = (datetime.fromisoformat(today) - timedelta(days=1)).date().isoformat()
@@ -465,6 +465,7 @@ def today_json(all_items: dict, all_hist: dict, updated: str) -> dict:
             continue
         evs.append({"id": ev_id(x), "kind": x.get("kind", ""), "date": x.get("date", ""), "end": x.get("end", ""),
                     "time": x.get("time", ""), "end_time": x.get("end_time", ""), "title": x.get("title", ""), "where": x.get("where", ""),
+                    "title_ja": pokemon_event_ja(x), "where_ja": x.get("where_ja", ""),
                     "src": x.get("src", ""), "official": bool(x.get("confirmed", True))})
     return {"updated": updated, "today": today, "yday": yday, "movers": mv[:6], "events": evs[:20]}
 

@@ -17,6 +17,10 @@ def ev_id(x: dict) -> str:
     return "ev-" + hashlib.md5(f"{x.get('date', '')}|{x.get('title', '')}".encode("utf-8")).hexdigest()[:8]
 
 
+def pokemon_event_ja(event: dict) -> str:
+    return event.get("title_ja") or (event.get("title", "") if event.get("auto") else "")
+
+
 def load_events(today: str) -> list:
     """Gộp radar/events.json (nhập tay, ưu tiên) + events_auto.json; bỏ đợt đã hết hạn (end/date < today, JST)."""
     import json as _json
@@ -1310,6 +1314,27 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
     from pathlib import Path as _Path
     today = (updated or "")[:10]
     evs = load_events(today)
+    jp_events = []
+    for event in evs:
+        title = pokemon_event_ja(event)
+        if (event.get("cat") or "pokemon") != "pokemon" or not title:
+            continue
+        starts = event["date"].replace("-", "/")
+        ends = (event.get("end") or "").replace("-", "/")
+        end_time = event.get("end_time") or ""
+        period = " ".join(part for part in (starts, event.get("time")) if part)
+        if ends or end_time:
+            period += " ～ " + " ".join(part for part in (ends or starts, end_time) if part)
+        source = ""
+        if event.get("src"):
+            label = "公式・応募ページ" if event.get("confirmed", True) else "情報元（公式未確認）"
+            source = f'<p><a href="{e(event["src"])}" target="_blank" rel="noopener nofollow">{label} ↗</a></p>'
+        jp_events.append(f'<li id="{ev_id(event)}" style="scroll-margin-top:70px"><b>{e(title)}</b><br>'
+                         f'<small>{e(period)} JST</small>{source}</li>')
+    jp_body = '<ul class="tips">' + ''.join(jp_events) + '</ul>' if jp_events else '<p>現在掲載中の抽選・販売予定はありません。</p>'
+    write("/guide/pokemon-lottery/", "ポケカ抽選・販売カレンダー｜買取プライス",
+          "ポケモンカードの抽選応募期限、発売予定、情報元を掲載。",
+          "ポケカ抽選・販売カレンダー", jp_body)
     CATS = [("pokemon", "🃏 Pokémon"), ("onepiece", "🏴‍☠️ One Piece"), ("game", "🎮 Máy game"), ("iphone", "📱 iPhone"), ("other", "📦 Khác")]
     if evs:
         KIND = {"release": ("🆕", "Phát hành"), "lottery": ("🎟", "Bốc thăm"), "online": ("🛒", "Bán online")}

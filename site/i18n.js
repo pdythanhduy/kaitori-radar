@@ -1,5 +1,18 @@
 window.I18N = {
   vi: {
+    today: {
+      heading: "Hôm nay", timezone: "giờ Nhật (JST)", tabs: ["Giá iPhone", "Bốc thăm", "Theo dõi"],
+      movers: "Giá kai iPhone biến động", previous: "so với hôm qua", events: "Bốc thăm Pokémon", watch: "Món mình theo dõi",
+      calendar: "Xem lịch đầy đủ →", calendarPath: "/guide/lich-pokemon/", all: "Xem tất cả →", less: "Thu gọn", loading: "Đang tải…",
+      error: "Chưa tải được dữ liệu. Thử tải lại trang sau.", watchError: "Chưa tải được giá món đã lưu. Thử tải lại trang.",
+      stale: "Chưa có dữ liệu giá iPhone cho hôm nay.", noMoves: "Hôm nay giá kai iPhone chưa đổi đáng kể so với hôm qua.",
+      noEvents: "Chưa có đợt đang mở hoặc sắp mở.", noWatch: "Bấm ♡ trên thẻ giá để theo dõi sản phẩm.",
+      noPrice: "Hiện không tiệm nào đăng giá", noBaseline: "Chưa có mốc so sánh", same: "Không đổi", since: "từ lần bạn xem",
+      open: "Đang mở", last: "Hết hạn hôm nay", soon: "Sắp mở", official: "Trang đăng ký / thông báo chính thức ↗",
+      unofficial: "Nguồn tin (chưa xác nhận chính thức) ↗", kinds: {lottery: "Bốc thăm", online: "Bán online", release: "Phát hành"},
+      starts: (date) => `Mở ${date}`, ends: (date) => `Hạn ${date}`, onDate: (date) => `Ngày ${date}`,
+      update: (shop, time) => `${shop} trả cao nhất${time ? ` · cập nhật ${time}` : ""}`, sell: "Bán ở đâu? →",
+    },
     brand: "買取プライス", h1a: "Bán ở đâu được giá nhất?", h1b: "So sánh giá thu mua mỗi giờ",
     hero: (n, t) => `So sánh giá thu mua hàng mới・chưa khui của ${n} tiệm kaitori lớn ở Nhật — ${t} sản phẩm. Biết ngay tiệm nào trả cao nhất và giá đang lên hay xuống.`,
     search: "Tìm tên hoặc số model (vd: PS5 Pro, CFI-2000, 17 Pro, ロケット団)",
@@ -19,6 +32,19 @@ window.I18N = {
     cats: { phone: "Điện thoại", tablet: "Máy tính bảng", game: "Máy game", card: "Thẻ bài", pc: "Máy tính", camera: "Máy ảnh", audio: "Âm thanh", appliance: "Gia dụng・Làm đẹp", watch: "Đồng hồ", hobby: "Đồ chơi・Figure", other: "Khác" },
   },
   ja: {
+    today: {
+      heading: "今日のチェック", timezone: "日本時間（JST）", tabs: ["iPhone相場", "ポケカ抽選", "ウォッチ"],
+      movers: "iPhoneの買取価格変動", previous: "前日比", events: "ポケカ抽選", watch: "ウォッチ中の商品",
+      calendar: "日程一覧 →", calendarPath: "/guide/pokemon-lottery/", all: "すべて見る →", less: "閉じる", loading: "読み込み中…",
+      error: "データを読み込めませんでした。時間をおいて再読み込みしてください。", watchError: "ウォッチ中の価格を読み込めませんでした。再読み込みしてください。",
+      stale: "本日のiPhone買取データはまだありません。", noMoves: "昨日から大きく変動したiPhoneの買取価格はありません。",
+      noEvents: "受付中・受付予定の抽選はありません。", noWatch: "商品の♡を押すと価格をウォッチできます。",
+      noPrice: "現在、買取価格の掲載はありません", noBaseline: "比較する前回価格がありません", same: "変動なし", since: "前回閲覧時から",
+      open: "受付中", last: "本日締切", soon: "受付予定", official: "公式・応募ページ ↗",
+      unofficial: "情報元（公式未確認） ↗", kinds: {lottery: "抽選", online: "オンライン販売", release: "発売"},
+      starts: (date) => `${date} から`, ends: (date) => `締切 ${date}`, onDate: (date) => date,
+      update: (shop, time) => `${shop}が最高${time ? ` · ${time}更新` : ""}`, sell: "買取店を見る →",
+    },
     brand: "買取プライス", h1a: "どこで売るのが一番高い？", h1b: "買取価格を毎時自動で比較",
     hero: (n, t) => `大手買取店${n}店舗・${t}商品の新品（未開封）買取価格を比較。最高値の店と値動きがひと目でわかります。`,
     search: "商品名・型番で検索（例：PS5 Pro、CFI-2000、17 Pro、ロケット団）",
