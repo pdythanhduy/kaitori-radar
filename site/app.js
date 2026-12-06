@@ -74,6 +74,7 @@
   }
 
   // ================= 👀 "Từ lần trước bạn xem": tự nhớ món đã xem (chỉ lưu trên máy bạn), lần sau vào báo giá đổi bao nhiêu
+  const REC_ON = false;  // 06/12: 7 ngày hiện 203 lần, bấm 2 (1%) → tắt hiển thị, vẫn lưu lịch sử trên máy
   const REC_KEY = "kp_recent", REC_GAP = 3 * 36e5;  // cách ≥3 giờ mới tính là "lần trước"
   let recent = []; try { const r = JSON.parse(localStorage.getItem(REC_KEY) || "[]"); if (Array.isArray(r)) recent = r.filter((x) => x && x.id && x.name); } catch {}
   const saveRec = () => { try { localStorage.setItem(REC_KEY, JSON.stringify(recent.slice(0, 8).map(({ cur, ...r }) => r))); } catch {} };
@@ -98,13 +99,13 @@
       }
       saveRec();
       const back = use.filter((r) => r.pt).length;
-      if (back) window.kpTrack?.("recent_show", { n: back });
+      if (back && REC_ON) window.kpTrack?.("recent_show", { n: back });
     }
     recReady = true; renderRecent();
   }
   function renderRecent() {
     const el = $("#recent"); if (!el) return;
-    const t = T(), hide = !recReady || (!st.q && (st.view === "mine" || st.view === "deals"));
+    const t = T(), hide = !REC_ON || !recReady || (!st.q && (st.view === "mine" || st.view === "deals"));
     const rows = hide ? [] : recent.filter((r) => r.pp && r.pt).slice(0, 6);
     if (!rows.length) { el.innerHTML = ""; return; }
     const now = Date.now();

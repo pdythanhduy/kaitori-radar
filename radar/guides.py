@@ -177,6 +177,55 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
               [("WF-1000XM5の買取価格はどこが一番高い？", "時間帯によって最高値の店舗は変わります。本ページの比較表は大手買取店の公開価格を毎時更新しています。"),
                ("開封済みでも買い取ってもらえますか？", "多くの店舗で中古として買取していますが、新品・未開封より価格は下がります。")])
 
+    # ---------------------------------------------------------------- 3c. AirPods (06/12: 7日間で最も店舗クリックが多い商品 = AirPods Pro 3 (12回))
+    apj = sorted([i for i in items.get("audio", []) if "airpods" in i["name"].lower() and i["n_shops"] >= 3],
+                 key=lambda i: (-i["n_shops"], -i["best"]))[:24]
+    if apj:
+        p3 = next((i for i in apj if "MFHP4J/A" in i["name"] or "Pro 3" in i["name"]), apj[0])
+        body = f"""
+<p>AirPods Pro 3・AirPods 4・AirPods Maxなどの新品・未開封品は、<b>同じ型番でも買取店によって買取価格が異なります</b>。
+下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある型番）。</p>
+<p class="pt-note">{e(p3['name'].strip())}：最高 <b>{_yen(p3['best'])}</b>（{p3['n_shops']}店舗で比較）。</p>
+<h2>AirPods 買取価格比較表（新品・未開封）</h2>
+{_table(apj, shops, e)}
+<p class="small">※型番（例：MFHP4J/A＝AirPods Pro 3）は箱の裏面に記載されています。同じ名前でも型番が違うと価格が異なることがあります。</p>
+<h2>高く売るためのポイント</h2>
+<ol class="tips">
+<li><b>型番で比較する</b><br>AirPodsは世代・充電ケース（USB-C／Lightning）で型番が分かれ、買取価格も異なります。</li>
+<li><b>未開封・シュリンク付き</b><br>開封済みは中古扱いとなり、買取価格が大きく下がるのが一般的です。</li>
+<li><b>売る直前に比較</b><br>セール時期（ブラックフライデー・初売りなど）は相場が動きやすいため、直前に複数店舗を比べましょう。</li>
+</ol>
+<p class="cta"><a href="/c/audio/">オーディオの買取価格をすべて見る →</a></p>"""
+        write("/guide/airpods-kaitori/",
+              "AirPods Pro 3 買取価格比較｜新品AirPodsを一番高く売る店（毎時更新） - 買取プライス",
+              "AirPods Pro 3（MFHP4J/A）・AirPods 4・AirPods Maxなど新品・未開封AirPodsの買取価格を大手買取店で毎時比較。最高買取価格の店舗がすぐわかります。",
+              "AirPodsの買取価格比較（新品・未開封）",
+              body,
+              [("AirPods Pro 3の買取価格はどこが一番高い？", f"{upd} JST時点の最高値は{_yen(p3['best'])}です。時間帯で変わるため、本ページの比較表（毎時更新）で確認してください。"),
+               ("開封済みのAirPodsも買い取ってもらえますか？", "多くの店舗で中古として買取していますが、新品・未開封より価格は下がります。")])
+
+    # ---------------------------------------------------------------- 3d. Galaxy A25 (06/12: 05/12 店舗クリック4回・検索流入3回；キャリア別型番)
+    a25j = sorted([i for i in phones if "Galaxy A25" in i["name"] and i["n_shops"] >= 1], key=lambda i: (-i["n_shops"], -i["best"]))[:20]
+    if a25j:
+        body = f"""
+<p>Galaxy A25 5Gの新品・未使用品の買取価格を、大手買取店の公開価格から毎時自動で集計しています。
+<b>キャリアごとに型番が異なり</b>（SC-53F、SCG33、A503SC、SM-A253など）、買取店も型番ごとに価格を掲載しているため、箱に記載の型番で比較してください。</p>
+<h2>Galaxy A25 買取価格比較表（型番別）</h2>
+{_table(a25j, shops, e)}
+<h2>売る前の確認ポイント</h2>
+<ol class="tips">
+<li><b>型番（キャリア）を確認</b><br>docomo・au・ワイモバイル・楽天などで型番が異なり、買取価格も変わります。</li>
+<li><b>SIMロック・ネットワーク利用制限</b><br>利用制限「○」でないと減額・買取不可になる店舗があります。</li>
+<li><b>新品・未使用の条件</b><br>開封・初期設定済みは中古扱いになることがあります。</li>
+</ol>
+<p class="cta"><a href="/c/phone/">スマホの買取価格をすべて見る →</a></p>"""
+        write("/guide/galaxy-a25-kaitori/",
+              "Galaxy A25 買取価格比較｜型番別（SC-53F・SCG33・A503SC）一番高く売れる店 - 買取プライス",
+              "Galaxy A25 5G（SC-53F／SCG33／A503SC／SM-A253）の新品・未使用買取価格を大手買取店で毎時比較。型番別の最高買取価格がすぐわかります。",
+              "Galaxy A25の買取価格比較（型番別）",
+              body,
+              [("Galaxy A25はどこで一番高く売れる？", f"{upd} JST時点の最高値は{_yen(a25j[0]['best'])}（{a25j[0]['name'].strip()}）です。型番ごとに比較表で確認してください。")])
+
     # ---------------------------------------------------------------- 4. 株主優待券 (JA + VI)
     src = ('<section><h2>参考 / Nguồn</h2><ul class="small">'
            '<li><a href="https://finance.yahoo.co.jp/quote/3048.T/incentive" rel="nofollow noopener" target="_blank">ビックカメラ 株主優待（Yahoo!ファイナンス）</a></li>'
@@ -1352,6 +1401,8 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
         "/guide/pokeca-box-kaitori/": ("sell", "🃏", "Giá thu mua hộp thẻ Pokémon", "Bảng 30 hộp thẻ so giá nhiều tiệm, mẹo màng co (シュリンク), giá thùng", False),
         "/guide/yoyaku-kaitori/": ("sell", "⏰", "Đặt trước khi bán (予約買取) là gì", "Cách giữ giá, hạn giữ giá, quy định huỷ cần chú ý", False),
         "/guide/sony-headphone-kaitori/": ("sell", "🎧", "Giá thu mua tai nghe Sony (bản tiếng Nhật)", "WH-1000XM6/XM5, WF-1000XM6/XM5 so giá nhiều tiệm", "/guide/gia-kai-tai-nghe-sony/"),
+        "/guide/airpods-kaitori/": ("sell", "🎧", "Giá thu mua AirPods (bản tiếng Nhật)", "AirPods Pro 3, AirPods 4, Max so giá nhiều tiệm", "/guide/gia-kai-airpods/"),
+        "/guide/galaxy-a25-kaitori/": ("sell", "📱", "Giá thu mua Galaxy A25 (bản tiếng Nhật)", "Theo mã máy từng nhà mạng", "/guide/gia-kai-galaxy-a25/"),
         "/guide/kabunushi-yutai/": ("buy", "🎟", "Mua rẻ 20–30% bằng phiếu cổ đông", "ビックカメラ, エディオン, ヤマダ, ASICS / Onitsuka Tiger và 3 điều cần biết", "/guide/phieu-co-dong/"),
     }
     def card(href, icon, title, desc, tag=""):
