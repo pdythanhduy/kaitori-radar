@@ -255,6 +255,87 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
               body,
               [("Galaxy A25はどこで一番高く売れる？", f"{upd} JST時点の最高値は{_yen(a25j[0]['best'])}（{a25j[0]['name'].strip()}）です。型番ごとに比較表で確認してください。")])
 
+    # ---------------------------------------------------------------- 3e. 07/12: trang 「〇〇 買取価格比較」 JP cho các dòng khách Nhật bấm sang tiệm nhiều
+    # (14 ngày: Switch2 7, iPhone 17 256GB 7, 17e 6, iPad 6, instax フィルム 5 lượt shop_click từ trang /p/) mà chưa có trang tổng hợp.
+    # PS5 bỏ qua: dữ liệu có giá bất thường (Slim CFI-2000A01 127.000円) → không đăng số đáng ngờ.
+    def hub(path, title, desc, h1, lead, rows, tips, cta, faq):
+        top = max(rows, key=lambda i: i["best"])
+        body = (f"<p>{lead}</p>"
+                f'<p class="pt-note">現在の最高値：<b>{e(top["name"].strip())}</b> {_yen(top["best"])}（{top["n_shops"]}店舗で比較）。</p>'
+                f"<h2>{e(h1)}表（新品・未開封）</h2>{_table(rows, shops, e)}"
+                '<p class="small">※商品名をタップすると、全店舗の価格と価格推移を確認できます。価格は各店舗の公開価格（参考値）です。</p>'
+                '<h2>高く売るためのポイント</h2><ol class="tips">' + "".join(f"<li><b>{e(a)}</b><br>{e(b)}</li>" for a, b in tips) + "</ol>"
+                f'<p class="cta"><a href="{cta[0]}">{e(cta[1])} →</a></p>')
+        write(path, title, desc, h1, body, faq)
+
+    sw2 = sorted([i for i in items.get("game", []) if re.search(r"Switch\s*2(?!0)", i["name"], re.I) and i["n_shops"] >= 3
+                  and not re.search(r"コントローラー|ケース|カメラ|amiibo|ソフト|カード|ドック|ACアダプター|Joy-Con|Switch 2 Edition", i["name"])],
+                 key=lambda i: (-i["n_shops"], -i["best"]))[:20]
+    if sw2:
+        hub("/guide/switch2-kaitori/",
+            "Nintendo Switch 2 買取価格比較｜新品・未開封を一番高く売る店（毎時更新） - 買取プライス",
+            "Nintendo Switch 2（日本語・国内専用／多言語版／マリオカート ワールドセット等）の新品・未開封買取価格を大手買取店で毎時比較。最高買取価格の店舗がすぐわかります。",
+            "Nintendo Switch 2 買取価格比較",
+            "Nintendo Switch 2の新品・未開封品は、<b>日本語・国内専用版／多言語版／同梱セットで買取価格が大きく違い</b>、同じ商品でも買取店ごとに価格差があります。下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある商品）。",
+            sw2,
+            [("国内専用版か多言語版かを確認", "箱の表記（日本語・国内専用）で区別されます。多言語版は買取価格が高い傾向です。"),
+             ("未開封・シュリンク付き", "開封・初期設定済みは中古扱いとなり、新品買取価格より下がるのが一般的です。"),
+             ("店舗印・購入証明", "店舗印の有無で減額する店舗があります。売る前に各店の条件を確認しましょう。")],
+            ("/c/game/", "ゲーム機の買取価格をすべて見る"),
+            [("Switch 2はどこで一番高く売れる？", f"{upd} JST時点の比較表で最高値の店舗を確認できます。価格は毎時更新されます。"),
+             ("開封済みのSwitch 2も買い取ってもらえますか？", "多くの店舗で中古として買取していますが、新品・未開封より価格は下がります。")])
+
+    def _ip_ord(i):
+        m = re.match(r"iPhone (17e|17|16e|16|Air)(?: (Pro Max|Pro|Plus))?(?: (\d+)(GB|TB))?", i["key"].split("|")[0])
+        if not m:
+            return (9, 9, 0)
+        return ({"17": 0, "Air": 1, "17e": 2, "16": 3, "16e": 4}[m.group(1)], {"Pro Max": 0, "Pro": 1, "Plus": 2, None: 3}[m.group(2)],
+                int(m.group(3) or 0) * (1024 if m.group(4) == "TB" else 1))
+    ip17 = sorted([i for i in phones if re.match(r"iPhone (17e|17|16e|16|Air)\b", i["key"]) and i["n_shops"] >= 2], key=_ip_ord)  # ≥2: 17e chỉ có 2 tiệm
+    if ip17:
+        hub("/guide/iphone-17-kaitori/",
+            "iPhone 17・17 Pro・Air・17e・16 買取価格比較｜新品・未開封を一番高く売る店 - 買取プライス",
+            "iPhone 17／17 Pro／17 Pro Max／iPhone Air／17e／16シリーズの新品・未開封買取価格を大手買取店で毎時比較。容量別の最高買取価格がすぐわかります。",
+            "iPhone 17・16シリーズ 買取価格比較",
+            "iPhone 17シリーズ（17・17 Pro・17 Pro Max・Air・17e）と16シリーズの新品・未開封品の買取価格を、大手買取店の公開価格から毎時自動で集計しています。<b>同じ容量でも店舗によって数千円〜数万円の差</b>があります。最新のiPhone 18シリーズは<a href=\"/guide/iphone-18-kaitori/\">こちら</a>。",
+            ip17,
+            [("色による減額を確認", "一部の店舗は色ごとに買取価格が異なります（例：人気色以外は減額）。"),
+             ("SIMフリー・利用制限", "ネットワーク利用制限が「○」でない場合、減額・買取不可になる店舗があります。"),
+             ("未開封・付属品完備", "開封済みは中古扱いとなり、新品買取価格より大きく下がるのが一般的です。")],
+            ("/c/phone/", "スマホの買取価格をすべて見る"),
+            [("iPhone 17はどこで一番高く売れる？", f"容量・色によって最高値の店舗が変わります。比較表は{upd} JST時点の価格で、毎時更新しています。"),
+             ("iPhone 16も買い取ってもらえますか？", "はい。新品・未開封の16シリーズも多くの買取店で価格が掲載されています。比較表で確認してください。")])
+
+    ipads = sorted([i for i in items.get("tablet", []) if "iPad" in i["name"] and i["n_shops"] >= 3], key=lambda i: (-i["n_shops"], -i["best"]))[:30]
+    if ipads:
+        hub("/guide/ipad-kaitori/",
+            "iPad 買取価格比較｜iPad Pro・Air・mini・無印の新品を一番高く売る店（毎時更新） - 買取プライス",
+            "iPad Pro（M5）・iPad Air・iPad mini・iPad（無印）の新品・未開封買取価格を大手買取店で毎時比較。型番別の最高買取価格がすぐわかります。",
+            "iPad 買取価格比較",
+            "iPadは<b>モデル・容量・色・Wi-Fi／Cellularで型番が分かれ</b>、買取価格も型番ごとに異なります。下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある型番）。",
+            ipads,
+            [("型番で比較する", "箱の裏面の型番（例：MD3Y4J/A）で比較しましょう。同じ容量でも色や通信方式で型番が違います。"),
+             ("Cellularモデルの利用制限", "Cellularモデルはネットワーク利用制限の状態で減額されることがあります。"),
+             ("未開封・シュリンク付き", "開封済みは中古扱いとなり、新品買取価格より下がるのが一般的です。")],
+            ("/c/tablet/", "タブレットの買取価格をすべて見る"),
+            [("iPadはどこで一番高く売れる？", f"型番ごとに最高値の店舗が異なります。比較表は{upd} JST時点の価格です（毎時更新）。")])
+
+    insf = sorted([i for c in ("camera", "hobby", "other", "appliance") for i in items.get(c, [])
+                   if re.search(r"instax.*フィルム|INSTAXフィルム|チェキ.*フィルム", i["name"], re.I) and i["n_shops"] >= 2],
+                  key=lambda i: (-i["n_shops"], -i["best"]))[:20]
+    if len(insf) >= 3:
+        hub("/guide/instax-film-kaitori/",
+            "チェキフィルム（instax）買取価格比較｜新品フィルムを一番高く売る店 - 買取プライス",
+            "FUJIFILM instax mini・SQUARE・WIDEなどチェキ用フィルム（10枚入／20枚入）の新品買取価格を大手買取店で毎時比較。",
+            "チェキフィルム（instax）買取価格比較",
+            "チェキ用フィルム（instax mini・SQUARE・WIDE、デザインフィルム）の新品買取価格を、大手買取店の公開価格から毎時自動で集計しています。<b>同じフィルムでも店舗により買取価格が異なります</b>。",
+            insf,
+            [("種類（mini／SQUARE／WIDE）を確認", "サイズとデザインで買取価格が異なります。"),
+             ("使用期限", "期限が近い・切れているフィルムは減額・買取不可になることがあります。"),
+             ("まとめ売り", "数量が多い場合、まとめて査定すると条件が良くなる店舗があります。")],
+            ("/c/camera/", "カメラ関連の買取価格をすべて見る"),
+            [("チェキフィルムはどこで売れる？", f"比較表に掲載の買取店で新品フィルムの価格が公開されています（{upd} JST時点）。")])
+
     # ---------------------------------------------------------------- 4. 株主優待券 (JA + VI)
     src = ('<section><h2>参考 / Nguồn</h2><ul class="small">'
            '<li><a href="https://finance.yahoo.co.jp/quote/3048.T/incentive" rel="nofollow noopener" target="_blank">ビックカメラ 株主優待（Yahoo!ファイナンス）</a></li>'
@@ -1533,6 +1614,10 @@ trên スニダン (sàn giày lớn nhất Nhật), kèm <b>cách mua / bốc t
         "/guide/sony-headphone-kaitori/": ("sell", "🎧", "Giá thu mua tai nghe Sony (bản tiếng Nhật)", "WH-1000XM6/XM5, WF-1000XM6/XM5 so giá nhiều tiệm", "/guide/gia-kai-tai-nghe-sony/"),
         "/guide/airpods-kaitori/": ("sell", "🎧", "Giá thu mua AirPods (bản tiếng Nhật)", "AirPods Pro 3, AirPods 4, Max so giá nhiều tiệm", "/guide/gia-kai-airpods/"),
         "/guide/galaxy-a25-kaitori/": ("sell", "📱", "Giá thu mua Galaxy A25 (bản tiếng Nhật)", "Theo mã máy từng nhà mạng", "/guide/gia-kai-galaxy-a25/"),
+        "/guide/switch2-kaitori/": ("sell", "🎮", "Giá thu mua Nintendo Switch 2 (bản tiếng Nhật)", "Bản nội địa, đa ngôn ngữ, bộ kèm game", False),
+        "/guide/iphone-17-kaitori/": ("sell", "📱", "Giá thu mua iPhone 17 / Air / 16 (bản tiếng Nhật)", "Theo dung lượng, nhiều tiệm", False),
+        "/guide/ipad-kaitori/": ("sell", "📲", "Giá thu mua iPad (bản tiếng Nhật)", "iPad Pro, Air, mini theo mã máy", False),
+        "/guide/instax-film-kaitori/": ("sell", "📸", "Giá thu mua phim instax (bản tiếng Nhật)", "mini, SQUARE, WIDE", False),
         "/guide/kabunushi-yutai/": ("buy", "🎟", "Mua rẻ 20–30% bằng phiếu cổ đông", "ビックカメラ, エディオン, ヤマダ, ASICS / Onitsuka Tiger và 3 điều cần biết", "/guide/phieu-co-dong/"),
     }
     def card(href, icon, title, desc, tag=""):
