@@ -35,3 +35,10 @@
 - WebSearch "定価超え 新品 12月" không ra món cụ thể có nguồn 48h (price-base Switch 2 JP 44–52,5k, khớp kai 54,5k).
 - **Sửa code:** deal_scan đọc nhầm người bán = "無料" khi dòng 最安 có điểm thưởng ("1,100 円相当") → bỏ qua phần điểm; kiểm thử Xbox → Amazon.co.jp / 在庫あり.
 - **Bài học:** máy game (Xbox) bắt đầu có chênh khi Amazon giảm giá; lần sau cờ màu nên bỏ qua khi [..] chỉ là dung lượng + màu duy nhất. Vẫn cần nguồn sale theo giờ (楽天/Yahoo API — chờ ID user).
+
+### 06/12
+- **Kết quả (11:02):** kiểm 122 món, quét ra 2 deal nhưng **cả 2 là giả** do 1 tiệm trả cao vượt hẳn: Xbox Series S RRS-00015 kai 89.600 chỉ ở 森森 (4 tiệm khác ≤80.600 — 森森 ghép giá bản 1TB) vs 価格.com 85.000; **WH-1000XM4 kai 45.800 chỉ 1 tiệm, tiệm thứ 2 30.000** → deal "4 ngày liền" 02–05/12 thực ra không có lời. Web hôm nay: không hiện deal nào.
+- Gần hoà vốn: WH-ULT900N +200, ATH-TWX9MK2 −539, Switch 2 JP −700, XF16-55mm −1.000.
+- WebSearch "定価以上 買取 新品 12月" chỉ ra price-base (giá cũ 8–10/2026), không có món cụ thể 48h.
+- **Sửa code:** candidates(): giá tiệm cao nhất > 1,08 × tiệm thứ 2 → dùng giá tiệm thứ 2 (kiểm thử: RRS-00015 → 80.600, WH-1000XM4 → 30.000).
+- **Bài học:** deal chỉ dựa trên 1 tiệm là rủi ro; luôn nhìn tiệm thứ 2 trước khi đăng lên web.

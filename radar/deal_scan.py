@@ -52,7 +52,11 @@ def candidates(limit: int) -> list[dict]:
 
                 continue
             seen.add(norm(model))
-            out.append({"model": model, "name": i["name"].strip(), "best": i["best"], "shop": i.get("best_shop"),
+            # 06/12: 1 tiệm trả cao vượt hẳn tiệm thứ 2 (>8%) thường là tiệm ghép nhầm mẫu (森森 RRS-00015 89.600 = giá bản 1TB,
+            # 4 tiệm khác ~80.000) → dùng giá tiệm thứ 2 cho chắc
+            ps = sorted([(p["price"], s) for s, p in i.get("prices", {}).items() if p and p.get("price")], reverse=True)
+            best, bshop = (ps[1] if len(ps) >= 2 and ps[0][0] > 1.08 * ps[1][0] else (i["best"], i.get("best_shop")))
+            out.append({"model": model, "name": i["name"].strip(), "best": best, "shop": bshop,
                         "n": i["n_shops"], "cat": f.stem, "slug": i.get("_slug")})
     return sorted(out, key=lambda x: -x["best"])[:limit]
 
