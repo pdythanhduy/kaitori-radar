@@ -11,6 +11,31 @@ from __future__ import annotations
 import re
 
 
+def ev_id(x: dict) -> str:
+    """ID ổn định cho 1 đợt bốc thăm/phát hành (anchor #ev-… trên trang lịch, link chia sẻ từ mục "Hôm nay" /vi/)."""
+    import hashlib
+    return "ev-" + hashlib.md5(f"{x.get('date', '')}|{x.get('title', '')}".encode("utf-8")).hexdigest()[:8]
+
+
+def load_events(today: str) -> list:
+    """Gộp radar/events.json (nhập tay, ưu tiên) + events_auto.json; bỏ đợt đã hết hạn (end/date < today, JST)."""
+    import json as _json
+    from pathlib import Path as _Path
+    evs = []
+    for fn in ("events.json", "events_auto.json"):
+        try:
+            evs += _json.loads((_Path(__file__).parent / fn).read_text(encoding="utf-8")).get("events", [])
+        except Exception:
+            pass
+    seen, out = set(), []
+    for x in evs:  # nhập tay đứng trước → trùng (cùng ngày + nguồn) thì giữ bản nhập tay
+        k = (x.get("date"), x.get("title") if x.get("auto") else (x.get("src") or x.get("title")))
+        if k not in seen:
+            seen.add(k)
+            out.append(x)
+    return sorted([x for x in out if (x.get("end") or x.get("date", "")) >= today], key=lambda x: (x.get("date", ""), x.get("time", "")))
+
+
 def _yen(n: int) -> str:
     return f"{n:,}円"
 
@@ -1277,20 +1302,8 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
     # 29/11: + radar/events_auto.json (radar/events_fetch.py đọc trang chính thức Pokémon Center / One Piece) + trang chung /guide/lich-san-hang/
     import json as _json
     from pathlib import Path as _Path
-    evs = []
-    for fn in ("events.json", "events_auto.json"):
-        try:
-            evs += _json.loads((_Path(__file__).parent / fn).read_text(encoding="utf-8")).get("events", [])
-        except Exception:
-            pass
     today = (updated or "")[:10]
-    _seen, _evs = set(), []
-    for x in evs:  # nhập tay đứng trước → trùng (cùng ngày + nguồn) thì giữ bản nhập tay
-        k = (x.get("date"), x.get("title") if x.get("auto") else (x.get("src") or x.get("title")))
-        if k not in _seen:
-            _seen.add(k)
-            _evs.append(x)
-    evs = sorted([x for x in _evs if (x.get("end") or x.get("date", "")) >= today], key=lambda x: (x.get("date", ""), x.get("time", "")))
+    evs = load_events(today)
     CATS = [("pokemon", "🃏 Pokémon"), ("onepiece", "🏴‍☠️ One Piece"), ("game", "🎮 Máy game"), ("iphone", "📱 iPhone"), ("other", "📦 Khác")]
     if evs:
         KIND = {"release": ("🆕", "Phát hành"), "lottery": ("🎟", "Bốc thăm"), "online": ("🛒", "Bán online")}
@@ -1320,11 +1333,11 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
                     price = f'<p class="ev-p">💴 Giá kai hiện tại: <b>{_yen(it["best"])}</b> ({e(sname(it["best_shop"]))}, {it["n_shops"]} tiệm){gap} · {nm}</p>'
             src = f' · <a href="{e(x["src"])}" target="_blank" rel="noopener nofollow">nguồn{" chính thức" if x.get("auto") else ""}</a>' if x.get("src") else ""
             warn = "" if x.get("confirmed", True) else ' <span class="ev-w">chưa xác nhận</span>'
-            return (f'<li class="ev" data-c="{e(cat)}"><div class="ev-d">{ic} <b>{when}</b> · {e(kl)}{warn}</div><div class="ev-t">{e(x["title"])}</div>'
+            return (f'<li class="ev" id="{ev_id(x)}" data-c="{e(cat)}"><div class="ev-d">{ic} <b>{when}</b> · {e(kl)}{warn}</div><div class="ev-t">{e(x["title"])}</div>'
                     f'<p class="ev-n">{e(x.get("where", ""))}{" — " + e(x["note"]) if x.get("note") else ""}{src}</p>{price}</li>')
-        EVCSS = ("<style>.evs{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}.ev{border:1px solid #e4e4e7;border-radius:12px;padding:10px 12px;background:#fff}"
+        EVCSS = ("<style>.evs{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}.ev{scroll-margin-top:70px;border:1px solid #e4e4e7;border-radius:12px;padding:10px 12px;background:#fff}"
                  ".ev-d{font-size:.85rem;color:#52525b}.ev-t{font-weight:800;margin:2px 0}.ev-n,.ev-p{margin:4px 0 0;font-size:.85rem}"
-                 ".ev-w{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700}"
+                 ".ev:target{outline:3px solid #f59e0b}.ev-w{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700}"
                  ".evf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.evf button{border:1px solid #d4d4d8;background:#fff;color:#18181b;border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer}"
                  ".evf button[aria-pressed=true]{background:#18181b;color:#fff;border-color:#18181b}</style>")
         TIPS = """

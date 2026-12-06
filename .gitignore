@@ -16,3 +16,4 @@ site/tin/
 site/news/
 radar/stock_watch_state.json
 radar/deal_ids.json
+site/data/today.json

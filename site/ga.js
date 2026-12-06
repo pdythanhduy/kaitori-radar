@@ -75,6 +75,8 @@
     if (lv !== td) {
       var gap = lv ? Math.round((Date.parse(td) - Date.parse(lv)) / 864e5) : -1;
       beacon("visit", { step: gap < 0 ? "new" : gap <= 1 ? "1d" : gap <= 7 ? "2-7d" : "8d+", value: lv ? (nd >= 6 ? "6+" : String(nd)) : "1" });
+      // 06/12: nhóm đã lưu món ♥ (kp_mine.watch) → gửi thêm 1 sự kiện riêng để so tỉ lệ quay lại 7 ngày với nhóm chưa lưu
+      try { var mw = JSON.parse(localStorage.getItem("kp_mine") || "{}").watch || {}; if (Object.keys(mw).length) beacon("visit_w", { step: gap < 0 ? "new" : gap <= 1 ? "1d" : gap <= 7 ? "2-7d" : "8d+" }); } catch (e2) {}
       localStorage.setItem("kp_lastday", td); localStorage.setItem("kp_days", lv ? nd : 1);
     }
   } catch (e) {}

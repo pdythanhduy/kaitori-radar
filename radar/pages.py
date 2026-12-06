@@ -423,6 +423,43 @@ def build_vi():
     (out / "index.html").write_text(s, encoding="utf-8")
 
 
+def today_json(all_items: dict, all_hist: dict, updated: str) -> dict:
+    """site/data/today.json cho mục "Hôm nay" trên /vi/ (06/12/2026): biến động giá kai iPhone + bốc thăm Pokémon sắp tới.
+
+    Lịch sử giá chỉ có 1 điểm/ngày (điểm hôm nay = giá hiện tại) → so với điểm của ĐÚNG ngày hôm qua; món thiếu điểm
+    hôm qua (mới có, ngày nghỉ quét…) thì bỏ, không coi là 0. File nhỏ (~vài KB) để trang chủ khỏi tải hist 1,5MB."""
+    from .guides import ev_id, load_events
+    today = (updated or "")[:10]
+    try:
+        yday = (datetime.fromisoformat(today) - timedelta(days=1)).date().isoformat()
+    except ValueError:
+        yday = ""
+    hist = all_hist.get("phone", {})
+    mv = []
+    for it in all_items.get("phone", []):
+        if not it["key"].startswith("iPhone") or it.get("n_shops", 0) < 3 or not it.get("best"):
+            continue
+        pts = hist.get(it["key"], [])
+        prev = [p for p in pts if p[0] == yday]
+        if not pts or pts[-1][0] != today or not prev:
+            continue
+        d = it["best"] - prev[-1][1]
+        if abs(d) < 1000:
+            continue
+        p = it["prices"].get(it["best_shop"], {})
+        mv.append({"id": f"phone|{it['key']}", "name": it["name"].strip(), "best": it["best"], "d": d, "prev": prev[-1][1],
+                   "shop": it["best_shop"], "ts": p.get("ts", updated), "n": it["n_shops"]})
+    mv.sort(key=lambda x: (-abs(x["d"]), -x["best"]))
+    evs = []
+    for x in load_events(today):
+        if (x.get("cat") or "pokemon") != "pokemon":
+            continue
+        evs.append({"id": ev_id(x), "kind": x.get("kind", ""), "date": x.get("date", ""), "end": x.get("end", ""),
+                    "time": x.get("time", ""), "title": x.get("title", ""), "where": x.get("where", ""),
+                    "src": x.get("src", ""), "official": bool(x.get("confirmed", True))})
+    return {"updated": updated, "today": today, "yday": yday, "movers": mv[:6], "events": evs[:20]}
+
+
 def build() -> int:
     idx = json.loads((DATA / "index.json").read_text(encoding="utf-8"))
     shops, updated = idx.get("shops", {}), idx.get("updated", "")
@@ -477,6 +514,10 @@ def build() -> int:
     from . import daily  # bài "giá hôm nay" mỗi ngày (VI /tin/, JA /news/) — user 22/11
     urls = daily.build(all_items, all_hist, shops, updated, page, e, SITE) + urls
     build_vi()
+    try:  # mục "Hôm nay" /vi/ — lỗi thì trang vẫn chạy (app.js tự ẩn phần thiếu dữ liệu)
+        (DATA / "today.json").write_text(json.dumps(today_json(all_items, all_hist, updated), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    except Exception as exc:  # noqa: BLE001
+        print("today.json skipped:", exc)
     urls = ranking_pages(all_items, all_hist, shops, updated) + urls
     head = [("/", "hourly"), ("/vi/", "hourly")] + [(f"/c/{c}/", "hourly") for c, _ in cats_present] + [("/?v=deals", "daily")]
     nl = "\n"
