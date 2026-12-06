@@ -73,12 +73,12 @@ def summary(day_from: str, day_to: str, top: int = 6) -> str:
     if by.get("visit"):
         v = by["visit"]; n = sum(v.values()); ret = n - v.get("new", 0)
         out.append(f"🔁 Thiết bị vào (mỗi máy 1 lần/ngày): {n} — mới {v.get('new', 0)}, quay lại {ret} ({ret * 100 // max(1, n)}%: hôm qua {v.get('1d', 0)}, 2–7 ngày {v.get('2-7d', 0)}, >7 ngày {v.get('8d+', 0)})")
-    if by.get("visit_w"):  # 06/12: máy đã lưu món ♥ — quay lại trong 7 ngày (1d + 2-7d) / số máy vào
+    if by.get("visit_w"):
         w = by["visit_w"]; n = sum(w.values()); r7 = w.get("1d", 0) + w.get("2-7d", 0)
-        out.append(f"♥ Máy đã lưu món: {n} — quay lại trong 7 ngày {r7} ({r7 * 100 // max(1, n)}%), >7 ngày {w.get('8d+', 0)}")
-    if any(by.get(k) for k in ("today_show", "today_item", "today_src", "today_cal", "today_watch")):  # 06/12: mục "Hôm nay" /vi/
+        out.append(f"♥ Lượt ghé của máy đã lưu món (1 lượt/máy/ngày): {n} — lần ghé trước cách 1–7 ngày {r7} ({r7 * 100 // n}%), >7 ngày {w.get('8d+', 0)}")
+    if any(by.get(k) for k in ("today_show", "today_item", "today_src", "today_cal", "today_watch", "today_share")):
         c = lambda k: sum(by[k].values()) if by.get(k) else 0
-        out.append(f"📅 Mục Hôm nay: hiện {c('today_show')}, bấm giá {c('today_item')}, mở đăng ký/nguồn {c('today_src')}, lịch đầy đủ {c('today_cal')}, món ♥ {c('today_watch')}; chia sẻ {c('share')}")
+        out.append(f"📅 Mục Hôm nay: hiện {c('today_show')}, bấm giá {c('today_item')}, mở đăng ký/nguồn {c('today_src')}, lịch đầy đủ {c('today_cal')}, món ♥ {c('today_watch')}; chia sẻ hoặc sao chép thành công {c('today_share')}")
     if by.get("qpick_click"):  # 10/11: chip "🔥 Hay xem" trên trang chủ
         out.append("🔥 Bấm chip Hay xem: " + ", ".join(f"{k} ({n})" for k, n in by["qpick_click"].most_common(6)))
     if by.get("recent_click") or by.get("recent_show"):

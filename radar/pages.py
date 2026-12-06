@@ -455,7 +455,7 @@ def today_json(all_items: dict, all_hist: dict, updated: str) -> dict:
         if (x.get("cat") or "pokemon") != "pokemon":
             continue
         evs.append({"id": ev_id(x), "kind": x.get("kind", ""), "date": x.get("date", ""), "end": x.get("end", ""),
-                    "time": x.get("time", ""), "title": x.get("title", ""), "where": x.get("where", ""),
+                    "time": x.get("time", ""), "end_time": x.get("end_time", ""), "title": x.get("title", ""), "where": x.get("where", ""),
                     "src": x.get("src", ""), "official": bool(x.get("confirmed", True))})
     return {"updated": updated, "today": today, "yday": yday, "movers": mv[:6], "events": evs[:20]}
 

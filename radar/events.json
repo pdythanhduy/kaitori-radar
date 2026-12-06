@@ -1,11 +1,12 @@
 {
- "_note": "Lịch phát hành / bốc thăm / bán online (Pokémon, iPhone, máy game). Mỗi mục phải có nguồn. Cron tin hot buổi sáng thêm/sửa mục đã kiểm chứng. date/end: YYYY-MM-DD (JST). match: chuỗi để tìm giá kai trong data (tuỳ chọn).",
+ "_note": "Lịch phát hành / bốc thăm / bán online (Pokémon, iPhone, máy game). Mỗi mục phải có nguồn. Cron tin hot buổi sáng thêm/sửa mục đã kiểm chứng. date/end: YYYY-MM-DD (JST). end_time: giờ đóng HH:MM (JST), chỉ điền khi nguồn ghi rõ. match: chuỗi để tìm giá kai trong data (tuỳ chọn).",
  "events": [
   {
    "kind": "lottery",
    "cat": "pokemon",
    "date": "2026-11-30",
    "end": "2026-12-03",
+   "end_time": "17:59",
    "time": "11:00",
    "title": "GEO: bốc thăm bán lại ハドウシーカー + 30thカードセット (kèm OP-17)",
    "where": "GEO (đăng ký online)",
@@ -19,6 +20,7 @@
    "cat": "pokemon",
    "date": "2026-11-25",
    "end": "2026-12-20",
+   "end_time": "23:59",
    "title": "エディオン: bốc thăm 福袋 ポケカ スペシャルセット (6 box, 35.800円)",
    "where": "エディオンネットショップ",
    "note": "Nhận đơn tới 20/12 23:59, 50 suất trúng/set, báo kết quả 25/12; cần là hội viên + năm nay đã mua ≥5.000円 ở net shop (theo bài X); đăng ký qua SMS",
@@ -30,6 +32,7 @@
    "cat": "pokemon",
    "date": "2026-11-29",
    "end": "2026-12-02",
+   "end_time": "23:59",
    "title": "ドラゴンスター: bốc thăm bán lại box ハドウシーカー",
    "where": "ドラゴンスター (đăng ký online)",
    "note": "Nhận đơn tới 2/12 23:59, kết quả dự kiến 4/12, mua 5–7/12",
@@ -78,6 +81,7 @@
    "cat": "game",
    "date": "2026-12-01",
    "end": "2026-12-13",
+   "end_time": "23:59",
    "time": "23:59",
    "title": "ノジマオンライン: bốc thăm 新春福袋 PS5 Pro giá gốc 137.980円",
    "where": "ノジマオンライン",
