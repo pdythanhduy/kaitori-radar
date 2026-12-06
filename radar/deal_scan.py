@@ -95,6 +95,12 @@ def kakaku_low(kid: str, model: str, name: str = "") -> dict | None:
     m = re.search(r"最安価格\s*([\d,]+)\s*円", t)
     if not m:
         return None
+    # 06/12 user: "link kakaku nhiều khi là đồ cũ chứ không phải mới" → dòng tiệm rẻ nhất ghi 中古/未使用/開封/アウトレット/
+    # 海外版… thì bỏ (tiệm kai trả giá kai cho hàng MỚI chưa mở, mua bản nội địa)
+    row = t[t.find("(最安)"):][:400].split("売り場へ行く")[0]
+    if re.search(r"中古|未使用|開封|アウトレット|展示|訳あり|ジャンク|再生品|整備済|海外|並行輸入|グローバル版|箱(?:潰れ|傷|ダメージ)|B級", row):
+        print(f"  bỏ {model}: tiệm rẻ nhất không phải hàng mới nội địa ({row[:80]})")
+        return None
     s = re.search(r"\(最安\)\s*(?:[\d,]+\s*円相当\s*)?\S+\s*(在庫あり|在庫なし|お取り寄せ|\S+)\s*(?:店頭販売あり\s*)?(\S+)", t)
     col = re.search(r"\[([^\]]{1,20})\]", title)
     return {"low": int(m[1].replace(",", "")), "stock": s[1] if s else "?", "seller": s[2] if s else "?",
