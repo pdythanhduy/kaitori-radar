@@ -21,6 +21,8 @@ jobs:
         run: |
           timeout 180 sudo apt-get install -y -qq fonts-noto-core fonts-noto-cjk >/dev/null || echo "fonts: bỏ qua (apt chậm/lỗi)"
           pip install -q pillow || true
+      - name: Check PS5 Pro availability
+        run: timeout 60 python -m radar.ps5_stock || echo "PS5 Pro check unavailable"
       - name: build SEO pages (/p, /c, sitemap, llms.txt)
         run: python -m radar.pages
       - uses: actions/configure-pages@v5

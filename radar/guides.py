@@ -506,6 +506,11 @@ Giờ mở cửa và ngày nghỉ có thể thay đổi, nên kiểm tra trang t
         (out / "index.html").write_text(pv, encoding="utf-8")
         extra.append((path, "daily"))
 
+    from . import ps5_stock
+    vi_page(ps5_stock.PAGE, "Mua PS5 Pro ở đâu tại Nhật? Theo dõi giá và tồn kho | Kaitori Price",
+            "Kiểm tra các nguồn bán PS5 Pro CFI-7100B01 và CFI-7000B01 ở Nhật, giá mới nhất và link trang bán.",
+            "Tồn kho PS5 Pro", "Mua PS5 Pro ở đâu tại Nhật?", ps5_stock.section(site / "data", e))
+
     SRC = ('<p class="small">Nguồn: <a href="https://www.apple.com/jp/shop/help/returns_refund" target="_blank" rel="noopener nofollow">Apple 返品・返金</a> · '
            '<a href="https://www.softbank.jp/support/faq/view/12278" target="_blank" rel="noopener nofollow">SoftBank FAQ</a> · '
            '<a href="https://www.showcase-tv.com/mobile/iphone-duo-cancel/" target="_blank" rel="noopener nofollow">bài tổng hợp cách huỷ đặt trước (16/10/2026)</a> · '
@@ -973,7 +978,8 @@ Tên máy trên web tiệm ghi bằng tiếng Nhật và mã máy, nên bảng g
 <p class="small">Giá là giá công khai trên web các tiệm cho máy mới chưa mở; giá thực tế có thể khác. Không phải lời khuyên mua bán hay đầu tư.</p>"""
         vi_page("/guide/gia-kai-may-game/", "Giá thu mua Switch 2, PS5, PS5 Pro hôm nay | Kaitori Price",
                 "Giá kai máy game mới ở các tiệm Nhật: Switch 2 bản Nhật / đa ngôn ngữ, PS5 Slim, PS5 Pro, Portal, Steam Machine. Cập nhật mỗi giờ.",
-                "Giá máy game", "🎮 Giá thu mua máy game hôm nay", body_game)
+                "Giá máy game", "🎮 Giá thu mua máy game hôm nay",
+                body_game + f'<p><a href="{ps5_stock.PAGE}">Xem chỗ mua và tồn kho PS5 Pro →</a></p>')
 
     # Galaxy A25 (23/11: món được tìm/vào nhiều nhất 22/11 — "galaxy a25", "galaxy a25 ymobile"; máy hay có giá rẻ khi chuyển mạng)
     a25 = sorted([i for i in phones if "Galaxy A25" in i["name"] and i["n_shops"] >= 1], key=lambda i: (-i["n_shops"], -i["best"]))
@@ -1538,6 +1544,7 @@ trên スニダン (sàn giày lớn nhất Nhật), kèm <b>cách mua / bốc t
                                    card("/guide/gia-kai-pokemon-box/", "🃏", "Giá thu mua hộp thẻ Pokémon hôm nay", "Tên gọi trong nhóm (Box 30th, set 9…) → giá từng tiệm"),
                                    card("/guide/gia-kai-30th-celebration/", "🎂", "Giá thu mua Pokémon 30th CELEBRATION", "Box M6a, FUTURISTIC BOX, デッキセット → giá từng tiệm + lịch bốc thăm"),
                                    card("/guide/gia-kai-may-game/", "🎮", "Giá thu mua máy game hôm nay", "Switch 2, PS5, PS5 Pro, Portal… → giá từng tiệm"),
+                                   card(ps5_stock.PAGE, "🎮", "Tồn kho PS5 Pro", "Giá và link bán tại Nhật cho CFI-7100B01 và CFI-7000B01"),
                                    card("/guide/gia-kai-galaxy-a25/", "📱", "Giá thu mua Galaxy A25 hôm nay", "Từng mã máy (SC-53F, SCG33, SM-A253…) → giá từng tiệm"),
                                    card("/guide/gia-kai-instax-cheki/", "📸", "Giá thu mua チェキ (instax) hôm nay", "mini Evo, mini 99, WIDE… từng màu → giá từng tiệm"),
                                    card("/guide/gia-kai-may-anh-powershot/", "📷", "Giá thu mua máy ảnh Canon PowerShot hôm nay", "G7 X Mark III, bản 30th, V1 → giá từng tiệm"),
