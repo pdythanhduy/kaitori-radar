@@ -134,6 +134,11 @@ def section(data_dir: Path, e) -> str:
     stamp = (f'<time datetime="{e(last.isoformat())}">{last.astimezone(JST):%d/%m/%Y %H:%M} JST</time>' if last else "Chưa có lượt kiểm tra")
     return f'''
 <p class="lead">Theo dõi hai mẫu CFI-7100B01 và CFI-7000B01. Giá lẻ Sony <b>{RETAIL:,}円</b>, làm nổi bật giá từ <b>{PRICE_LIMIT:,}円</b> trở xuống.</p>
+<section id="ps5-direct" class="ps5-direct" aria-labelledby="ps5-direct-title" hidden>
+<h2 id="ps5-direct-title">PS5 Pro vừa xác nhận có hàng online</h2>
+<ul></ul>
+</section>
+<script defer src="/ps5-direct.js?v=1"></script>
 <p class="upd">Lần kiểm tra: {stamp}. Trang cập nhật cùng lịch lấy giá của KaitoriPrice.</p>
 <div class="tw"><table class="pt"><thead><tr><th>Nơi mua</th><th>Giá</th><th>Trạng thái khi kiểm tra</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
 <p class="small">Giá trên 価格.com là giá người bán đăng. Mở link để kiểm tra tồn kho, phí gửi và tình trạng hộp trước khi mua.</p>

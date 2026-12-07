@@ -20,6 +20,11 @@ h2{font-size:1.02rem;margin:1.6rem 0 .6rem}
 .quick-shop a:focus-visible{outline:2px solid #18181b;outline-offset:2px}
 .quick-compare{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;color:#475569;font-size:.82rem}
 .quick-compare a{font-weight:700;text-decoration:underline}
+.ps5-direct{margin:.9rem 0;padding:.7rem .9rem;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px}
+.ps5-direct h2{margin:0 0 .35rem;color:#166534}
+.ps5-direct ul{margin:0;padding:0;list-style:none}
+.ps5-direct li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.15rem .65rem;padding:.35rem 0}
+.ps5-direct time{color:#475569;font-size:.8rem}
 .sell-today{scroll-margin-top:64px;margin:1.5rem 0;border-top:1px solid var(--line);padding-top:.4rem}
 .sell-control{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:.5rem 0}
 .sell-control select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.35rem;margin-left:.35rem}
