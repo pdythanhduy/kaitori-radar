@@ -15,9 +15,11 @@ h2{font-size:1.02rem;margin:1.6rem 0 .6rem}
 .sum .sh{color:var(--a);font-weight:700}
 .quick-shop{flex-basis:100%;display:grid;gap:8px}
 .quick-shop small{color:var(--muted);font-size:.78rem}
-.quick-shop a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:9px;background:#be123c;color:#fff;font-weight:700}
-.quick-shop a:hover{background:#9f1239;text-decoration:none}
+.quick-shop .sbest{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px;border-radius:9px;background:#be123c;color:#fff;font-weight:700}
+.quick-shop .sbest:hover{background:#9f1239;text-decoration:none}
 .quick-shop a:focus-visible{outline:2px solid #18181b;outline-offset:2px}
+.quick-compare{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;color:#475569;font-size:.82rem}
+.quick-compare a{font-weight:700;text-decoration:underline}
 .sell-today{scroll-margin-top:64px;margin:1.5rem 0;border-top:1px solid var(--line);padding-top:.4rem}
 .sell-control{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem;margin:.5rem 0}
 .sell-control select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.35rem;margin-left:.35rem}

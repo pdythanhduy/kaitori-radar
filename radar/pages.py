@@ -275,7 +275,7 @@ def page(title: str, desc: str, path: str, body: str, ld: list, updated: str, no
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#334155">
-<link rel="stylesheet" href="/page.css?v=12">
+<link rel="stylesheet" href="/page.css?v=13">
 <script src="/ga.js?v=8"></script>
 {lds}
 </head>
@@ -323,6 +323,20 @@ def indexable(it: dict) -> bool:
     return it.get("n_shops", len(it.get("prices", {}))) >= 4 or "iphone" in it["name"].lower()
 
 
+PRIORITY_GUIDES = {
+    ("phone", "iPhone 18 Pro Max 256GB"): "iphone-18-kaitori",
+    ("phone", "iPhone 18 Pro Max 512GB"): "iphone-18-kaitori",
+    ("phone", "iPhone 18 Pro 256GB"): "iphone-18-kaitori",
+    ("phone", "iPhone Duo 256GB"): "iphone-18-kaitori",
+    ("phone", "iPhone 17 Pro Max 256GB"): "iphone-17-kaitori",
+    ("audio", "model:MFHP4J/A"): "airpods-kaitori",
+    ("game", "model:BEE-S-KB6AA"): "switch2-kaitori",
+    ("game", "model:BEE-S-KB6CA"): "switch2-kaitori",
+    ("tablet", "model:MD4G4J/A"): "ipad-kaitori",
+    ("card", "box:30thcelebration"): "pokeca-box-kaitori",
+}
+
+
 def product_page(it: dict, shops: dict, hist: list, related: list, updated: str) -> str:
     cat, name = it["cat"], it["name"]
     rows = sorted(it["prices"].items(), key=lambda kv: -kv[1]["price"])
@@ -330,6 +344,9 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
     low = rows[-1][1]["price"]
     gap = it["best"] - low
     title = f"{name} 買取価格比較｜最高{yen(it['best'])}（{best_name}）- {BRAND}"
+    guide = PRIORITY_GUIDES.get((cat, it["key"]))
+    if guide:
+        title = f"{name} 買取価格比較｜新品・未開封を{it['n_shops']}店で比較 - {BRAND}"
     desc = (f"{name}の新品・未開封買取価格を{it['n_shops']}店で比較。最高は{best_name}の{yen(it['best'])}"
             + (f"、最安店との差は{yen(gap)}。" if gap > 0 else "。")
             + "毎時更新・価格推移グラフ付き。")
@@ -359,24 +376,30 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
             f'<li><a href="/p/{r["_slug"]}/">{e(r["name"])}</a><b>{yen(r["best"])}</b></li>' for r in related) + "</ul></section>"
     sell_panel = sell.render(it, quotes, e, yen)
     quick_shop = ""
-    if cat == "phone" and it["key"] == "iPhone 18 Pro Max 256GB":
+    if guide:
         _, shop_name, offer, href = next(quote for quote in quotes if quote[0] == it["best_shop"])
+        _, next_shop, next_offer, _ = next(quote for quote in quotes if quote[0] != it["best_shop"])
+        difference = offer["price"] - next_offer["price"]
+        next_label = f"最高値との差 {yen(difference)}" if difference else "同額の最高値"
         checked = offer.get("ts") or updated
         color_note = f"色により{yen(offer['min'])}〜" if 0 < (offer.get("min") or 0) < offer["price"] else ""
         quick_shop = f"""<div class="quick-shop">
 <small>新品・未開封{f' · {color_note}' if color_note else ''}{f' · {e(checked)} JST 更新' if checked else ''}</small>
 <a class="sbest" href="{e(href)}" target="_blank" rel="noopener nofollow"><span><b>{e(shop_name)}</b>で価格を確認</span> <span aria-hidden="true">↗</span></a>
+<div class="quick-compare"><span>次の候補：{e(next_shop)} <b>{yen(next_offer['price'])}</b>（{next_label}）</span>
+<a href="#shop-prices">全{it['n_shops']}店の買取価格</a></div>
 </div>"""
     body = f"""<nav class="bc"><a href="/">トップ</a> › <a href="/c/{cat}/">{e(CAT_JA.get(cat, cat))}</a> › {e(name)}</nav>
 <h1>{e(name)} 買取価格比較</h1>
 <div class="sum"><div><span class="lb">最高買取価格</span><b class="big">{yen(it['best'])}</b><span class="sh">{e(best_name)}</span></div>
 {f'<div class="gap">売る店で最大 <b>{yen(gap)}</b> の差</div>' if gap > 0 else ''}{quick_shop}</div>
 <p class="lead">{e(name)}（新品・未開封）の買取価格を大手買取店{it['n_shops']}店で比較しました。価格は高い順です。</p>
-<table class="pt"><thead><tr><th>買取店</th><th>買取価格</th><th>差額</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
+<table class="pt" id="shop-prices"><thead><tr><th>買取店</th><th>買取価格</th><th>差額</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 <p class="upd">最終更新：{e(updated)} JST（毎時自動更新）</p>
 {sell_panel}
 {hist_html}
 {buy_html(it, name)}
+{f'<p><a href="/guide/{guide}/">関連モデル・仕様別の買取価格を見る →</a></p>' if guide else ''}
 <p class="cta"><a href="/?q={e(series_of(name))}">「{e(series_of(name))}」の全モデルを比較する →</a></p>
 {rel_html}
 <section class="vi" lang="vi"><h2>Tiếng Việt</h2><p>Giá thu mua <b>{e(name)}</b> (hàng mới, chưa mở hộp) tại {it['n_shops']} tiệm kaitori ở Nhật. Cao nhất: <b>{yen(it['best'])}</b> tại {e(best_name)}{f", chênh lệch giữa các tiệm tới {yen(gap)}" if gap > 0 else ""}. Cập nhật mỗi giờ.</p></section>"""
