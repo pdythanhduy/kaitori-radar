@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-06 22:41",
+ "updated": "2026-12-07 10:14",
  "shops": {
   "morimori": {
    "name": "森森買取",
@@ -66,7 +66,7 @@
   "card": {
    "label": "トレカ",
    "count": 1284,
-   "multi": 196
+   "multi": 197
   },
   "pc": {
    "label": "パソコン",
@@ -219,42 +219,42 @@
   "mobile_ichiban:1": {
    "ok": true,
    "n": 9,
-   "ts": "2026-12-06 22:41"
+   "ts": "2026-12-07 10:13"
   },
   "mobile_ichiban:3": {
    "ok": true,
    "n": 20,
-   "ts": "2026-12-06 22:41"
+   "ts": "2026-12-07 10:14"
   },
   "homura:box": {
    "ok": true,
    "n": 79,
-   "ts": "2026-12-06 22:41"
+   "ts": "2026-12-07 10:14"
   },
   "morimori:0301": {
-   "ok": true,
-   "n": 211,
-   "ts": "2026-12-06 22:37"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/0301 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) a",
+   "ts": "2026-12-07 10:07"
   },
   "morimori:0101": {
-   "ok": true,
-   "n": 122,
-   "ts": "2026-12-06 22:37"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/0101 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) a",
+   "ts": "2026-12-07 10:08"
   },
   "morimori:0104": {
-   "ok": true,
-   "n": 74,
-   "ts": "2026-12-06 22:38"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/0104 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) a",
+   "ts": "2026-12-07 10:09"
   },
   "morimori:2401010": {
-   "ok": true,
-   "n": 7,
-   "ts": "2026-12-06 22:38"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/2401010 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443",
+   "ts": "2026-12-07 10:09"
   },
   "morimori:2401001": {
-   "ok": true,
-   "n": 27,
-   "ts": "2026-12-06 22:38"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/2401001 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443",
+   "ts": "2026-12-07 10:10"
   },
   "rudeya:full": {
    "ok": true,
@@ -264,7 +264,7 @@
   "rudeya:hot": {
    "ok": true,
    "n": 302,
-   "ts": "2026-12-06 22:38"
+   "ts": "2026-12-07 10:11"
   },
   "panda:full": {
    "ok": true,
@@ -289,27 +289,27 @@
   "panda:hot": {
    "ok": true,
    "n": 339,
-   "ts": "2026-12-06 22:38"
+   "ts": "2026-12-07 10:11"
   },
   "guestmobile:hot": {
    "ok": true,
    "n": 143,
-   "ts": "2026-12-06 22:40"
+   "ts": "2026-12-07 10:12"
   },
   "toban:hot": {
    "ok": true,
    "n": 1186,
-   "ts": "2026-12-06 22:40"
+   "ts": "2026-12-07 10:12"
   },
   "keitaigod:hot": {
    "ok": true,
    "n": 297,
-   "ts": "2026-12-06 22:40"
+   "ts": "2026-12-07 10:13"
   },
   "ichome:hot": {
    "ok": true,
    "n": 401,
-   "ts": "2026-12-06 22:41"
+   "ts": "2026-12-07 10:14"
   },
   "ichome:full": {
    "ok": true,
