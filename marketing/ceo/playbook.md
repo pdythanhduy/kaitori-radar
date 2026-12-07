@@ -94,3 +94,7 @@ Lưu ý: số liệu traffic, doanh thu trong các nguồn trên phần lớn l�
 ## Đọc số Cloudflare (06/12)
 - Lượt từ nước ngoài (CH/US/SG…) thường là bot → luôn so bằng **người thật = JP + VN**, không so tổng lượt.
 - Khi FB dừng, Yahoo検索 là nguồn tìm kiếm chính → ưu tiên thêm trang **tiếng Nhật** 「〇〇 買取価格比較」 cho món đang có lượt xem /p/ cao (WF-1000XM5, iPhone 18 Pro Max, Galaxy A25).
+
+## SEO JP theo dòng máy (07/12)
+- Chọn trang mới từ **shop_click 14 ngày trên trang /p/** (khách Nhật đã có ý định bán): dòng nào bấm nhiều mà chưa có trang tổng hợp 「〇〇 買取価格比較」 → làm. 07/12: Switch 2, iPhone 17/16, iPad, チェキフィルム.
+- Dữ liệu có giá bất thường (vd PS5 Slim 127.000円) → không làm trang cho tới khi sửa ghép mẫu; trang sai số làm mất lòng tin hơn là không có trang.

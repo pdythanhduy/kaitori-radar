@@ -395,3 +395,15 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 #### Tìm không ra – chưa có hàng
 - 06/12: "contax t2" (máy film cũ, không tiệm nào trong 9 tiệm thu hàng mới) → không thêm.
 - 06/12: trang mới /guide/giay-san-loi/ (user yêu cầu): giá gốc vs giá rao スニダン + cách bốc thăm từng đôi; 46/135 mẫu còn lời sau phí. Review 13/12 lượt xem.
+- 06/12 23:54: mục "Hôm nay" /vi/ đã merge + deploy (f3b308ca + sửa của user b56a9aec: link ?item= đúng phiên bản, end_time hạn bốc thăm, sự kiện today_share). 13/12 xem: today_show/today_item/today_src/today_cal/today_watch/today_share + dòng '♥ Máy đã lưu món' (visit_w) trong events_report.
+- 07/12: 005a106f "Bán ở đâu hôm nay?" trên 10 trang iPhone (radar/sell.py, site/sell-today.js; sự kiện sell_today_view/_shop/_reserve, today_sell). Bộ đếm production đã nhận sự kiện mới (today_show 07/12) → worker nhận tên sự kiện mới. 14/12 (1 tuần): xem dòng '🏪 Bán ở đâu hôm nay' + '📅 Mục Hôm nay' trong events_report --days 7; <2% bấm thì xem lại vị trí.
+- 07/12: SEO JP 77777cb9 — /guide/switch2-kaitori/, /guide/iphone-17-kaitori/, /guide/ipad-kaitori/, /guide/instax-film-kaitori/ (từ shop_click 14 ngày; PS5 bỏ vì giá bất thường). 14/12 + 21/12: xem land/guide_click/Yahoo-Google vào 4 trang này.
+
+### 07/12/2026 (web; FB bình luận dừng; X bắt xác minh chống bot)
+- **Hôm qua (06/12):** Cloudflare **58 lượt truy cập / 123 lượt xem**, JP 55 (05/12 người thật ≈44) → **tăng ~25%**. Nguồn: gõ thẳng/Zalo/LINE 52, **Google 4** (lần đầu có Google đều), Yahoo 2. Path: / 96, /guide/pokeca-box-kaitori/ 8, AirPods 5 3. Điện thoại 46 / máy tính 12.
+  - events_report: **37 máy**, mới 26, quay lại 11 = 29%. Vào từ link 39 (18PM 11, "30" 7, 18promax 256 4). **Bấm sang tiệm 12** (05/12: 7): 森森 4, ゲストモバイル 2, 当番 2. Không ra: contax t2 (đã ghi). Chip Hay xem 13 bấm (18PM 8).
+  - Mục "Hôm nay" (lên 23:54): đêm 06→07/12 hiện 14, bấm lịch đầy đủ 1 — chưa đủ số.
+- **Nhận định:** khách thật tăng không cần FB; bấm tiệm hồi lại (12). Google bắt đầu có lượt → trang JP theo model là hướng đúng. Doanh thu: 28 lượt bấm affiliate/30 ngày, gần như chưa có tiền → nút thắt là lượt tìm kiếm.
+- **Trend (có nguồn, radar sáng nay):** không tin mới; JD −700元 18 Pro vẫn chạy; PCO bốc thăm 30周年記念商品 hạn 07/12 (tự động đọc lại được); PS5 Pro chỉ ノジマ túi phúc tới 13/12. events.json không đổi.
+- **Đã làm (sáng nay, user đồng ý dồn SEO JP):** **4 trang JP 「〇〇 買取価格比較」**: /guide/switch2-kaitori/ (7 mẫu), /guide/iphone-17-kaitori/ (30 mẫu gồm 17e/16e), /guide/ipad-kaitori/ (30), /guide/instax-film-kaitori/ (5); sitemap 599. Deploy-site lỗi tạm thời của Pages ×3 → chờ lượt update-prices 10:07 đưa lên. PS5 bỏ vì dữ liệu có giá bất thường (Slim 127.000円) — **cần kiểm ghép mẫu PS5**.
+- **Chờ user:** (1) Search Console (quan trọng nhất cho SEO); (2) xem số tiền thật trong A8 / もしも / mã 森森; (3) Yahoo Client ID / 楽天 App ID; (4) kênh LINE/Telegram giá — chỉ đề xuất.
