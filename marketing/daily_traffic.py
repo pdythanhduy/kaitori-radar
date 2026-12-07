@@ -70,7 +70,14 @@ def day(tag: str, d0: datetime) -> dict:
     ref = Counter()
     for g in a["ref"]:
         h = g["dimensions"]["refererHost"] or ""
-        h = "Facebook" if "facebook" in h else "Google" if "google" in h else "Gõ thẳng / Zalo / LINE" if not h or HOST in h else h
+        if not h:
+            h = "Không rõ nguồn"
+        elif h == HOST:
+            h = "Nội bộ"
+        elif "facebook" in h:
+            h = "Facebook"
+        elif "google" in h:
+            h = "Google"
         ref[h] += g["sum"]["visits"]
     return {"visits": t["sum"]["visits"], "views": t["count"], "ref": ref,
             "path": Counter({g["dimensions"]["requestPath"]: g["count"] for g in a["path"]}),
@@ -113,10 +120,9 @@ def report() -> str:
     # 06/12: tính cả Yahoo/Bing (05/12 Yahoo 6 lượt mà báo cáo ghi "Google gần như chưa có")
     se = sum(n for k, n in y["ref"].items() if re.search(r"google|yahoo|bing|duckduckgo", k, re.I))
     notes.append("Tìm kiếm (Google/Yahoo/Bing): " + (f"{se} lượt 👍" if se >= 5 else f"{se} lượt – SEO cần thêm thời gian."))
-    jp = y["cty"].get("JP", 0) + y["cty"].get("Japan", 0)
-    real = jp + y["cty"].get("VN", 0)
-    if jp and jp < v * 0.8:   # 06/12: 05/12 có 26/71 lượt từ CH (bot) → ghi số người thật
-        notes.insert(0, f"Người thật (Nhật+VN) ≈ {real} lượt; {v - real} lượt từ nước khác, phần lớn là bot.")
+    markets = y["cty"].get("JP", 0) + y["cty"].get("Japan", 0) + y["cty"].get("VN", 0) + y["cty"].get("Vietnam", 0)
+    if y["visits"] and markets < y["visits"] * 0.8:
+        notes.insert(0, f"Nhật + Việt Nam: {markets}/{y['visits']} lượt truy cập.")
     lines += ["", "💡 " + "\n💡 ".join(notes[:3])]
     try:  # hành vi: tìm gì, bấm sang tiệm nào (worker kaitori-push /stats)
         from events_report import summary

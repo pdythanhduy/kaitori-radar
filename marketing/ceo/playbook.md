@@ -2,6 +2,18 @@
 
 Cron "CEO hằng ngày" đọc file này trước khi chọn việc trong ngày.
 
+## Kaizen mỗi ngày lúc 08:47 JST — mục tiêu 1.000 người/ngày
+
+Ưu tiên phần này khi các ghi chú lịch sử bên dưới có đề xuất khác. Facebook và lịch đăng/bình luận vẫn dừng. Duy trì lịch đọc và cải thiện website.
+
+1. **Đo hôm qua và xu hướng 7 ngày JST.** Dùng `python marketing/daily_traffic.py --dry` và `python marketing/events_report.py --days 7`. Lấy trung bình lượt truy cập, lượt xem, lượt vào từ Google/Yahoo, lượt bấm sang tiệm và tỷ trọng thiết bị quay lại trong 1–7 ngày. Theo dõi các mốc 100 → 300 → 1.000. Mục tiêu là người dùng, dùng số thiết bị được đo mỗi ngày làm chỉ báo gần đúng và ghi rõ phạm vi đo. Cloudflare `visits` là lượt truy cập, không phải người dùng duy nhất. Quốc gia và nguồn trực tiếp không xác định được người thật hay bot.
+2. **Học một cách làm đã kiểm chứng.** Mở nguồn chính thức của một trang cùng ngành, ghi link, tính năng và lợi ích thực tế. Xoay vòng theo nút thắt: 価格.com để học trang so giá và lịch sử, Mercari và Keepa để học lưu theo dõi và báo theo ngưỡng, 買取X để học so sánh theo mã/dung lượng/màu. Ghi rõ đâu là quan sát và đâu là giả thuyết cho KaitoriPrice. Nếu đã có dữ liệu Search Console, dùng truy vấn và lượt hiển thị để chọn trang. Nếu chưa có, ghi rõ và dùng Cloudflare cùng lượt bấm sang tiệm.
+3. **Áp dụng mỗi ngày một cải tiến nhỏ có số đo.** Ưu tiên trang đúng mẫu để kéo khách tìm kiếm, nút chọn mức giá sát giá thu mua để khách quay lại, hoặc ảnh biến động có link đúng sản phẩm để khách chia sẻ. Tận dụng ♥, biểu đồ và báo giá hiện có. Chọn đúng chỗ đang mất khách từ số liệu. Ghi mốc trước khi sửa, chỉ số cần tăng và ngày xem lại. Cập nhật tin hoặc lịch công khai khi có nguồn đáng tin và thông tin mới cho người dùng. Giữ ổn định 10 trang thuộc đợt đo 08–21/12, trừ lỗi dữ liệu hoặc chức năng.
+4. **Kiểm tra và phát hành.** Sửa code hoặc nội dung tại repo theo thẩm quyền đã có. Kiểm tra bản Việt và bản Nhật khi dùng chung giao diện, thử luồng mobile và kiểm tra deploy nếu đưa lên `main`. Facebook, đăng bài ở kênh mới và liên hệ ngoài phạm vi website cần yêu cầu riêng. Khi tín hiệu yếu, ghi quan sát và tiếp tục đo thay vì thêm bài hoặc sửa cho đủ chỉ tiêu.
+5. **Ghi kết quả.** Thêm một mục theo ngày vào `marketing/ceo/journal.md` gồm số đo, nguồn đã học, thay đổi hoặc lý do giữ nguyên, trạng thái deploy và ngày xem lại. Mỗi tuần so hai tuần liền kề, giữ các thay đổi có tín hiệu tốt và chọn bước tiếp theo. Đối chiếu đợt 14 ngày với báo cáo đã đặt lịch ngày 22/12 JST.
+
+Nguồn khởi đầu cho lượt học hằng ngày: [Trang sản phẩm 価格.com](https://support.kakaku.com/%E5%90%84%E8%A3%BD%E5%93%81%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9-684157a10817e654ed6fe53b), [thông báo Mercari](https://help.jp.mercari.com/guide/articles/239/), [Keepa](https://keepa.com/) và [FAQ 買取X](https://kaitorix.app/faq).
+
 ## Bài học 1: Kakaku.com (価格.com)
 Năm 1997, Kakaku.com bắt đầu chỉ là bảng so giá các tiệm điện máy ở Akihabara, gần giống hệt mình bây giờ.
 - **Kiếm tiền theo từng giai đoạn:**
@@ -92,7 +104,7 @@ Lưu ý: số liệu traffic, doanh thu trong các nguồn trên phần lớn l�
 - (04/12) Bot báo mua hàng: chỉ báo khi có tín hiệu TÍCH CỰC rõ (whitelist), không suy từ 'không thấy chữ xấu' — báo nhầm làm mất lòng tin user.
 
 ## Đọc số Cloudflare (06/12)
-- Lượt từ nước ngoài (CH/US/SG…) thường là bot → luôn so bằng **người thật = JP + VN**, không so tổng lượt.
+- Theo dõi lượt JP/VN để hiểu thị trường trọng tâm. Phân loại bot theo dữ liệu lọc sẵn và ghi nhận bất thường theo thiết bị, thời điểm, nguồn và trang đích.
 - Khi FB dừng, Yahoo検索 là nguồn tìm kiếm chính → ưu tiên thêm trang **tiếng Nhật** 「〇〇 買取価格比較」 cho món đang có lượt xem /p/ cao (WF-1000XM5, iPhone 18 Pro Max, Galaxy A25).
 
 ## SEO JP theo dòng máy (07/12)

@@ -5,7 +5,7 @@ User nói: "chỉ mỗi facebook là dừng thôi, còn lại hoạt động ph�
 - 23 8 * * *     radar thị trường
 - 33 13 * * *    radar Hồng Kông
 - 13 9 * * 1,4   cập nhật Chuyển mạng 1円
-- 47 8 * * *     CEO hằng ngày (bỏ phần comment_log/post_log/nhóm FB)
+- 47 8 * * *     CEO Kaizen hằng ngày (08:47 JST, mục tiêu 1.000 người/ngày, đọc playbook mới nhất)
 - 47 11,17 * * * săn trend (BỎ bước 2 đọc nhóm FB bằng Chrome)
 - 52 9-22 * * *  kiểm tra + cải thiện web mỗi giờ (mới)
 Không bật: bình luận, đăng nhóm, bài nhóm lớn, tin hot, Pokémon, trang cá nhân, canh Chrome.
@@ -47,3 +47,7 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 - 06/12 09:50: user "quét X không ra kết quả, dừng đi, tập trung cái hút view" → XOÁ X Osaka (3334f735) + PS5 Pro X daily (34a742f7). Lịch săn hàng 抽選 giữ (nuôi trang /guide/lich-san-hang/), X chỉ là nguồn phụ, chủ yếu WebSearch. Lần gia hạn 12/12: KHÔNG tạo lại 2 lịch X này.
 - 06/12 10:20: user "gửi tele tôi không xem, đưa lên web hết" (báo cáo nội bộ vẫn Telegram). Dừng stock_watch (bu455exm1). Tin thị trường + HK + món mua rẻ hơn kai → radar/daily_notes.json → hiện trong bản tin /tin/<ngày>/ (+ deals ở /news/). Tạo lại: Radar thị trường f77abadb (23 8), Radar HK 92a03b48 (33 13, không Telegram), Săn món có lời 982912d9 (27 10, không --send). Lần gia hạn 12/12: dùng prompt mới, KHÔNG chạy lại stock_watch.
 - 06/12: + Giày bán lại 0dac8276 (43 10 * * *): python -m radar.sneakers → /guide/giay-san-loi/ (VI, công khai). Tái tạo khi gia hạn 12/12.
+
+## CEO Kaizen — mục tiêu 1.000 người/ngày
+- Giữ lịch 08:47 JST và dùng prompt `[CEO hằng ngày` trong `crons.json` khi gia hạn. Lượt đang chạy đọc `playbook.md` mới nhất trước khi chọn việc để áp dụng ngay mục Kaizen.
+- Facebook và hai lịch đọc X đã dừng vẫn tắt khi khôi phục. Lịch Kaizen dùng dữ liệu website, học từ nguồn chính thức và triển khai một cải tiến có số đo mỗi ngày khi có đủ căn cứ.
