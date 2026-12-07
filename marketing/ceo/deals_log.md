@@ -42,3 +42,10 @@
 - WebSearch "定価以上 買取 新品 12月" chỉ ra price-base (giá cũ 8–10/2026), không có món cụ thể 48h.
 - **Sửa code:** candidates(): giá tiệm cao nhất > 1,08 × tiệm thứ 2 → dùng giá tiệm thứ 2 (kiểm thử: RRS-00015 → 80.600, WH-1000XM4 → 30.000).
 - **Bài học:** deal chỉ dựa trên 1 tiệm là rủi ro; luôn nhìn tiệm thứ 2 trước khi đăng lên web.
+
+### 07/12
+- **Kết quả (11:02):** kiểm 123 món, **0 deal** → web không hiện mục mua rẻ hôm nay. Lưu ý: 森森 timeout từ GitHub lượt 10:07 (giá 森森 còn của 06/12 22:38).
+- Gần hoà vốn: ATH-TWX9MK2 −539, PS5 Slim CFI-2200B01 −770, Switch 2 ゼルダ40周年 −800, XF16-55mm −1.000, RX100M7 −2.999.
+- **Sửa code:** bộ lọc "không phải hàng mới" bỏ nhầm 6 món vì câu quảng cáo chung của らいぶshop 「箱傷等の訳アリ商品も格安販売中！」 → xoá câu kiểu "…商品も…販売中" trước khi lọc; hàng ghi 箱潰れ thật vẫn bị lọc. Kiểm lại 3 món bị loại nhầm: đều lỗ (WH-ULT900N 18.483 vs kai 18.000; CFI-2200B02S 61.992 vs 53.100; CFIJ-18001 37.868 vs 34.600) → không có deal bị bỏ sót.
+- WebSearch "買取 価格 逆転 新品" / "定価 以上 買取 12月" không ra món cụ thể có nguồn 48h.
+- **Bài học:** câu mô tả tiệm trên 価格.com hay là quảng cáo chung — lọc theo tình trạng phải phân biệt "món này" với "tiệm cũng bán…".

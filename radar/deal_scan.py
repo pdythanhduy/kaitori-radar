@@ -98,6 +98,8 @@ def kakaku_low(kid: str, model: str, name: str = "") -> dict | None:
     # 06/12 user: "link kakaku nhiều khi là đồ cũ chứ không phải mới" → dòng tiệm rẻ nhất ghi 中古/未使用/開封/アウトレット/
     # 海外版… thì bỏ (tiệm kai trả giá kai cho hàng MỚI chưa mở, mua bản nội địa)
     row = t[t.find("(最安)"):][:400].split("売り場へ行く")[0]
+    # 07/12: câu quảng cáo chung của tiệm 「箱傷等の訳アリ商品も格安販売中！」 ("cũng bán…") không phải tình trạng món này → bỏ trước khi lọc
+    row = re.sub(r"[^\s。！!]*商品も[^\s。！!]*(?:販売|取扱|取り扱い)中?[！!]?", " ", row)
     if re.search(r"中古|未使用|開封|アウトレット|展示|訳あり|ジャンク|再生品|整備済|海外|並行輸入|グローバル版|箱(?:潰れ|傷|ダメージ)|B級", row):
         print(f"  bỏ {model}: tiệm rẻ nhất không phải hàng mới nội địa ({row[:80]})")
         return None
