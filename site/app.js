@@ -22,8 +22,11 @@
   const cache = {}, hcache = {};
   const ICON = { phone: "📱", tablet: "📲", game: "🎮", card: "🃏", pc: "💻", camera: "📷", audio: "🎧", appliance: "🔌", watch: "⌚", hobby: "🧸", other: "📦" };
   const PRICE = [[0, Infinity], [0, 10000], [10000, 50000], [50000, 200000], [200000, Infinity]];
+  const desktopResults = matchMedia("(min-width:901px)");
+  let preferredLayout = localStorage.getItem("layout2");
+  if (!["card", "table"].includes(preferredLayout)) preferredLayout = null;
   const st = { view: "home", cat: null, q: "", f: { cat: new Set(), brand: new Set(), series: new Set(), cap: new Set(), shop: new Set() },
-    price: 0, multi: false, gap: false, sort: "rec", layout: localStorage.getItem("layout2") || "card" };
+    price: 0, multi: false, gap: false, sort: "rec" };
 
   const promos = await fetch("promos.json" + bust).then((r) => r.json()).catch(() => ({ groups: [], inline: {} }));
   const AFF = promos.inline || {};
@@ -304,7 +307,8 @@
     $("#sort").innerHTML = Object.entries(T().sort).map(([k, v]) => `<option value="${k}" ${st.sort === k ? "selected" : ""}>${v}</option>`).join("");
     if (document.body.classList.contains("dr-open")) renderDrawer();
     if (!$("#a2hs").hidden) localizeInstallPrompt();
-    document.querySelectorAll("#vtog button").forEach((b) => b.classList.toggle("on", b.dataset.v === st.layout));
+    $("#vtog [data-v=card]").setAttribute("aria-label", T().layoutCard);
+    $("#vtog [data-v=table]").setAttribute("aria-label", T().layoutTable);
     chips();
   }
   let chipsLang = null;
@@ -573,11 +577,14 @@
     const shops = Object.entries(it.prices).sort((a, b) => b[1].price - a[1].price);
     const [s1, p1] = shops[0], s2 = shops[1];
     const chg = it.chg ? `<i class="${it.chg > 0 ? "up" : "dn"}">${it.chg > 0 ? "▲" : "▼"}${Math.abs(it.chg).toLocaleString()}</i>` : "";
-    return `<div class="tr"><span class="tn">${esc(it.name)}<small>${esc([it._f?.series && FL(it._f.series), it._f?.cap].filter(Boolean).join(" · "))} · ${T().shopsN(it.n_shops)}</small></span>
+    const shopCount = shops.length > 1
+      ? `<button class="tmore" type="button" aria-expanded="false">${T().allShops(shops.length)} <span aria-hidden="true">▾</span></button>`
+      : `<small>${T().shopsN(it.n_shops)}</small>`;
+    return `<div class="tr"><div class="tn">${esc(it.name)}${shopCount}</div>
       <span class="tb">${yen(it.best)} ${chg}</span><span>${shopLink(s1, p1, it)}</span>
       <span class="t2">${s2 ? `${yen(s2[1].price)}<small>${SH[s2[0]]?.name || ""}</small>` : "—"}</span>
-      <span class="tg">${it.spread ? "+" + it.spread.toLocaleString() : "—"}</span>
-      ${shops.length > 1 ? `<button class="tmore" type="button">${T().allShops(shops.length)} ▾</button><div class="tx shops">${shopRows(it, shops)}</div>` : ""}</div>`;
+      <span class="tg">${it.spread ? yen(it.spread) : "—"}</span>
+      ${shops.length > 1 ? `<div class="tx shops">${shopRows(it, shops)}</div>` : ""}</div>`;
   }
 
   // ================= filtering with facet counts
@@ -689,8 +696,18 @@
     return items.sort(f);
   }
   function paint(reset) {
-    const tbl = st.layout === "table";
-    if (reset) { shown = 0; $("#list").innerHTML = tbl ? tableHead() + "</div>" : ""; $("#list").className = tbl ? "" : "list"; }
+    const layout = preferredLayout ?? (desktopResults.matches && !document.body.classList.contains("landq") ? "table" : "card");
+    const tbl = layout === "table";
+    if (reset) {
+      for (const button of document.querySelectorAll("#vtog button")) {
+        const selected = button.dataset.v === layout;
+        button.classList.toggle("on", selected);
+        button.setAttribute("aria-pressed", selected);
+      }
+      shown = 0;
+      $("#list").innerHTML = tbl ? tableHead() + "</div>" : "";
+      $("#list").className = tbl ? "" : "list";
+    }
     const slice = view.slice(shown, shown + PAGE);
     const target = tbl ? $("#list .tbl") : $("#list");
     const autoOpen = reset && !!st.q && view.length === 1;
@@ -703,6 +720,8 @@
     cnt.brand = counts("brand", (i) => i._f.brand);
     view = sortItems(base.filter((i) => passes(i)));
     $("#hint").textContent = $("#mhint").textContent = st.q ? T().hintQ(st.q, view.length.toLocaleString()) : T().hintCat(T().cats[st.cat], view.length.toLocaleString(), CATS[st.cat]?.multi?.toLocaleString() || 0);
+    const landing = !!st.q && st.q === landQ && view.length > 0 && view.length <= 3;
+    document.body.classList.toggle("landq", landing);
     renderFacets(); renderActive(); renderQuick(); paint(true);
     if (st.q && st.q === landQ && view.length && view.length <= 3) noteSeen(view[0]);
     if (landItem && !viewedLandItem && view.length === 1 && idOf(view[0]) === landItem) {
@@ -710,8 +729,6 @@
       markViewed(view[0]);
     }
     // 07/11/2026: vào từ link (?q= trong bình luận FB) → chỉ hiện câu trả lời (thẻ giá), ẩn thanh lọc/sắp xếp; đo lúc thẻ giá lọt vào màn hình
-    const landing = !!st.q && st.q === landQ && view.length > 0 && view.length <= 3;
-    document.body.classList.toggle("landq", landing);
     if (landing && !priceSeen && "IntersectionObserver" in window) {
       const el = $("#list").firstElementChild;
       if (el) {
@@ -726,6 +743,7 @@
   }
   async function render() {
     if (st.q !== landQ) landItem = "";
+    if (!st.q || st.q !== landQ) document.body.classList.remove("landq");
     // 12/11: gõ tên nhóm hàng chung chung tiếng Việt ("thẻ", "thẻ bài", "máy game") không ra món nào → mở thẳng nhóm hàng
     if (st.q) {
       const g = st.q.normalize("NFC").toLowerCase().replace(/\s/g, "");
@@ -1209,15 +1227,7 @@
   $("#hdMine").addEventListener("click", pickNav);
   $("#cgrid").addEventListener("click", pickNav);
   $("#hcats").addEventListener("click", pickNav);
-  $("#chips").addEventListener("click", (e) => {
-    const b = e.target.closest("button"); if (!b) return;
-    $("#q").value = ""; st.q = ""; clearFilters();
-    if (b.dataset.c) { st.view = "cat"; st.cat = b.dataset.c; } else st.view = b.dataset.v;
-    b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });  // chip được chọn ra giữa, không nhảy dọc
-    const anchor = $("main").getBoundingClientRect().top + window.scrollY - 52;  // đầu vùng nội dung (dưới header)
-    if (window.scrollY > anchor + 4) window.scrollTo({ top: anchor, behavior: "smooth" });  // đang ở sâu → về đầu danh sách mới
-    render();
-  });
+  $("#chips").addEventListener("click", pickNav);
   $("#facets").addEventListener("change", (e) => {
     const el = e.target;
     if (el.dataset.k) { const s = st.f[el.dataset.k]; el.checked ? s.add(el.value) : s.delete(el.value); if (el.dataset.k === "brand" && !el.checked) st.f.series.clear(); }
@@ -1257,8 +1267,9 @@
   $("#sort").addEventListener("change", (e) => { st.sort = e.target.value; refresh(); });
   $("#vtog").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
-    st.layout = b.dataset.v; localStorage.setItem("layout2", st.layout);
-    document.querySelectorAll("#vtog button").forEach((x) => x.classList.toggle("on", x === b)); paint(true);
+    preferredLayout = b.dataset.v;
+    localStorage.setItem("layout2", preferredLayout);
+    paint(true);
   });
   // focus: chỉ hiện 1 nhóm bộ lọc (hãng / dòng máy / dung lượng / giá); rỗng = tất cả
   const openSide = (o, focus = "") => {
@@ -1293,7 +1304,7 @@
   // bảng: bấm "Xem cả N tiệm" để mở danh sách giá tất cả tiệm của món đó
   $("#list").addEventListener("click", (e) => {
     const b = e.target.closest(".tmore"); if (!b) return;
-    b.parentElement.classList.toggle("open");
+    b.setAttribute("aria-expanded", b.closest(".tr").classList.toggle("open"));
   });
   $("#lang").addEventListener("click", () => { lang = lang === "vi" ? "ja" : "vi"; forceJapanese = false; localStorage.setItem("lang", lang); applyLang(); render(); });
   document.body.addEventListener("click", (e) => {
@@ -1379,6 +1390,9 @@
     homeExtra();
     if (!st.q && st.view === "mine") renderMine();
     else if (st.q || st.view === "cat") paint(true);
+  });
+  desktopResults.addEventListener("change", () => {
+    if (!preferredLayout && !$("#catview").hidden) paint(true);
   });
   $("#movers").addEventListener("click", (e) => { const b = e.target.closest(".mv-i"); if (b) { $("#q").value = b.dataset.q; $("#q").dispatchEvent(new Event("input", { bubbles: true })); } });
   render();
