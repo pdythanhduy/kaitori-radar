@@ -275,7 +275,7 @@ def page(title: str, desc: str, path: str, body: str, ld: list, updated: str, no
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#334155">
-<link rel="stylesheet" href="/page.css?v=11">
+<link rel="stylesheet" href="/page.css?v=12">
 <script src="/ga.js?v=8"></script>
 {lds}
 </head>
@@ -358,10 +358,19 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
         rel_html = "<section><h2>関連商品の買取価格</h2><ul class=\"rel\">" + "".join(
             f'<li><a href="/p/{r["_slug"]}/">{e(r["name"])}</a><b>{yen(r["best"])}</b></li>' for r in related) + "</ul></section>"
     sell_panel = sell.render(it, quotes, e, yen)
+    quick_shop = ""
+    if cat == "phone" and it["key"] == "iPhone 18 Pro Max 256GB":
+        _, shop_name, offer, href = next(quote for quote in quotes if quote[0] == it["best_shop"])
+        checked = offer.get("ts") or updated
+        color_note = f"色により{yen(offer['min'])}〜" if 0 < (offer.get("min") or 0) < offer["price"] else ""
+        quick_shop = f"""<div class="quick-shop">
+<small>新品・未開封{f' · {color_note}' if color_note else ''}{f' · {e(checked)} JST 更新' if checked else ''}</small>
+<a class="sbest" href="{e(href)}" target="_blank" rel="noopener nofollow"><span><b>{e(shop_name)}</b>で価格を確認</span> <span aria-hidden="true">↗</span></a>
+</div>"""
     body = f"""<nav class="bc"><a href="/">トップ</a> › <a href="/c/{cat}/">{e(CAT_JA.get(cat, cat))}</a> › {e(name)}</nav>
 <h1>{e(name)} 買取価格比較</h1>
 <div class="sum"><div><span class="lb">最高買取価格</span><b class="big">{yen(it['best'])}</b><span class="sh">{e(best_name)}</span></div>
-{f'<div class="gap">売る店で最大 <b>{yen(gap)}</b> の差</div>' if gap > 0 else ''}</div>
+{f'<div class="gap">売る店で最大 <b>{yen(gap)}</b> の差</div>' if gap > 0 else ''}{quick_shop}</div>
 <p class="lead">{e(name)}（新品・未開封）の買取価格を大手買取店{it['n_shops']}店で比較しました。価格は高い順です。</p>
 <table class="pt"><thead><tr><th>買取店</th><th>買取価格</th><th>差額</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 <p class="upd">最終更新：{e(updated)} JST（毎時自動更新）</p>

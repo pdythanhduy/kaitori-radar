@@ -534,6 +534,10 @@ a.sh.pod .nt{font-size:.64rem}
 a.sbest.cta{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#e11d48;color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;border-radius:11px;padding:10px 14px}
 a.sbest.cta b{font-weight:800}
 a.sbest.cta:active{opacity:.85}
+.quick-shop{margin-top:6px}
+.quick-shop small{display:block;margin-bottom:6px;color:var(--muted);font-size:.75rem}
+.quick-shop a.sbest.cta{min-height:44px;background:#be123c}
+.quick-shop a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .ref-line{font-size:.72rem;font-weight:700;color:#b45309}
 .b-acts{display:flex;gap:6px}
 .b-acts .bell{margin-left:0}

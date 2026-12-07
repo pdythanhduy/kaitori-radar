@@ -513,15 +513,22 @@
     const vsA = it.msrp && /^iPhone (18|Duo)\b/.test(it.key) ? bestP - it.msrp : null;
     const pills = [col ? "" : trend(it), vsA != null ? `<span class="trend ${vsA >= 0 ? "up" : "dn"}" title="${esc(t.msrpTip)}">🍎 Apple ${vsA >= 0 ? "+" : "−"}${yen(Math.abs(vsA))}</span>` : "", chg].filter(Boolean).join("");
     const bp = shops[0][1];
+    const quickShop = compactCards.matches && st.q && st.q === landQ && it.cat === "phone" && it.key === "iPhone 18 Pro Max 256GB" && view.length === 1;
+    const checked = bp.ts || idx.updated;
+    const checkedLabel = lang === "vi" ? `Cập nhật ${checked} JST` : `${checked} JST 更新`;
+    const colorNote = !col && bp.min && bp.min < bp.price ? ` · ${t.colorFrom} ${yen(bp.min)}` : "";
+    const ctaLabel = quickShop ? (lang === "vi" ? "Xem giá tại " : "価格を確認：") : t.ctaOpen;
+    const shopCta = `<a class="sbest cta" href="${esc(lnk(bestS, bp))}" target="_blank" rel="noopener nofollow"${SH[bestS]?.list ? ` data-copy="${esc(bp.n || it.name)}"` : ""}><span>${ctaLabel}<b>${esc(SH[bestS]?.name || bestS)}</b></span><span aria-hidden="true">↗</span></a>`;
     return `<article class="card bcard">
       <div class="c-top">${it.img ? `<img class="c-img" src="${esc(it.img)}" alt="" width="64" height="66" loading="lazy" decoding="async">` : ""}<div><div class="c-name">${esc(it.name)}</div><div class="c-sub">${ICON[it.cat] || ""} ${esc(tag || t.cats[it.cat] || "")}・${t.shopsN(it.n_shops)}</div></div><div class="c-act"><button class="shr" data-id="${esc(id)}" aria-label="${esc(t.share)}" title="${esc(t.share)}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/></svg></button><button class="fav ${fav}" data-id="${esc(id)}" aria-label="${esc(t.watch)}" title="${esc(t.watch)}">${fav ? "♥" : "♡"}</button></div></div>
       <div class="bhero"><div class="bh-l"><div class="bh-lab">${it.n_shops > 1 ? t.sellAt(SH[bestS]?.name || "") : SH[bestS]?.name || ""}${col ? ` · ${esc(col === "_o" ? t.colOther : t.colNames[col] || col)}` : ""}</div>
         <div class="bh-p">${bestP.toLocaleString("ja-JP")}<small>円</small></div></div>${spark(it)}${col ? "" : gauge(it)}</div>
+      ${quickShop ? `<div class="quick-shop"><small>${lang === "vi" ? "Máy mới, chưa mở hộp" : "新品・未開封"}${colorNote}${checked ? ` · ${esc(checkedLabel)}` : ""}</small>${shopCta}</div>` : ""}
       ${pills ? `<div class="bh-pills">${pills}</div>` : ""}
       ${colorPick(it, id, col, shops)}
       ${shops.length > 1 ? `<div class="pods">${pods}</div>` : ""}
       ${rest.length ? `<div class="shops clip">${shopRows(it, shops)}</div><button class="shmore" type="button">${restLine} ▾</button>` : ""}
-      <a class="sbest cta" href="${esc(lnk(bestS, bp))}" target="_blank" rel="noopener nofollow"${SH[bestS]?.list ? ` data-copy="${esc(bp.n || it.name)}"` : ""}><span>${t.ctaOpen}<b>${SH[bestS]?.name || ""}</b></span><span aria-hidden="true">↗</span></a>
+      ${quickShop ? "" : shopCta}
       ${REF[bestS] ? `<div class="ref-line">${esc(refText(bestS))}</div>` : ""}${boostTag(it)}
       <div class="b-acts"><button class="chb" type="button" data-id="${esc(id)}">📈 ${lang === "vi" ? "Biểu đồ giá" : "価格推移グラフ"}</button><button class="bell ${mine.watch[id]?.target ? "on" : ""}" type="button" data-id="${esc(id)}" title="${esc(t.bellTip)}">${mine.watch[id]?.target ? "🔔 " + yen(mine.watch[id].target) : t.bellBtn}</button></div><div class="chbox" hidden></div>
       ${affBox(it.cat, it.key)}${cardBox(it) || buyBox(it)}
