@@ -1,5 +1,6 @@
 window.I18N = {
   vi: {
+    popular: "🔥 Hay xem:", ftVietnamese: "🇻🇳 Tiếng Việt", ftRanking: "Bảng xếp hạng giá",
     today: {
       heading: "Hôm nay", timezone: "giờ Nhật (JST)", tabs: ["Giá iPhone", "Bốc thăm", "Theo dõi"],
       movers: "Giá kai iPhone biến động", previous: "so với hôm qua", events: "Bốc thăm Pokémon", watch: "Món mình theo dõi",
@@ -32,6 +33,7 @@ window.I18N = {
     cats: { phone: "Điện thoại", tablet: "Máy tính bảng", game: "Máy game", card: "Thẻ bài", pc: "Máy tính", camera: "Máy ảnh", audio: "Âm thanh", appliance: "Gia dụng・Làm đẹp", watch: "Đồng hồ", hobby: "Đồ chơi・Figure", other: "Khác" },
   },
   ja: {
+    popular: "🔥 よく見られる:", ftVietnamese: "🇻🇳 ベトナム語版", ftRanking: "ランキング",
     today: {
       heading: "今日のチェック", timezone: "日本時間（JST）", tabs: ["iPhone相場", "ポケカ抽選", "ウォッチ"],
       movers: "iPhoneの買取価格変動", previous: "前日比", events: "ポケカ抽選", watch: "ウォッチ中の商品",
@@ -52,7 +54,7 @@ window.I18N = {
     fGap: "価格差3,000円以上", fSort: "並び順", reset: "リセット", all: "すべて",
     sort: { new: "新しい順", rec: "おすすめ（複数店）", best: "買取価格が高い順", spread: "店舗間の価格差が大きい順", up: "前日から上がった順", down: "前日から下がった順", name: "名前順" },
     price: ["すべて", "〜1万円", "1〜5万円", "5〜20万円", "20万円〜"],
-    guideBtn: "買取ガイド", drHome: "トップ", drCats: "カテゴリ", drMine: "マイリスト", drDeals: "お得情報（PR）", drFb: "Facebookグループ", drLang: "Tiếng Việt", ftCats: "カテゴリ", ftGuides: "買取ガイド", ftAbout: "このサイトについて", boostTitle: "🔥 本日の買取強化", boostSub: "各店が強化中の商品（高値・大量買取のチャンス）", boostTag: (s) => "🔥 " + s + " 強化中", upTitle: "📈 本日の値上がり", downTitle: "📉 本日の値下がり", topTitle: "💡 今日の価格差ランキング", topSub: "同じ商品でも店によってこんなに違う",
+    guideBtn: "買取ガイド", drHome: "トップ", drCats: "カテゴリ", drMine: "マイリスト", drDeals: "お得情報（PR）", drFb: "Facebookグループ", drLang: "ベトナム語に切り替え", ftCats: "カテゴリ", ftGuides: "買取ガイド", ftAbout: "このサイトについて", boostTitle: "🔥 本日の買取強化", boostSub: "各店が強化中の商品（高値・大量買取のチャンス）", boostTag: (s) => "🔥 " + s + " 強化中", upTitle: "📈 本日の値上がり", downTitle: "📉 本日の値下がり", topTitle: "💡 今日の価格差ランキング", topSub: "同じ商品でも店によってこんなに違う",
     more: "もっと見る", empty: "該当する商品がありません。", home: "🏠 トップ", pickCat: "📂 カテゴリを選ぶ", pickShort: "カテゴリ", mine: "マイページ", watch: "価格をウォッチ", share: "シェア", qBrand: "メーカー", hcTitle: "何を売りますか？", drPick: (k) => k + "を選ぶ", drAll: "すべて", qSeries: "シリーズ", qCap: "容量", qPrice: "価格帯", applyN: (n) => `${n.toLocaleString()}件を表示`, msrpLine: (m, d) => `🍎 Apple定価 ${m} → 売却差額 ${d}`, msrpTip: "Apple定価で買って最高値の店に売った場合の差額（ポイント還元は含まず）", shareText: (n, p, s) => `${n}の買取価格：最高${p}（${s}）｜買取プライスで9店比較`, linkCopied: "🔗 リンクをコピーしました", watchAdded: "♥ ウォッチしました（マイページで確認）", watchRemoved: "ウォッチを解除しました", addStock: "📦 在庫に追加", inStock: "📦 在庫に追加済み", needBuy: "仕入れ値を入力してから「在庫に追加」を押してください", stockAdded: "📦 追加しました — マイページで毎日の利益を確認できます", stockTitle: "マイ在庫", stockEmpty: "まだありません。各商品で仕入れ値を入力し「📦 在庫に追加」を押すと、毎日いちばん高く売れる店と利益を計算します。", stockSum: (n) => `今日${n}点すべて売ると利益`, boughtAt: "仕入れ", qty: "数量", sellNow: "売るなら", noPrice: "現在価格なし", watchTitle: "ウォッチ中", watchEmpty: "商品の ♡ を押すとウォッチ。次回アクセス時に値上がり・値下がりをお知らせします。", newsTitle: (n) => `ウォッチ中の${n}商品の価格が変わりました`, newsGo: "すべて見る", recTitle: "👀 前回見た時から", recSame: "変わらず", recAgo: (h) => (h < 24 ? `${Math.max(1, Math.round(h))}時間前` : `${Math.round(h / 24)}日前`), a2hsIos: "ホーム画面に追加：<b>共有ボタン</b>（四角に⬆）→<b>ホーム画面に追加</b>", a2hsBtn: "ホーム画面に追加", a2hsText: "アプリのようにすぐ価格をチェック", allShops: (n) => `全${n}店の価格を見る`, deals: "🎁 お得情報（PR）", dealsShort: "お得",
     hintCat: (c, n, m) => `${c}：${n}件（複数店比較 ${m}件）`, hintQ: (q, n) => `「${q}」の検索結果：${n}件`,
     best: "最高値", diff: (v) => `💡 店舗間の価格差：最大 <b>${v}</b>`, shopsN: (n) => `${n}店`, newItem: "新品/未開封",

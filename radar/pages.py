@@ -221,7 +221,7 @@ def ranking_pages(all_items: dict, all_hist: dict, shops: dict, updated: str) ->
 <p class="upd">最終更新：{e(updated)} JST</p>
 <h2>全カテゴリ</h2>{rank_html(rk_all, shops, "ja", "h3")}
 <h2>カテゴリ別ランキング</h2><p class="toc">{toc}</p>{per}
-<section class="vi" lang="vi"><h2>Tiếng Việt</h2><p><a href="/vi/xep-hang/">Xem bảng xếp hạng giá thu mua bằng tiếng Việt →</a></p></section>"""
+<p class="cta"><a href="/vi/xep-hang/" hreflang="vi">ベトナム語版のランキングを見る →</a></p>"""
     ld = [crumbs([("トップ", "/"), ("買取価格ランキング", "/ranking/")])]
     out = SITE / "ranking"
     shutil.rmtree(out, ignore_errors=True)
@@ -276,7 +276,7 @@ def page(title: str, desc: str, path: str, body: str, ld: list, updated: str, no
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#334155">
 <link rel="stylesheet" href="/page.css?v=14">
-<script src="/ga.js?v=8"></script>
+<script src="/ga.js?v=10"></script>
 {lds}
 </head>
 <body>
@@ -285,7 +285,7 @@ def page(title: str, desc: str, path: str, body: str, ld: list, updated: str, no
 {body}
 </main>
 <footer class="ft">
-<nav>{" ".join(f'<a href="/c/{c}/">{e(CAT_JA[c])}</a>' for c in CAT_ORDER)} <a href="/ranking/">ランキング</a> <a href="/news/">毎日の買取価格</a> <a href="/guide/">買取ガイド</a> <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a> <a href="/guide/vi/" hreflang="vi" lang="vi">Mẹo &amp; hướng dẫn</a> <a href="/tin/" hreflang="vi" lang="vi">Giá kai mỗi ngày</a></nav>
+<nav>{" ".join(f'<a href="/c/{c}/">{e(CAT_JA[c])}</a>' for c in CAT_ORDER)} <a href="/ranking/">ランキング</a> <a href="/news/">毎日の買取価格</a> <a href="/guide/">買取ガイド</a> <a href="/vi/" hreflang="vi">ベトナム語版</a> <a href="/guide/vi/" hreflang="vi">ベトナム語ガイド</a> <a href="/tin/" hreflang="vi">ベトナム語の価格ニュース</a></nav>
 <p>価格は各買取店の公開ページから自動取得（最終更新 {e(updated)} JST）。実際の買取額は状態・時期により変わります。必ず各店舗でご確認ください。</p>
 <p>© {BRAND} · <a href="/">kaitoriprice.com</a></p>
 </footer>
@@ -402,7 +402,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
 {f'<p><a href="/guide/{guide}/">関連モデル・仕様別の買取価格を見る →</a></p>' if guide else ''}
 <p class="cta"><a href="/?q={e(series_of(name))}">「{e(series_of(name))}」の全モデルを比較する →</a></p>
 {rel_html}
-<section class="vi" lang="vi"><h2>Tiếng Việt</h2><p>Giá thu mua <b>{e(name)}</b> (hàng mới, chưa mở hộp) tại {it['n_shops']} tiệm kaitori ở Nhật. Cao nhất: <b>{yen(it['best'])}</b> tại {e(best_name)}{f", chênh lệch giữa các tiệm tới {yen(gap)}" if gap > 0 else ""}. Cập nhật mỗi giờ.</p></section>"""
+<section class="vi" lang="vi" data-vi-summary hidden><h2>Tiếng Việt</h2><p>Giá thu mua <b>{e(name)}</b> (hàng mới, chưa mở hộp) tại {it['n_shops']} tiệm kaitori ở Nhật. Cao nhất: <b>{yen(it['best'])}</b> tại {e(best_name)}{f", chênh lệch giữa các tiệm tới {yen(gap)}" if gap > 0 else ""}. Cập nhật mỗi giờ.</p></section>"""
     ld = [crumbs([("トップ", "/"), (CAT_JA.get(cat, cat), f"/c/{cat}/"), (name, f"/p/{it['_slug']}/")])]
     return page(title, desc, f"/p/{it['_slug']}/", body, ld, updated, noindex=not indexable(it))
 
@@ -449,7 +449,6 @@ def build_vi():
     for a, b in rep:
         s, n = re.subn(a, lambda m, b=b: b, s, count=1)
         assert n == 1, a
-    s = s.replace("<head>", '<head>\n<base href="/">', 1)  # file css/js/ảnh dùng đường dẫn tương đối → lấy từ gốc
     # 10/11: hàng chip "🔥 Hay xem" (id="qpick") — nhãn tiếng Việt, link về /vi/?q= (vì <base href="/"> làm ./?q= thành trang JP)
     s = s.replace("🔥 よく見られる:", "🔥 Hay xem:", 1)
     s = re.sub(r'(<div class="wrap qpick" id="qpick">.*?</div>)',

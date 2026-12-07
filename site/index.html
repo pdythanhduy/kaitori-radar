@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+<base href="/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>買取プライス｜iPhone・ゲーム機・ポケカの買取価格を毎時比較</title>
@@ -18,14 +19,14 @@
 <meta property="og:image" content="https://kaitoriprice.com/icon-512.png">
 <meta property="og:site_name" content="買取プライス">
 <meta property="og:url" content="https://kaitoriprice.com/">
-<meta property="og:title" content="買取プライス｜買取価格を毎時比較 — So sánh giá thu mua">
+<meta property="og:title" content="買取プライス｜買取価格を毎時比較">
 <meta property="og:description" content="iPhone・PS5・Switch 2・ポケカBOX・カメラなど新品・未開封品の買取価格を、森森買取・買取ルデヤ・モバイル一番など大手買取店で毎時比較。一番高く売れる店がすぐわかる。">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="description" content="iPhone・PS5・Switch 2・ポケカBOX・カメラなど新品・未開封品の買取価格を、森森買取・買取ルデヤ・モバイル一番など大手買取店7社以上で毎時比較。一番高く売れる店がすぐわかる無料の買取価格比較サイト。">
 <link rel="stylesheet" href="style.css?v=81">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "買取プライス", "alternateName": "Kaitori Price", "url": "https://kaitoriprice.com/", "inLanguage": ["ja", "vi"], "potentialAction": {"@type": "SearchAction", "target": "https://kaitoriprice.com/?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
-<script src="ga.js?v=9"></script>
+<script src="ga.js?v=10"></script>
 </head>
 <body>
 <header class="hd">
@@ -36,7 +37,7 @@
       <span class="upd" id="upd"></span>
       <a class="hd-guide" id="hdGuide" href="/guide/"><span>📚</span><b data-i18n="guideBtn">買取ガイド</b></a>
       <button class="hd-mine" id="hdMine" data-v="mine" aria-label="mine"></button>
-      <button class="lang" id="lang" aria-label="language"><span class="on">VI</span><span>JP</span></button>
+      <button class="lang" id="lang" aria-label="ベトナム語に切り替え"><span>VI</span><span class="on">JP</span></button>
     </div>
   </div>
 </header>
@@ -49,7 +50,7 @@
     </div>
     <div class="qwrap"><input id="q" class="hero-q" type="search" autocomplete="off"><button id="scanBtn" class="scan-b" type="button" aria-label="barcode"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M16 8v8"/></svg></button></div>
   </div>
-  <div class="wrap qpick" id="qpick"><span>🔥 よく見られる:</span><a href="./?q=iPhone+18+Pro+Max">18 Pro Max</a><a href="./?q=iPhone+Duo">Duo</a><a href="./?q=iPhone+18+Pro+256">18 Pro</a><a href="./?q=iPhone+17+Pro+Max">17 Pro Max</a><a href="./?q=30th+CELEBRATION">Box 30th</a><a href="./?q=AirPods+Pro+3">AirPods Pro 3</a></div>
+  <div class="wrap qpick" id="qpick"><span data-i18n="popular">🔥 よく見られる:</span><a href="./?q=iPhone+18+Pro+Max">18 Pro Max</a><a href="./?q=iPhone+Duo">Duo</a><a href="./?q=iPhone+18+Pro+256">18 Pro</a><a href="./?q=iPhone+17+Pro+Max">17 Pro Max</a><a href="./?q=30th+CELEBRATION">Box 30th</a><a href="./?q=AirPods+Pro+3">AirPods Pro 3</a></div>
   <div class="wrap td" id="today" hidden></div>
 </section>
 
@@ -69,22 +70,22 @@
   <section id="home">
     <div id="pfTeaser"></div>
     <div class="hcats" id="hcats"></div>
-    <h2 class="sec" id="boostH" hidden><span data-i18n="boostTitle">🔥 Đang thu mạnh hôm nay</span> <small data-i18n="boostSub"></small></h2>
+    <h2 class="sec" id="boostH" hidden><span data-i18n="boostTitle">🔥 本日の買取強化</span> <small data-i18n="boostSub"></small></h2>
     <div id="boost" class="list"></div>
     <div id="movers"></div>
-    <h2 class="sec"><span data-i18n="topTitle">💡 Chênh lệch giá lớn nhất hôm nay</span> <small data-i18n="topSub">cùng một món, mỗi tiệm trả một giá</small></h2>
+    <h2 class="sec"><span data-i18n="topTitle">💡 今日の価格差ランキング</span> <small data-i18n="topSub">同じ商品でも店によってこんなに違う</small></h2>
     <div id="top" class="list"></div>
   </section>
 
   <section id="catview" class="layout" hidden>
     <aside class="side" id="side">
-      <div class="side-hd"><b data-i18n="filters">🔎 Bộ lọc</b><button class="side-x" id="sideClose" aria-label="close">✕</button></div>
+      <div class="side-hd"><b data-i18n="filters">🔎 絞り込み</b><button class="side-x" id="sideClose" aria-label="close">✕</button></div>
       <div id="facets"></div>
-      <div class="side-ft"><button class="reset" id="reset" data-i18n="reset">Xoá lọc</button><button class="apply" id="apply" data-i18n="apply">Xem kết quả</button></div>
+      <div class="side-ft"><button class="reset" id="reset" data-i18n="reset">リセット</button><button class="apply" id="apply" data-i18n="apply">結果を表示</button></div>
     </aside>
     <div class="results">
       <div class="rbar">
-        <button class="fbtn" id="fbtn"><span data-i18n="filters">🔎 Bộ lọc</span> <b id="fCount"></b></button>
+        <button class="fbtn" id="fbtn"><span data-i18n="filters">🔎 絞り込み</span> <b id="fCount"></b></button>
         <span class="hint" id="hint"></span>
         <select id="sort"></select>
         <div class="vtog" id="vtog"><button data-v="card" class="on">▦</button><button data-v="table">☰</button></div>
@@ -94,8 +95,8 @@
       <p class="mhint" id="mhint"></p>
       <div class="active" id="active"></div>
       <div id="list" class="list"></div>
-      <button id="more" class="more" hidden data-i18n="more">Xem thêm</button>
-      <p class="empty" id="empty" hidden data-i18n="empty">Không có sản phẩm phù hợp.</p>
+      <button id="more" class="more" hidden data-i18n="more">もっと見る</button>
+      <p class="empty" id="empty" hidden data-i18n="empty">該当する商品がありません。</p>
     </div>
   </section>
 
@@ -127,7 +128,7 @@
       <div>
         <h4 data-i18n="ftAbout">このサイトについて</h4>
         <p class="ft-shops" id="shops"></p>
-        <p class="ft-lang"><a href="/vi/" hreflang="vi" lang="vi">🇻🇳 Tiếng Việt</a> · <a href="/guide/vi/" hreflang="vi" lang="vi">Mẹo &amp; hướng dẫn</a> · <a href="/ranking/">ランキング</a></p>
+        <p class="ft-lang"><a href="/vi/" hreflang="vi" data-i18n="ftVietnamese">🇻🇳 ベトナム語版</a> · <a href="/guide/" id="ftGuide" data-i18n="guideBtn">買取ガイド</a> · <a href="/ranking/" id="ftRanking" data-i18n="ftRanking">ランキング</a></p>
         <p class="fbg" id="fbg" hidden><a href="https://www.facebook.com/groups/1118827834446963" target="_blank" rel="noopener">👥 Nhóm Facebook: Săn Giá Kaitori Nhật Bản →</a></p>
       </div>
     </div>
@@ -136,8 +137,8 @@
     <p class="small">© 2026 買取プライス</p>
   </div>
 </footer>
-<script src="i18n.js?v=63"></script>
+<script src="i18n.js?v=64"></script>
 <script src="facets.js?v=54"></script>
-<script src="app.js?v=97"></script>
+<script src="app.js?v=98"></script>
 </body>
 </html>

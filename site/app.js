@@ -6,9 +6,16 @@
   const bust = "?" + Math.floor(Date.now() / 600000);
   // mặc định theo ngôn ngữ trình duyệt: máy tiếng Việt → vi, còn lại (Nhật, Googlebot…) → ja; ?lang=vi|ja để ép
   const qLang = new URLSearchParams(location.search).get("lang");
+  let forceJapanese = qLang === "ja";
   let lang = (["vi", "ja"].includes(qLang) && qLang) || (location.pathname.startsWith("/vi") && "vi") || localStorage.getItem("lang") ||
     ((navigator.languages || [navigator.language || ""]).some((l) => /^vi/i.test(l)) ? "vi" : "ja");
   const T = () => window.I18N[lang];
+  function appUrl(query = "") {
+    const url = new URL(lang === "vi" ? "/vi/" : "/", location.origin);
+    url.search = query;
+    if (forceJapanese) url.searchParams.set("lang", "ja");
+    return url.pathname + url.search;
+  }
 
   const idx = await fetch("data/index.json" + bust).then((r) => r.json());
   const SH = idx.shops, CATS = idx.cats;
@@ -275,10 +282,18 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => { const v = T()[el.dataset.i18n]; if (typeof v === "string") el.textContent = v; });
     // nút VI | JP: ngôn ngữ đang dùng được tô đậm, bấm để đổi
     $("#lang").innerHTML = `<span class="${lang === "vi" ? "on" : ""}">VI</span><span class="${lang === "ja" ? "on" : ""}">JP</span>`;
-    $("#lang").setAttribute("aria-label", lang === "vi" ? "日本語に切り替え" : "Chuyển sang tiếng Việt");
+    $("#lang").setAttribute("aria-label", T().drLang);
+    $(".hd .logo").href = appUrl();
+    for (const link of document.querySelectorAll("#qpick a")) {
+      const query = new URLSearchParams(link.search);
+      query.delete("lang");
+      link.href = appUrl(query.toString());
+    }
     const fbg = $("#fbg"); if (fbg) fbg.hidden = lang !== "vi";
     // đầu/chân trang theo ngôn ngữ: link hướng dẫn + tên danh mục
     $("#hdGuide") && ($("#hdGuide").href = lang === "vi" ? "/guide/vi/" : "/guide/");
+    $("#ftGuide").href = $("#hdGuide").href;
+    $("#ftRanking").href = lang === "vi" ? "/vi/xep-hang/" : "/ranking/";
     $("#ftGuideJa") && ($("#ftGuideJa").hidden = lang === "vi");
     $("#ftGuideVi") && ($("#ftGuideVi").hidden = lang !== "vi");
     document.querySelectorAll(".ft-col a[data-c]").forEach((a) => { a.textContent = lang === "vi" ? (T().cats[a.dataset.c] || a.textContent) : (CAT_JA[a.dataset.c] || a.textContent); });  // nhóm FB tiếng Việt: chỉ hiện cho người dùng tiếng Việt
@@ -287,6 +302,8 @@
     $("#heroStat").textContent = T().hero(Object.keys(SH).length, idx.total.toLocaleString());
     $("#shops").innerHTML = T().stores + " " + Object.values(SH).map((s) => `<a href="${s.url}" target="_blank" rel="noopener">${s.name}</a>`).join("・");
     $("#sort").innerHTML = Object.entries(T().sort).map(([k, v]) => `<option value="${k}" ${st.sort === k ? "selected" : ""}>${v}</option>`).join("");
+    if (document.body.classList.contains("dr-open")) renderDrawer();
+    if (!$("#a2hs").hidden) localizeInstallPrompt();
     document.querySelectorAll("#vtog button").forEach((b) => b.classList.toggle("on", b.dataset.v === st.layout));
     chips();
   }
@@ -726,12 +743,14 @@
     chips(); renderRecent();
     renderToday();
     // thống kê: 1 page_view mỗi lần đổi màn hình, gửi SAU khi URL đã cập nhật
-    const pv = (url) => { history.replaceState(null, "", new URL(url, location.href).href); if (url !== lastPv) { lastPv = url; window.kpPage?.(); } };
+    const pv = (query) => { const url = appUrl(query); history.replaceState(null, "", url); if (url !== lastPv) { lastPv = url; window.kpPage?.(); } };
     if (st.view === "deals" && !st.q) { pv("?v=deals"); return renderDeals(); }
     if (st.view === "profit" && !st.q) { pv("?v=profit"); return renderProfit(); }
     if (st.view === "mine" && !st.q) { pv("?v=mine"); return renderMine(); }
     if (st.view === "home" && !st.q) { refreshMineBadge(); renderPfTeaser(); }
-    if (!listMode) { pv("./"); return; }
+    if (!listMode) { pv(); return; }
+    const itemParam = landItem ? `&item=${encodeURIComponent(landItem)}&lang=${lang}` : "";
+    pv(st.q ? "?q=" + encodeURIComponent(st.q) + itemParam : "?c=" + st.cat);
     $("#hint").textContent = "…";
     if (!landItem && st.q && /^\d{8,14}$/.test(st.q.trim())) { if (await openByJan(st.q.trim(), "typed")) return; }
     if (landItem) {
@@ -779,8 +798,6 @@
       base = (await Promise.all([loadCat(st.cat), loadHist(st.cat)]))[0];
     }
     refresh();
-    const itemParam = landItem ? `&item=${encodeURIComponent(landItem)}&lang=${lang}` : "";
-    pv(st.q ? "./?q=" + encodeURIComponent(st.q) + itemParam : "?c=" + st.cat);
   }
   let lastPv = null, sidx = null, landQ = "", landItem = "", viewedLandItem = false, priceSeen = false;
   function clearFilters() { for (const k in st.f) st.f[k].clear(); st.price = 0; st.multi = st.gap = false; }
@@ -1113,7 +1130,7 @@
   // ================= deals (PR)
   let deals = null, dTab = "", dQ = "";
   const dSeen = new Set(); // pixel hiển thị chỉ bắn 1 lần / mục, không bắn lại mỗi lần lọc
-  const dTxt = (o) => (o && (o[lang] || o.vi)) || "";
+  const dTxt = (o) => o?.[lang] || "";
   const dNorm = (x) => x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
   async function renderDeals() {
     deals ||= promos;
@@ -1131,7 +1148,7 @@
       return `<h3 class="dg">${esc(dTxt(g.title))}</h3><div class="dlist">` + items.map((x) => `
         <a class="deal-card" href="${esc(x.url)}" target="_blank" rel="sponsored noopener">
           <span class="pr">${x.affiliate ? "PR" : "LINK"}</span>
-          ${x.badge ? `<span class="badge">${esc(dTxt(x.badge))}</span>` : ""}
+          ${dTxt(x.badge) ? `<span class="badge">${esc(dTxt(x.badge))}</span>` : ""}
           <b>${esc((lang === "ja" && x.name_ja) || x.name)}</b><span>${esc(dTxt(x.desc))}</span>
           ${Object.entries(SH).some(([sid, s]) => s.name === x.name && REF[sid]) ? `<span class="ref">${esc(refText(Object.keys(SH).find((sid) => SH[sid].name === x.name)))}</span>` : ""}
           <span class="go">${vi ? "Xem chi tiết →" : "詳しく見る →"}</span>
@@ -1142,7 +1159,6 @@
     if (!$("#dq") || $("#dq").dataset.lang !== lang) $("#dealList").innerHTML = `<div class="dbar"><input id="dq" type="search" data-lang="${lang}" value="${esc(dQ)}" placeholder="${vi ? "🔍 Tìm ưu đãi (vd: iPhone, máy ảnh, SIM…)" : "🔍 お得情報を検索（例：iPhone、カメラ、SIM）"}"><div class="dtabs"></div></div><div id="dealRes"></div>`;
     $("#dealList .dtabs").innerHTML = tabHtml;
     $("#dealRes").innerHTML = html || empty;
-    history.replaceState(null, "", new URL("?v=deals", location.href).href);
   }
 
   $("#dealList").addEventListener("click", (e) => {
@@ -1279,28 +1295,33 @@
     const b = e.target.closest(".tmore"); if (!b) return;
     b.parentElement.classList.toggle("open");
   });
-  $("#lang").addEventListener("click", () => { lang = lang === "vi" ? "ja" : "vi"; localStorage.setItem("lang", lang); applyLang(); render(); });
+  $("#lang").addEventListener("click", () => { lang = lang === "vi" ? "ja" : "vi"; forceJapanese = false; localStorage.setItem("lang", lang); applyLang(); render(); });
   document.body.addEventListener("click", (e) => {
     const a = e.target.closest("a.lst"); if (!a) return;
     navigator.clipboard?.writeText(a.dataset.copy).catch(() => {});
     toast(T().copied);
   });
   // ================= thêm vào màn hình chính (PWA): hiện từ lần vào thứ 2, tắt rồi thì 30 ngày sau mới hỏi lại
+  function localizeInstallPrompt() {
+    const box = $("#a2hs"), button = box.querySelector(".a2hs-b");
+    box.querySelector("span").innerHTML = button ? T().a2hsText : T().a2hsIos;
+    if (button) button.textContent = T().a2hsBtn;
+  }
   function installPrompt() {
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
     const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     const visits = +(localStorage.getItem("kp_visits") || 0) + 1; localStorage.setItem("kp_visits", visits);
     const off = +(localStorage.getItem("kp_a2hs_off") || 0);
     if (standalone || visits < 2 || Date.now() - off < 30 * 864e5 || innerWidth > 900) return;
-    const box = $("#a2hs"), t = T();
+    const box = $("#a2hs");
     const close = () => { box.hidden = true; localStorage.setItem("kp_a2hs_off", Date.now()); };
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
     let deferred = null;
-    const show = (html) => { box.innerHTML = `<img src="icon-192.png" alt="">${html}<button class="a2hs-x" aria-label="close">✕</button>`; box.hidden = false; box.querySelector(".a2hs-x").onclick = close; };
-    if (ios) setTimeout(() => { show(`<span>${t.a2hsIos}</span>`); window.kpTrack?.("a2hs_prompt", { platform: "ios" }); }, 4000);
+    const show = (installButton = "") => { box.innerHTML = `<img src="icon-192.png" alt=""><span></span>${installButton}<button class="a2hs-x" aria-label="close">✕</button>`; localizeInstallPrompt(); box.hidden = false; box.querySelector(".a2hs-x").onclick = close; };
+    if (ios) setTimeout(() => { show(); window.kpTrack?.("a2hs_prompt", { platform: "ios" }); }, 4000);
     addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault(); deferred = e;
-      show(`<span>${t.a2hsText}</span><button class="a2hs-b">${t.a2hsBtn}</button>`);
+      show('<button class="a2hs-b"></button>');
       box.querySelector(".a2hs-b").onclick = async () => { deferred.prompt(); const c = await deferred.userChoice.catch(() => ({})); window.kpTrack?.("a2hs_" + (c.outcome || "unknown"), { platform: "android" }); close(); };
     });
   }

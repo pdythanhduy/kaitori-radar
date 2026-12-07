@@ -96,13 +96,24 @@
   // ghi chú quyền riêng tư ở chân trang
   addEventListener("DOMContentLoaded", function () {
     var f = document.querySelector("footer .wrap") || document.querySelector("footer"); if (!f) return;
-    var p = document.createElement("p"); p.className = "small";
-    var ls = ""; try { ls = localStorage.getItem("lang") || ""; } catch (e) {}
-    var vi = /[?&]lang=ja/.test(location.search) ? false : ls === "vi" || (document.documentElement.lang || "").indexOf("vi") === 0 || location.pathname.indexOf("/vi") === 0 || /[?&]lang=vi/.test(location.search);
-    p.textContent = GA_ID
-      ? (vi ? "Trang dùng Google Analytics (cookie) để thống kê lượt xem ẩn danh." : "当サイトはアクセス解析にGoogle アナリティクス（Cookie）を使用しています。個人を特定する情報は収集しません。")
-      : (vi ? "Trang thống kê ẩn danh (từ khoá, lượt bấm, lần đầu hay quay lại), không dùng cookie, không thu thập thông tin cá nhân. Món bạn đã xem và ngày vào gần nhất chỉ lưu trên máy bạn." : "当サイトはCookieを使わない匿名のアクセス解析（検索語・クリック数・初回/再訪の集計）を行っています。個人を特定する情報は収集しません。閲覧した商品と前回の訪問日はお使いの端末内にのみ保存されます。");
+    var root = document.documentElement;
+    var p = document.createElement("p"); p.className = "small"; p.id = "privacyNote";
+    function updatePrivacyNote() {
+      var vi = /^vi\b/.test(root.lang);
+      p.textContent = GA_ID
+        ? (vi ? "Trang dùng Google Analytics (cookie) để thống kê lượt xem ẩn danh." : "当サイトはアクセス解析にGoogle アナリティクス（Cookie）を使用しています。個人を特定する情報は収集しません。")
+        : (vi ? "Trang thống kê ẩn danh (từ khoá, lượt bấm, lần đầu hay quay lại), không dùng cookie, không thu thập thông tin cá nhân. Món bạn đã xem và ngày vào gần nhất chỉ lưu trên máy bạn." : "当サイトはCookieを使わない匿名のアクセス解析（検索語・クリック数・初回/再訪の集計）を行っています。個人を特定する情報は収集しません。閲覧した商品と前回の訪問日はお使いの端末内にのみ保存されます。");
+    }
+    updatePrivacyNote();
     f.appendChild(p);
+    if (document.getElementById("lang")) {
+      new MutationObserver(updatePrivacyNote).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    }
+    var summary = document.querySelector("[data-vi-summary]");
+    if (summary) {
+      var chosen = new URLSearchParams(location.search).get("lang");
+      summary.hidden = (chosen || lang()) !== "vi";
+    }
   });
 
   if (!GA_ID || !live) return;  // GA chỉ bật khi có GA_ID, trên web thật
