@@ -407,3 +407,14 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Trend (có nguồn, radar sáng nay):** không tin mới; JD −700元 18 Pro vẫn chạy; PCO bốc thăm 30周年記念商品 hạn 07/12 (tự động đọc lại được); PS5 Pro chỉ ノジマ túi phúc tới 13/12. events.json không đổi.
 - **Đã làm (sáng nay, user đồng ý dồn SEO JP):** **4 trang JP 「〇〇 買取価格比較」**: /guide/switch2-kaitori/ (7 mẫu), /guide/iphone-17-kaitori/ (30 mẫu gồm 17e/16e), /guide/ipad-kaitori/ (30), /guide/instax-film-kaitori/ (5); sitemap 599. Deploy-site lỗi tạm thời của Pages ×3 → chờ lượt update-prices 10:07 đưa lên. PS5 bỏ vì dữ liệu có giá bất thường (Slim 127.000円) — **cần kiểm ghép mẫu PS5**.
 - **Chờ user:** (1) Search Console (quan trọng nhất cho SEO); (2) xem số tiền thật trong A8 / もしも / mã 森森; (3) Yahoo Client ID / 楽天 App ID; (4) kênh LINE/Telegram giá — chỉ đề xuất.
+- 07/12: "sx560" (Canon PowerShot SX560 HS, máy ảnh compact cũ; không tiệm nào trong 9 tiệm đăng giá hàng mới) → không thêm.
+
+### 08/12/2026 (web; FB bình luận dừng; X vẫn bắt xác minh chống bot)
+- **Hôm qua (07/12):** Cloudflare **92 lượt truy cập / 154 lượt xem** (06/12: 58/123) — cao nhất tuần; JP 86, VN 3, US 3. Nguồn: gõ thẳng/Zalo/LINE 88, Google 1, Yahoo 1, ChatGPT 1 (lần đầu), Facebook 1. Path: / 118, /vi/ 19.
+  - events_report: **49 máy**, mới 29, quay lại 20 = **40%** (06/12: 29%). Vào từ link 68 (18PM 16, 18PM 256 4, "30" 3). **Bấm sang tiệm 7** (06/12: 12): 森森 3, 1丁目 2, ケータイゴッド 1, モバイル一番 1. Rời trang: không làm gì 61% (34 lượt <5s ≈ máy quét mã máy). Chip Hay xem 7 bấm.
+  - Mục "Hôm nay": hiện 56, **bấm giá 0**, nguồn bốc thăm 2, lịch 1, ♥ 0, chia sẻ 0. Không ra: sx560 (đã ghi).
+- **Nhận định:** khách quay lại tăng rõ (29% → 40%); bấm tiệm giảm dù đông hơn. Phần giá biến động trong "Hôm nay" chưa ai bấm, chip Hay xem được bấm nhiều hơn.
+- **Trend (radar sáng nay):** không tin mới 24h; JD −700元 18 Pro từ 01/12; PS5 Pro chỉ ノジマ túi phúc tới 13/12; HK01 先達 chưa cập nhật sau 17/11. Apple TQ/HK không đổi. events.json không đổi (X bắt xác minh).
+- **Đã làm:** kiểm "giá PS5 bất thường" 07/12 → **không phải ghép nhầm**: CFI-2000A01 127k khớp 7 tiệm, PS5 Pro 241k khớp 6 tiệm (chỉ 当番 thấp). → **trang JP /guide/ps5-kaitori/** (11 mẫu, giải thích 日本語専用 vs 多言語; bỏ key name: Pro 30周年 lệch 200k–405k); sitemap 606. Commit 84a56a64.
+- **Xem lại:** 13/12 nếu "Hôm nay" vẫn bấm giá 0 → đề xuất đổi phần biến động giá thành chip như Hay xem.
+- **Chờ user:** (1) xác minh X thủ công (quét mã) cho lịch bốc thăm; (2) Search Console; (3) A8 / もしも / 森森 số tiền thật; (4) Yahoo Client ID / 楽天 App ID.
