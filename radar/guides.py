@@ -257,7 +257,7 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
 
     # ---------------------------------------------------------------- 3e. 07/12: trang 「〇〇 買取価格比較」 JP cho các dòng khách Nhật bấm sang tiệm nhiều
     # (14 ngày: Switch2 7, iPhone 17 256GB 7, 17e 6, iPad 6, instax フィルム 5 lượt shop_click từ trang /p/) mà chưa có trang tổng hợp.
-    # PS5 bỏ qua: dữ liệu có giá bất thường (Slim CFI-2000A01 127.000円) → không đăng số đáng ngờ.
+    # PS5: 08/12 đã kiểm, giá khớp nhiều tiệm → trang riêng /guide/ps5-kaitori/ (bên dưới).
     def hub(path, title, desc, h1, lead, rows, tips, cta, faq):
         top = max(rows, key=lambda i: i["best"])
         body = (f"<p>{lead}</p>"
@@ -335,6 +335,26 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
              ("まとめ売り", "数量が多い場合、まとめて査定すると条件が良くなる店舗があります。")],
             ("/c/camera/", "カメラ関連の買取価格をすべて見る"),
             [("チェキフィルムはどこで売れる？", f"比較表に掲載の買取店で新品フィルムの価格が公開されています（{upd} JST時点）。")])
+
+    # 08/12: PS5 — kiểm lại giá "bất thường" 07/12: CFI-2000A01 127k / Pro 241k khớp ở 6–8 tiệm (không phải ghép nhầm) → làm trang.
+    # Chỉ key model: (bỏ key name: như Pro 30周年 200k–405k lệch quá xa), bỏ phụ kiện/soft.
+    ps5 = sorted([i for i in items.get("game", []) if i["key"].startswith("model:") and i["n_shops"] >= 3
+                  and re.search(r"PS5|プレイステーション5|PlayStation\s*5", i["name"], re.I)
+                  and not re.search(r"コントローラー|ディスクドライブ|【PS5】|\[PS5\]|ソフト|カバー|ヘッドセット|PULSE|ポータル|充電", i["name"])],
+                 key=lambda i: -i["best"])[:20]
+    if len(ps5) >= 3:
+        hub("/guide/ps5-kaitori/",
+            "PS5 買取価格比較｜PS5 Pro・Slim・デジタル・エディションを一番高く売る店（毎時更新） - 買取プライス",
+            "PlayStation 5 Pro（CFI-7100B01）・PS5 Slim（CFI-2000／CFI-2200 日本語専用）・デジタル・エディション・限定版の新品・未開封買取価格を大手買取店で毎時比較。",
+            "PS5 買取価格比較",
+            "PS5本体の新品・未開封品は、<b>型番によって買取価格が大きく異なります</b>。特に「日本語専用」モデル（CFI-2200系）は多言語版（CFI-2000系）より買取価格がかなり低くなっています。下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある型番）。",
+            ps5,
+            [("型番（CFI-2000／2200／7100）を確認", "箱の型番で比較しましょう。「日本語専用」表記の有無で買取価格が数万円変わります。"),
+             ("未開封・シュリンク付き", "開封・初期設定済みは中古扱いとなり、新品買取価格より下がるのが一般的です。"),
+             ("店舗印・購入証明", "店舗印の有無や購入日で減額する店舗があります。売る前に各店の条件を確認しましょう。")],
+            ("/c/game/", "ゲーム機の買取価格をすべて見る"),
+            [("PS5 Proはどこで一番高く売れる？", f"{upd} JST時点の比較表で最高値の店舗を確認できます。価格は毎時更新されます。"),
+             ("日本語専用モデルの買取価格はなぜ安い？", "日本語専用モデル（CFI-2200系）は海外で使いにくく需要が限られるため、多言語版より買取価格が低いのが一般的です。比較表で型番ごとの差を確認してください。")])
 
     # ---------------------------------------------------------------- 4. 株主優待券 (JA + VI)
     src = ('<section><h2>参考 / Nguồn</h2><ul class="small">'
@@ -1617,7 +1637,8 @@ trên スニダン (sàn giày lớn nhất Nhật), kèm <b>cách mua / bốc t
         "/guide/switch2-kaitori/": ("sell", "🎮", "Giá thu mua Nintendo Switch 2 (bản tiếng Nhật)", "Bản nội địa, đa ngôn ngữ, bộ kèm game", False),
         "/guide/iphone-17-kaitori/": ("sell", "📱", "Giá thu mua iPhone 17 / Air / 16 (bản tiếng Nhật)", "Theo dung lượng, nhiều tiệm", False),
         "/guide/ipad-kaitori/": ("sell", "📲", "Giá thu mua iPad (bản tiếng Nhật)", "iPad Pro, Air, mini theo mã máy", False),
-        "/guide/instax-film-kaitori/": ("sell", "📸", "Giá thu mua phim instax (bản tiếng Nhật)", "mini, SQUARE, WIDE", False),
+        "/guide/ps5-kaitori/": ("sell", "🎮", "Giá thu mua PS5 / PS5 Pro (bản tiếng Nhật)", "Pro, Slim, bản nội địa theo mã máy", False),
+        "/guide/instax-film-kaitori/": ("sell", "📸","Giá thu mua phim instax (bản tiếng Nhật)", "mini, SQUARE, WIDE", False),
         "/guide/kabunushi-yutai/": ("buy", "🎟", "Mua rẻ 20–30% bằng phiếu cổ đông", "ビックカメラ, エディオン, ヤマダ, ASICS / Onitsuka Tiger và 3 điều cần biết", "/guide/phieu-co-dong/"),
     }
     def card(href, icon, title, desc, tag=""):
