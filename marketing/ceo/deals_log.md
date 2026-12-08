@@ -49,3 +49,10 @@
 - **Sửa code:** bộ lọc "không phải hàng mới" bỏ nhầm 6 món vì câu quảng cáo chung của らいぶshop 「箱傷等の訳アリ商品も格安販売中！」 → xoá câu kiểu "…商品も…販売中" trước khi lọc; hàng ghi 箱潰れ thật vẫn bị lọc. Kiểm lại 3 món bị loại nhầm: đều lỗ (WH-ULT900N 18.483 vs kai 18.000; CFI-2200B02S 61.992 vs 53.100; CFIJ-18001 37.868 vs 34.600) → không có deal bị bỏ sót.
 - WebSearch "買取 価格 逆転 新品" / "定価 以上 買取 12月" không ra món cụ thể có nguồn 48h.
 - **Bài học:** câu mô tả tiệm trên 価格.com hay là quảng cáo chung — lọc theo tình trạng phải phân biệt "món này" với "tiệm cũng bán…".
+
+### 08/12
+- **Kết quả (11:02):** kiểm 124 món, **0 deal** (ngày thứ 2 liền) → web không hiện mục mua rẻ hôm nay. 9 tiệm đều có giá hôm nay (森森 hết timeout).
+- Gần hoà vốn: ATH-TWX9MK2 −539, Switch 2 ゼルダ40周年 −800, PS5 Slim CFI-2200B01 −997, XF16-55mm −1.000; máy ảnh Sony body lỗ 6–20k.
+- PS5 Pro (CFI-7100B01, kai 241.500) đã được quét: 価格.com rẻ nhất không thấp hơn kai quá 3% → không vào danh sách gần hoà vốn.
+- WebSearch "定価 以上 買取 新品 12月" chỉ ra trang ước tính price-base / aucfan cũ, không có món cụ thể 48h.
+- **Bài học:** sau khi lọc tiệm trả vượt (06/12) và lọc hàng không mới (07/12), hàng mới bán trên 価格.com gần như không còn chênh với giá kai → cơ hội thật nằm ở đợt bốc thăm/giá gốc (lịch săn hàng), không ở 価格.com.
