@@ -107,7 +107,8 @@ def kakaku_low(kid: str, model: str, name: str = "") -> dict | None:
     col = re.search(r"\[([^\]]{1,20})\]", title)
     return {"low": int(m[1].replace(",", "")), "stock": s[1] if s else "?", "seller": s[2] if s else "?",
             "title": re.sub(r"\s*価格比較.*", "", title).strip()[:80],
-            "color": col[1] if col and col[1] not in name else ""}   # 04/12: màu trên 価格.com mà tên tiệm kai không ghi
+            # 04/12: màu trên 価格.com mà tên tiệm kai không ghi; 09/12: [1TB]/[2TB] là dung lượng, không phải màu
+            "color": col[1] if col and col[1] not in name and not re.fullmatch(r"\d+(?:GB|TB)", col[1]) else ""}
 
 
 def main() -> None:

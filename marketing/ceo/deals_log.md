@@ -56,3 +56,10 @@
 - PS5 Pro (CFI-7100B01, kai 241.500) đã được quét: 価格.com rẻ nhất không thấp hơn kai quá 3% → không vào danh sách gần hoà vốn.
 - WebSearch "定価 以上 買取 新品 12月" chỉ ra trang ước tính price-base / aucfan cũ, không có món cụ thể 48h.
 - **Bài học:** sau khi lọc tiệm trả vượt (06/12) và lọc hàng không mới (07/12), hàng mới bán trên 価格.com gần như không còn chênh với giá kai → cơ hội thật nằm ở đợt bốc thăm/giá gốc (lịch săn hàng), không ở 価格.com.
+
+### 09/12
+- Kiểm 124 món, **1 món**: PS5 デジタル 30周年 [CFI-2000B30], 価格.com 108.468円 (電子問屋Kaago店, 在庫あり) → 1丁目 thu 120.000 = **+11.532 (10,6%)**. Các tiệm khác: ルデヤ 112.500, 森森 111.000, パンダ 106.000, tức là chỉ 1丁目 có lời rõ (tiệm Osaka).
+- Sửa lỗi: món bị ẩn khỏi web vì "[1TB]" trên 価格.com bị coi là màu khác → bộ lọc màu bỏ qua dung lượng (\d+GB/TB). Đã đưa món lên bản tin hôm nay.
+- Gần hoà vốn: ATH-TWX9MK2 −539, PS5 Slim CFI-2200B01 −880, Switch 2 Zelda 40周年 −900, XF16-55 −1.000.
+- WebSearch "定価以上 買取 12月": không có món cụ thể có nguồn 48h.
+- Bài học: nhóm PS5 bản giới hạn (30周年) có lúc giá bán lẻ thấp hơn giá kai, nhưng chênh chỉ nằm ở 1 tiệm; nên hỏi 1丁目 trước khi mua.

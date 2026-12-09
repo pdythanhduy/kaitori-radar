@@ -35,6 +35,20 @@
    "Không có tin mới đáng chú ý so với 08/12; JD vẫn giảm 700 tệ iPhone 18 Pro (còn 9.299 tệ, Pro Max 10.299 tệ) (IT之家 01/12)",
    "Giá Apple chính hãng Trung Quốc/Hồng Kông chưa đổi; chợ 先達 Hồng Kông chưa có bảng giá mới sau 17/11 (HK01 17/11)",
    "🎮 PS5 Pro: ノジマオンライン bốc thăm 新春福袋 PS5 Pro (137.980円) tới 13/12 (ノジマオンライン)"
-  ]
+  ],
+  "deals": [
+   {
+    "name": "PS5 デジタル・エディション 30周年アニバーサリー[CFI-2000B30]",
+    "low": 108468,
+    "best": 120000,
+    "gain": 11532,
+    "pct": 10.6,
+    "seller": "電子問屋Kaago店",
+    "stock": "在庫あり",
+    "shop": "1丁目",
+    "url": "https://kakaku.com/item/K0001654607/"
+   }
+  ],
+  "deals_ts": "11:02"
  }
 }
