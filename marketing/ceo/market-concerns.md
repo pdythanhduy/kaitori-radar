@@ -123,3 +123,6 @@ Tài liệu cho đội CEO và các lịch săn trend: người bán đang lo g�
 
 ## 05/12 12:20 — Box Pokémon hồi nhẹ sau 4 tuần giảm
 - インフェルノX 12.500 → 14.000 (+12%), FUTURISTIC BOX 37.000 → 39.000 (+5%) (当番 nâng; giá web tiệm, site/data/cat so hist card.json). Vẫn thấp hơn 7 ngày trước (15.500 / 45.000). Không có tin có nguồn giải thích; chưa phải xu hướng.
+
+### Cập nhật 09/12
+- Duo: cả 4 dung lượng đều đã thấp hơn giá Apple (256 −10.800, 512 −8.800, 1TB −8.800, 2TB −31.800; kaitoriprice 09/12 12:11). 2TB giảm nhanh nhất: 565k (02/12) → 543k. Nguồn tham khảo: gori.me (số liệu 11/11–15/11) cũng ghi 2TB giảm sâu nhất ở Mỹ (−37%).
