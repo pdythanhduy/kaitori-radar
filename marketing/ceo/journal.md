@@ -418,3 +418,14 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Đã làm:** kiểm "giá PS5 bất thường" 07/12 → **không phải ghép nhầm**: CFI-2000A01 127k khớp 7 tiệm, PS5 Pro 241k khớp 6 tiệm (chỉ 当番 thấp). → **trang JP /guide/ps5-kaitori/** (11 mẫu, giải thích 日本語専用 vs 多言語; bỏ key name: Pro 30周年 lệch 200k–405k); sitemap 606. Commit 84a56a64.
 - **Xem lại:** 13/12 nếu "Hôm nay" vẫn bấm giá 0 → đề xuất đổi phần biến động giá thành chip như Hay xem.
 - **Chờ user:** (1) xác minh X thủ công (quét mã) cho lịch bốc thăm; (2) Search Console; (3) A8 / もしも / 森森 số tiền thật; (4) Yahoo Client ID / 楽天 App ID.
+
+### 09/12/2026 (web; FB bình luận dừng; X vẫn bắt xác minh chống bot)
+- **Hôm qua (08/12):** Cloudflare **59 lượt truy cập / 125 lượt xem** (07/12: 92/154, ngày đó bị máy quét thổi lên). Nước: JP 51, US 6, VN 2. Nguồn: gõ thẳng/Zalo/LINE 55, **Yahoo検索 4**. Thiết bị: máy tính 34, điện thoại 25. Path: / 53, **/vi/ 53** (07/12: 19), iPad MD3Y4J/A 2, /c/tablet/ 2.
+  - events_report: **36 máy**, mới 24, quay lại 12 = 33% (07/12: 40%). Vào từ link 40 (18PM 9, 18PM 256 6, CFI-2200B01 2). **Bấm sang tiệm 4** (07/12: 7): ケータイゴッド 2, ゲストモバイル 1, 森森 1. Rời trang: không làm gì 36% (07/12: 61%), trong đó 13 lượt rời <5s. Tìm không ra: iphoned18 (đã sửa 08/12 14:15). Chip Hay xem 8 bấm.
+  - Mục "Hôm nay": hiện 31, **bấm giá 0 lần thứ 2 liên tiếp**, lịch 0.
+- **7 ngày:** vào từ link 216 lượt, bấm sang tiệm 3%. Key hot vẫn là iPhone 18 Pro Max (60 + 19 + 11), "30" 18. Bấm tiệm nhiều nhất: trang VI → 森森 5, AirPods Pro 3 → ゲストモバイル 4, box 30th → 当番 3. Các trang đã có trang JP riêng, không thấy model hot nào còn thiếu trang.
+- **Nhận định:** khách thật ổn định ~35–50 máy/ngày khi không có FB. Hôm qua /vi/ tăng mạnh, tỉ lệ rời ngay giảm. Bấm tiệm vẫn thấp (4/ngày), nên doanh thu affiliate vẫn gần 0.
+- **Trend (radar + lịch bốc thăm sáng nay):** không tin mới có nguồn. JD vẫn giảm 700 tệ iPhone 18 Pro từ 01/12, giá Apple TQ/HK không đổi. HK01 先達 chưa có bảng mới sau 17/11. PS5 Pro chỉ có ノジマ túi phúc tới 13/12. Không thấy tin ポケカ tái bán tuần này. Switch 2: không có tin giảm giá. events.json không đổi.
+- **Đã làm:** **giữ nguyên** web (playbook: giữ ổn định các trang thuộc đợt đo 08–21/12; tín hiệu yếu thì đo tiếp, không sửa cho đủ chỉ tiêu). Hôm qua đã sửa lỗi gõ "iphoned18" và thêm trang PS5.
+- **Xem lại:** 13/12 "Hôm nay" (nếu bấm giá vẫn 0 → đề xuất đổi thành chip như Hay xem), daily_open, trang giày; 14/12 "Bán ở đâu hôm nay" + 4 trang JP + PS5.
+- **Chờ user:** (1) đồng ý gắn mã giới thiệu 森森 75798 rõ hơn ở nút sang 森森 (森森 là tiệm được bấm nhiều nhất); (2) xác minh X thủ công; (3) Search Console; (4) A8 / もしも số tiền thật; (5) Yahoo Client ID / 楽天 App ID.
