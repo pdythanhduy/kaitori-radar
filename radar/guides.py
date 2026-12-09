@@ -90,6 +90,52 @@ def _osaka_iphone(phones, branches, updated, e, quote):
 </section>'''
 
 
+def _osaka_boxes(items, branches, updated, e, quote):
+    choices = (
+        ("box:30thcelebration", "Pokémon 30th CELEBRATION", "M6a"),
+        ("box:sv2a", "Pokémon 151", "SV2a"),
+        ("box:op13", "One Piece 受け継がれる意志", "OP-13 · JAN 4582769865213"),
+        ("box:eb02", "One Piece Anime 25th Collection", "EB-02 · JAN 4582769733727"),
+    )
+    listed = {it["key"]: it["prices"] for it in items}
+    shop_ids = {"森森買取": "morimori", "買取1丁目": "ichome", "モバイル一番": "mobile_ichiban", "買取ホムラ": "homura"}
+    cards = []
+    for key, label, code in choices:
+        offers = listed.get(key, {})
+        rows = []
+        for _, shop, branch, address, _, store_url in branches:
+            sid = shop_ids.get(shop)
+            offer = offers.get(sid, {})
+            price, stamp, url = offer.get("price"), offer.get("ts", ""), offer.get("url")
+            if not (price and url and stamp and stamp[:10] == (updated or "")[:10]):
+                continue
+            map_url = "https://www.google.com/maps/search/?api=1&query=" + quote(f"{shop} {branch} {address}")
+            note = offer.get("note") or ""
+            unwrapped = re.search(r"シュリンク無(?:し)?\s*([\d,]+)円", note)
+            if unwrapped:
+                detail = f'<p class="small">Đã tháo màng co: {_yen(int(unwrapped[1].replace(",", "")))}</p>'
+            elif "シュリンク付き" in note:
+                detail = '<p class="small">Chỉ box mới còn màng co</p>'
+            else:
+                detail = ""
+            time_label = "Giờ nguồn cập nhật" if sid == "homura" and key in {"box:op13", "box:eb02"} else "Lấy giá"
+            rows.append((price, f'''<li data-osaka-shop="{e(sid)}">
+<b lang="ja">{e(shop)} {e(branch)}</b> · <strong>{_yen(price)}</strong>
+<p class="small">{time_label} {e(stamp)} JST</p>{detail}
+<p><a href="{e(url)}" target="_blank" rel="noopener nofollow" data-osaka-action="price">Xác nhận giá ↗</a> ·
+<a href="{e(map_url)}" target="_blank" rel="noopener nofollow" data-osaka-action="map">Bản đồ ↗</a> ·
+<a href="{e(store_url)}" target="_blank" rel="noopener nofollow">Chi nhánh ↗</a></p></li>'''))
+        rows_html = "".join(row for _, row in sorted(rows, key=lambda x: -x[0]))
+        prices = f'<ul class="tips">{rows_html}</ul>' if rows_html else '<p class="small">Chưa có giá trong ngày từ các tiệm theo dõi.</p>'
+        cards.append(f'<div class="store" data-osaka-box="{e(key)}"><b>{e(label)}</b><p class="small">{e(code)}</p>{prices}</div>')
+    return f'''<section id="osaka-card-boxes" aria-labelledby="osaka-card-title">
+<h3 id="osaka-card-title">Bán box Pokémon và One Piece ở Osaka</h3>
+<p>Giá niêm yết của hệ thống cho <b>một box mới, chưa mở</b>. Pokémon có thể được định giá theo màng co, One Piece theo niêm phong của nhà sản xuất. Hỏi chi nhánh về điều kiện box và đặt lịch trước khi đi.</p>
+<div class="stores">{"".join(cards)}</div>
+<p><a href="/guide/gia-kai-pokemon-box/">So thêm box Pokémon</a> · <a href="/guide/gia-kai-box-one-piece/">So thêm box One Piece</a></p>
+</section>'''
+
+
 def _table(rows: list, shops: dict, e) -> str:
     trs = []
     for it in rows:
@@ -578,6 +624,7 @@ hoặc mua hàng để bán lại cho tiệm kaitori. <b>Thông tin rà soát ng
         ("Osaka", "森森買取", "大阪なんば店", "大阪府大阪市浪速区難波中1-3-15 シャトー中山 1F", "11:00〜20:00・TEL 06-6964-8839", "https://www.morimori-kaitori.jp/inviting"),
         ("Osaka", "買取1丁目", "大阪難波店", "大阪府大阪市浪速区難波中1-13-8 なんばアリーナビル1F", "Kiểm tra giờ và đặt lịch trước", "https://www.1-chome.com/purchaseInStore"),
         ("Osaka", "モバイル一番", "大阪日本橋店", "大阪府大阪市浪速区日本橋4-10-6", "10:00〜19:00・TEL 06-7507-2600", "https://www.mobile-ichiban.com/kaitori_dyn_Content/HtmlParts/HtmlParts_TenpoNavi.html"),
+        ("Osaka", "買取ホムラ", "なんば店", "大阪府大阪市浪速区難波中3-6-17 クリスタルコート NAMBA1F", "Đăng ký và chờ xác nhận trước khi đến", "https://kaitori-homura.com/how-to-sell?tab=store"),
         ("Nagoya", "買取1丁目", "名古屋店（2026/10/19 OPEN）", "愛知県名古屋市中区栄2-15-12 大橋ビル1F", "10:00〜19:00", "https://www.1-chome.com/"),
         ("Nagoya", "モバイル一番", "名古屋大須店", "愛知県名古屋市中区大須4丁目1-9 菱水ビル1F", "TEL 052-212-7981", "https://www.mobile-ichiban.com/"),
         ("Fukuoka", "森森買取", "福岡店", "", "天神駅 徒歩6分", "https://www.morimori-kaitori.jp/inviting"),
@@ -597,6 +644,7 @@ hoặc mua hàng để bán lại cho tiệm kaitori. <b>Thông tin rà soát ng
             rows_html.append(f'<div class="stores">{"".join(cards_)}</div>')
         if reg == "Osaka":
             rows_html.append(_osaka_iphone(phones, branches, updated, e, _qq))
+            rows_html.append(_osaka_boxes(items.get("card", []), branches, updated, e, _qq))
         if reg == "Osaka":  # tiệm khác ở Osaka (chưa so giá) — theo trang tổng hợp, cần kiểm tra trước khi đi
             OSAKA_MORE = [
                 ("イオシス", "大阪買取センター", "大阪府大阪市浪速区難波中2-5-14", "なんば・恵美須町 徒歩6分・11:00〜19:30"),
@@ -627,7 +675,7 @@ hoặc mua hàng để bán lại cho tiệm kaitori. <b>Thông tin rà soát ng
 Giờ mở cửa và ngày nghỉ có thể thay đổi, nên kiểm tra trang tiệm hoặc gọi trước khi đi.</p>
 <p class="pt-note">💡 Ở xa tiệm? Hầu hết các tiệm có <b>gửi bưu điện (郵送買取)</b>: gửi hàng đi, tiệm chuyển khoản. Trước khi đi hoặc gửi, so giá 9 tiệm ở <a href="/vi/">kaitoriprice.com/vi</a>.</p>
 <nav class="toc"><b>Khu vực:</b> {toc}</nav>
-<p><a href="#osaka-iphone-18-pro-max">Xem giá iPhone 18 Pro Max 256GB tại 3 tiệm có quầy ở Osaka →</a></p>
+<p>Osaka · <a href="#osaka-iphone-18-pro-max">Giá iPhone 18 Pro Max 256GB</a> · <a href="#osaka-card-boxes">Giá box Pokémon và One Piece</a></p>
 {"".join(rows_html)}
 <h2>Ngày lễ (lịch đỏ) và Chủ nhật: tiệm nào ở Tokyo/Kanagawa mở?</h2>
 <p>23/11: nhiều người hỏi trong nhóm "lịch đỏ có tiệm nào mở thu 18 Pro Max không". Theo giờ mở cửa ghi trên trang chính thức (01/11/2026):</p>
@@ -643,7 +691,7 @@ Giờ mở cửa và ngày nghỉ có thể thay đổi, nên kiểm tra trang t
     out = site / "guide" / "tiem-kaitori"
     out.mkdir(parents=True, exist_ok=True)
     pv = page("Danh sách tiệm kaitori ở Tokyo, Osaka, Nagoya: địa chỉ, giờ mở cửa | Kaitori Price",
-              "So giá iPhone 18 Pro Max 256GB ở Namba và Nipponbashi, xem nguồn giá và bản đồ. Danh sách tiệm thu mua ở Tokyo, Osaka và Nagoya.",
+              "So giá iPhone 18 Pro Max 256GB, box Pokémon và One Piece ở Namba và Nipponbashi. Xem nguồn giá, bản đồ và danh sách tiệm tại Tokyo, Osaka, Nagoya.",
               "/guide/tiem-kaitori/",
               f'<nav class="bc"><a href="/vi/">Trang chủ</a> › <a href="/guide/vi/">Mẹo & Hướng dẫn</a> › Danh sách tiệm</nav><article class="guide" lang="vi"><h1>📍 Danh sách tiệm kaitori (Tokyo, Osaka, Nagoya)</h1>{body_st}</article>',
               [], updated)
@@ -1085,6 +1133,7 @@ nên bảng đầu ghép <b>tên anh em hay gọi trong nhóm</b> với tên ti�
 <li><b>Giá đổi rất nhanh</b> theo đợt phát hành và tin bán lại (再販), xem giá ngay trước khi mang đi.</li>
 </ul>
 <p class="cta"><a href="/vi/?c=card">Xem giá tất cả hộp thẻ ở các tiệm →</a></p>
+<p><a href="/guide/tiem-kaitori/#osaka-card-boxes">So giá box Pokémon tại các tiệm ở Osaka →</a></p>
 {FB}
 {vi_faq([("Box ハドウシーカー (ra 27/11) bán kai được bao nhiêu?", HD_A),
          ("Box Pokémon nào đang được giá nhất?", "Xem bảng trên, sắp theo số tiệm thu và giá cao nhất, cập nhật mỗi giờ."),
@@ -1454,6 +1503,7 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
 <li>Set mới ra giá hay đổi mạnh vài ngày đầu — xem giá ngay trước khi mang đi.</li>
 </ul>
 <p class="cta"><a href="/vi/?q=OP-">Xem giá box One Piece ở tất cả tiệm →</a></p>
+<p><a href="/guide/tiem-kaitori/#osaka-card-boxes">So giá box One Piece tại các tiệm ở Osaka →</a></p>
 {FB}
 {vi_faq([("Box One Piece set mới nhất bán kai được bao nhiêu?", f"Lúc {upd} JST box {new['name'].strip()}: cao nhất {_yen(new['best'])} ({sname(new['best_shop'])}), {new['n_shops']} tiệm có giá."),
          ("Box nào đang được giá cao nhất?", f"Trong các box có từ 3 tiệm báo giá, cao nhất là {top['name'].strip()}: {_yen(top['best'])} ({sname(top['best_shop'])}) lúc {upd} JST."),

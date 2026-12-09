@@ -44,13 +44,22 @@ def scrape(mode: str, only: str | None):
                 continue
             jobs.append((sid, sc))
     for sid, sc in jobs:
-        ts = now_jst().strftime("%Y-%m-%d %H:%M")
+        now = now_jst()
+        ts = now.strftime("%Y-%m-%d %H:%M")
+        daily = sc in SHOPS[sid].get("daily", ())
+        previous = status.get(f"{sid}:{sc}", {})
+        if daily and not only:
+            cutoff = (now - timedelta(hours=3)).strftime("%Y-%m-%d %H:%M")
+            if previous.get("source_day") == ts[:10] or previous.get("ts", "") > cutoff:
+                continue
         try:
             rows = SHOPS[sid]["fn"](sess, sc)
             for r in rows:
-                r["ts"] = ts
+                r.setdefault("ts", ts)
             (RAW / f"{sid}_{sc}.json").write_text(json.dumps(rows, ensure_ascii=False), encoding="utf-8")
             status[f"{sid}:{sc}"] = {"ok": True, "n": len(rows), "ts": ts}
+            if daily and rows:
+                status[f"{sid}:{sc}"]["source_day"] = min(r["ts"][:10] for r in rows)
             print(f"[{sid}:{sc}] {len(rows)}")
         except Exception as exc:  # noqa: BLE001
             status[f"{sid}:{sc}"] = {"ok": False, "err": str(exc)[:200], "ts": ts}

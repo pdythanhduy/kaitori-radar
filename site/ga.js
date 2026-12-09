@@ -86,7 +86,9 @@
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
     if (a.dataset.osakaAction) {
       var branch = a.closest("[data-osaka-shop]");
-      if (branch) return window.kpTrack("osaka_" + a.dataset.osakaAction, { shop: branch.dataset.osakaShop });
+      var box = a.closest("[data-osaka-box]");
+      if (branch) return window.kpTrack((box ? "osaka_box_" : "osaka_") + a.dataset.osakaAction,
+        { shop: branch.dataset.osakaShop, item: box?.dataset.osakaBox });
     }
     var card = a.closest(".card"), item = card ? (card.querySelector(".c-name") || {}).textContent : (document.querySelector("h1") || {}).textContent;
     if (/sponsored/.test(a.rel)) return window.kpTrack("affiliate_click", { program: a.textContent.replace("→", "").trim(), item: (item || "").trim().slice(0, 100) });

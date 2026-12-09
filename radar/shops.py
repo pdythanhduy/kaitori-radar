@@ -166,11 +166,19 @@ def mobile_ichiban_scope(sess, kid, max_pages=150):
 
 # ================================================================== 買取ホムラ (bảng giá BOX, cập nhật mỗi ngày)
 HOMURA_TABLE = "https://kaitori-homura.com/column/2026/10/21/pokemon-box-buyback-price-list/"
+HOMURA_ONE_PIECE = "https://kaitori-homura.com/column/2026/10/21/onepiece-box-price-chart/"
+HOMURA_ONE_PIECE_BOXES = {
+    "OP-13": ("3266", "4582769865213"),
+    "EB-02": ("3269", "4582769733727"),
+}
 
 
-def homura_scope(sess, _scope="box"):
+def homura_scope(sess, scope="box"):
+    if scope == "onepiece":
+        return _homura_onepiece(_get(sess, HOMURA_ONE_PIECE))
     s = _get(sess, HOMURA_TABLE)
     rows = []
+    celebration = None
     for t in re.findall(r"<table.*?</table>", s, re.S):
         for row in re.findall(r"<tr.*?</tr>", t, re.S):
             cells = [_clean(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
@@ -181,10 +189,47 @@ def homura_scope(sess, _scope="box"):
                 continue
             link = re.search(r'href="(https://kaitori-homura\.com/products/\d+)"', row)
             name = cells[1].replace(" ", "") + " BOX"
-            rows.append(_row("homura", "card", name, int(m.group(1).replace(",", "")),
-                             link.group(1) if link else HOMURA_TABLE,
-                             ("シュリンク無し " + cells[3]) if len(cells) > 3 else ""))
+            url = link.group(1) if link else HOMURA_TABLE
+            note = ("シュリンク無し " + cells[3]) if len(cells) > 3 and cells[3] else ""
+            if url == "https://kaitori-homura.com/products/7238":
+                continue  # giá không màng nằm ở ghi chú của box 7237
+            if url == "https://kaitori-homura.com/products/7237":
+                if celebration is None or note:
+                    celebration = _row("homura", "card", "30th CELEBRATION BOX", int(m[1].replace(",", "")), url, note)
+                continue
+            rows.append(_row("homura", "card", name, int(m[1].replace(",", "")), url, note))
+    if celebration:
+        rows.append(celebration)
     return rows
+
+
+def _homura_onepiece(raw):
+    stamp = re.search(r'khc-price-updated[^>]*>(?:(?!</p>).)*?<time[^>]*datetime="(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2}):\d{2}\+09:00"', raw, re.S)
+    if not stamp:
+        raise ValueError("Homura One Piece: missing price update time")
+    rows = {}
+    for table in re.findall(r"<table\b[^>]*>.*?</table>", raw, re.S):
+        fragments = re.findall(r"<tr\b[^>]*>.*?</tr>", table, re.S)
+        if not fragments or "今日" not in _clean(fragments[0]):
+            continue
+        for fragment in fragments[1:]:
+            cells = [_clean(c) for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", fragment, re.S)]
+            if len(cells) != 4:
+                continue
+            name = cells[1]
+            code = name.partition(" ")[0]
+            if code not in HOMURA_ONE_PIECE_BOXES or "カートン" in name:
+                continue
+            product, jan = HOMURA_ONE_PIECE_BOXES[code]
+            url = f"https://kaitori-homura.com/products/{product}"
+            price = re.match(r"([\d,]+)円(?:\s|$)", cells[3])
+            if price and f'href="{url}"' in fragment:
+                row = _row("homura", "card", name + " BOX", int(price[1].replace(",", "")), url, "新品未開封BOX", jan)
+                row["ts"] = f"{stamp[1]} {stamp[2]}"
+                rows[code] = row
+    if rows.keys() != HOMURA_ONE_PIECE_BOXES.keys():
+        raise ValueError("Homura One Piece: missing a verified BOX row")
+    return list(rows.values())
 
 
 # ================================================================== 買取ルデヤ (robots: Allow /)
@@ -529,5 +574,6 @@ SHOPS = {
     "ichome": {"name": "買取1丁目", "url": IC, "fn": ichome_scope, "scopes": ["full"], "hot": ["hot"]},
     # "mobasute": {"name": "モバステ", "url": MS, "fn": mobasute_scope, "scopes": ["full"], "hot": ["hot"]},
     #   ↑ tắt 03/11/2026: pastec.net trả 403 cho máy chủ GitHub Actions (chặn truy cập tự động từ datacenter). Không lách.
-    "homura": {"name": "買取ホムラ", "url": "https://kaitori-homura.com", "fn": homura_scope, "scopes": ["box"], "hot": ["box"]},
+    "homura": {"name": "買取ホムラ", "url": "https://kaitori-homura.com", "fn": homura_scope,
+               "scopes": ["box", "onepiece"], "hot": ["box", "onepiece"], "daily": ["onepiece"]},
 }
