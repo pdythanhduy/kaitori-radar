@@ -84,6 +84,10 @@
   // bấm sang trang tiệm / link affiliate / mã giới thiệu (dùng chung cho app và trang tĩnh /p/)
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+    if (a.dataset.osakaAction) {
+      var branch = a.closest("[data-osaka-shop]");
+      if (branch) return window.kpTrack("osaka_" + a.dataset.osakaAction, { shop: branch.dataset.osakaShop });
+    }
     var card = a.closest(".card"), item = card ? (card.querySelector(".c-name") || {}).textContent : (document.querySelector("h1") || {}).textContent;
     if (/sponsored/.test(a.rel)) return window.kpTrack("affiliate_click", { program: a.textContent.replace("→", "").trim(), item: (item || "").trim().slice(0, 100) });
     var shop = a.matches("a.sh") ? (a.querySelector(".sn b") || {}).textContent : (a.closest(".pt") && a.host && a.host !== location.host) ? a.textContent : a.matches(".sbest") ? (a.querySelector("b") || {}).textContent : "";

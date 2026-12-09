@@ -44,6 +44,52 @@ def _yen(n: int) -> str:
     return f"{n:,}円"
 
 
+def _osaka_iphone(phones, branches, updated, e, quote):
+    from .sell import COLORS
+
+    model = "iPhone 18 Pro Max 256GB"
+    item = next((it for it in phones if it["key"] == model), {})
+    prices = item.get("prices", {})
+    branch_ids = {"森森買取": "morimori", "買取1丁目": "ichome", "モバイル一番": "mobile_ichiban"}
+    rows = []
+    for _, name, branch, address, hours, store_url in branches:
+        sid = branch_ids.get(name)
+        if not sid:
+            continue
+        offer = prices.get(sid, {})
+        price, stamp = offer.get("price"), offer.get("ts", "")
+        current = price and stamp and stamp[:10] == (updated or "")[:10]
+        details = ""
+        if current:
+            amount = f'<strong>{_yen(price)}</strong> <small>mức cao nhất niêm yết</small>'
+            details = f'<p class="small">Lấy giá {e(stamp)} JST</p>'
+            color_prices = offer.get("c") or {}
+            colors = [f"{label} {_yen(color_prices[key])}" for key, label in COLORS.items() if color_prices.get(key)]
+            if colors:
+                details += f'<p class="small">Theo màu · {e(" · ".join(colors))}</p>'
+            note = (offer.get("note") or "").strip()
+            if note:
+                details += f'<p class="small">Ghi chú của tiệm · <span lang="ja">{e(note)}</span></p>'
+        else:
+            amount = "Chưa có giá trong ngày từ nguồn này"
+        price_url = offer.get("url")
+        price_link = (f'<a href="{e(price_url)}" data-osaka-action="price" target="_blank" rel="noopener nofollow">Xác nhận giá ↗</a> · '
+                      if price_url else "")
+        maps = "https://www.google.com/maps/search/?api=1&query=" + quote(f"{name} {branch} {address}")
+        rows.append(((price or 0) if current else 0,
+                     f'<div class="store" data-osaka-shop="{e(sid)}"><b lang="ja">{e(name)} {e(branch)}</b>'
+                     f'<p lang="ja">{e(address)}</p><p class="small">{e(hours)}</p><p>{amount}</p>{details}'
+                     f'<p>{price_link}<a href="{e(maps)}" data-osaka-action="map" target="_blank" rel="noopener nofollow">Bản đồ ↗</a>'
+                     f' · <a href="{e(store_url)}" target="_blank" rel="noopener nofollow">Thông tin chi nhánh ↗</a></p></div>'))
+    cards = "".join(markup for _, markup in sorted(rows, key=lambda row: -row[0]))
+    return f'''<section id="osaka-iphone-18-pro-max" aria-labelledby="osaka-iphone-title">
+<h3 id="osaka-iphone-title">Bán {model} ở Osaka</h3>
+<p>So giá máy mới, chưa mở hộp tại các hệ thống có quầy ở Namba và Nipponbashi. Đây là giá niêm yết chung của hệ thống. Xác nhận đúng màu máy, giá tại quầy và yêu cầu đặt lịch trước khi đi.</p>
+<div class="stores">{cards}</div>
+<p><a href="/guide/gia-kai-iphone-18-pro-max/">So thêm màu và dung lượng ở các tiệm trên toàn Nhật →</a></p>
+</section>'''
+
+
 def _table(rows: list, shops: dict, e) -> str:
     trs = []
     for it in rows:
@@ -530,7 +576,8 @@ hoặc mua hàng để bán lại cho tiệm kaitori. <b>Thông tin rà soát ng
         ("Kanagawa / Saitama", "買取当番", "川崎支店", "神奈川県川崎市川崎区砂子2-7-5 サン・ラビル1階", "11:00〜19:00（最終受付18:45）・年中無休", "https://tobansyoji.co.jp/company/"),
         ("Kanagawa / Saitama", "ゲストモバイル", "橋本・町田・八王子・相模原", "", "11:30〜19:00", "https://www.guestmobile.jp/%e5%ba%97%e9%a0%ad%e8%b2%b7%e5%8f%96/"),
         ("Osaka", "森森買取", "大阪なんば店", "大阪府大阪市浪速区難波中1-3-15 シャトー中山 1F", "11:00〜20:00・TEL 06-6964-8839", "https://www.morimori-kaitori.jp/inviting"),
-        ("Osaka", "モバイル一番", "大阪日本橋店", "大阪府大阪市浪速区日本橋4-10-6", "TEL 06-7507-2600", "https://www.mobile-ichiban.com/"),
+        ("Osaka", "買取1丁目", "大阪難波店", "大阪府大阪市浪速区難波中1-13-8 なんばアリーナビル1F", "Kiểm tra giờ và đặt lịch trước", "https://www.1-chome.com/purchaseInStore"),
+        ("Osaka", "モバイル一番", "大阪日本橋店", "大阪府大阪市浪速区日本橋4-10-6", "10:00〜19:00・TEL 06-7507-2600", "https://www.mobile-ichiban.com/kaitori_dyn_Content/HtmlParts/HtmlParts_TenpoNavi.html"),
         ("Nagoya", "買取1丁目", "名古屋店（2026/10/19 OPEN）", "愛知県名古屋市中区栄2-15-12 大橋ビル1F", "10:00〜19:00", "https://www.1-chome.com/"),
         ("Nagoya", "モバイル一番", "名古屋大須店", "愛知県名古屋市中区大須4丁目1-9 菱水ビル1F", "TEL 052-212-7981", "https://www.mobile-ichiban.com/"),
         ("Fukuoka", "森森買取", "福岡店", "", "天神駅 徒歩6分", "https://www.morimori-kaitori.jp/inviting"),
@@ -538,13 +585,18 @@ hoặc mua hàng để bán lại cho tiệm kaitori. <b>Thông tin rà soát ng
     regions = list(dict.fromkeys(r[0] for r in STORES))
     rows_html = []
     for reg in regions:
-        cards_ = []
-        for _, shop, br, addr, info, url in [r for r in STORES if r[0] == reg]:
-            mp = f'<a href="https://www.google.com/maps/search/?api=1&query={_qq(shop + " " + (addr or br))}" target="_blank" rel="noopener nofollow">📍 Bản đồ</a>'
-            cards_.append(f'<div class="store"><b>{e(shop)}</b> <span class="br">{e(br)}</span>'
-                          f'{f"<p>{e(addr)}</p>" if addr else ""}<p class="small">🕘 {e(info)}</p>'
-                          f'<p class="small">{mp} · <a href="{e(url)}" target="_blank" rel="noopener nofollow">Trang tiệm ↗</a></p></div>')
-        rows_html.append(f'<h2 id="{e(reg.split()[0].lower())}">{e(reg)}</h2><div class="stores">{"".join(cards_)}</div>')
+        branches = [r for r in STORES if r[0] == reg]
+        rows_html.append(f'<h2 id="{e(reg.split()[0].lower())}">{e(reg)}</h2>')
+        if reg != "Osaka":
+            cards_ = []
+            for _, shop, br, addr, info, url in branches:
+                mp = f'<a href="https://www.google.com/maps/search/?api=1&query={_qq(shop + " " + (addr or br))}" target="_blank" rel="noopener nofollow">📍 Bản đồ</a>'
+                cards_.append(f'<div class="store"><b>{e(shop)}</b> <span class="br">{e(br)}</span>'
+                              f'{f"<p>{e(addr)}</p>" if addr else ""}<p class="small">🕘 {e(info)}</p>'
+                              f'<p class="small">{mp} · <a href="{e(url)}" target="_blank" rel="noopener nofollow">Trang tiệm ↗</a></p></div>')
+            rows_html.append(f'<div class="stores">{"".join(cards_)}</div>')
+        if reg == "Osaka":
+            rows_html.append(_osaka_iphone(phones, branches, updated, e, _qq))
         if reg == "Osaka":  # tiệm khác ở Osaka (chưa so giá) — theo trang tổng hợp, cần kiểm tra trước khi đi
             OSAKA_MORE = [
                 ("イオシス", "大阪買取センター", "大阪府大阪市浪速区難波中2-5-14", "なんば・恵美須町 徒歩6分・11:00〜19:30"),
@@ -575,6 +627,7 @@ hoặc mua hàng để bán lại cho tiệm kaitori. <b>Thông tin rà soát ng
 Giờ mở cửa và ngày nghỉ có thể thay đổi, nên kiểm tra trang tiệm hoặc gọi trước khi đi.</p>
 <p class="pt-note">💡 Ở xa tiệm? Hầu hết các tiệm có <b>gửi bưu điện (郵送買取)</b>: gửi hàng đi, tiệm chuyển khoản. Trước khi đi hoặc gửi, so giá 9 tiệm ở <a href="/vi/">kaitoriprice.com/vi</a>.</p>
 <nav class="toc"><b>Khu vực:</b> {toc}</nav>
+<p><a href="#osaka-iphone-18-pro-max">Xem giá iPhone 18 Pro Max 256GB tại 3 tiệm có quầy ở Osaka →</a></p>
 {"".join(rows_html)}
 <h2>Ngày lễ (lịch đỏ) và Chủ nhật: tiệm nào ở Tokyo/Kanagawa mở?</h2>
 <p>23/11: nhiều người hỏi trong nhóm "lịch đỏ có tiệm nào mở thu 18 Pro Max không". Theo giờ mở cửa ghi trên trang chính thức (01/11/2026):</p>
@@ -590,7 +643,7 @@ Giờ mở cửa và ngày nghỉ có thể thay đổi, nên kiểm tra trang t
     out = site / "guide" / "tiem-kaitori"
     out.mkdir(parents=True, exist_ok=True)
     pv = page("Danh sách tiệm kaitori ở Tokyo, Osaka, Nagoya: địa chỉ, giờ mở cửa | Kaitori Price",
-              "Địa chỉ, giờ mở cửa, ga gần nhất của 森森買取, 買取ルデヤ, モバイル一番, ケータイゴッド, 買取当番, 買取1丁目… ở Tokyo, Osaka, Nagoya.",
+              "So giá iPhone 18 Pro Max 256GB ở Namba và Nipponbashi, xem nguồn giá và bản đồ. Danh sách tiệm thu mua ở Tokyo, Osaka và Nagoya.",
               "/guide/tiem-kaitori/",
               f'<nav class="bc"><a href="/vi/">Trang chủ</a> › <a href="/guide/vi/">Mẹo & Hướng dẫn</a> › Danh sách tiệm</nav><article class="guide" lang="vi"><h1>📍 Danh sách tiệm kaitori (Tokyo, Osaka, Nagoya)</h1>{body_st}</article>',
               [], updated)
@@ -973,6 +1026,7 @@ Cùng một máy mà các tiệm trả lệch nhau vài nghìn tới hơn chục
 {color_table(models, apple=not slug.startswith(("gia-kai-iphone-17", "gia-kai-iphone-16")))}
 <p class="small">Cột theo màu: giá cao nhất của màu đó ở các tiệm có bảng giá riêng từng màu (đã trừ màu). "—" là chưa có tiệm nào ghi giá riêng cho màu đó.
 Bấm dung lượng để xem giá cả {n_shops} tiệm và biểu đồ giá.</p>
+{'<p><a href="/guide/tiem-kaitori/#osaka-iphone-18-pro-max">Bán bản 256GB tại Osaka: so giá 3 tiệm ở Namba và Nipponbashi →</a></p>' if slug == 'gia-kai-iphone-18-pro-max' else ''}
 <h2>Mẹo bán được giá cao</h2>
 <ul class="tips">
 <li><b>Chọn đúng màu:</b> màu bị trừ ít nhất thường có giá cao nhất; xem <a href="/guide/tru-mau-iphone/">bảng trừ màu từng tiệm</a>.</li>

@@ -86,6 +86,9 @@ def summary(day_from: str, day_to: str, top: int = 6) -> str:
         out.append("🔥 Bấm chip Hay xem: " + ", ".join(f"{k} ({n})" for k, n in by["qpick_click"].most_common(6)))
     if by.get("recent_click") or by.get("recent_show"):
         out.append(f"👀 Dải 'lần trước bạn xem': hiện {sum(by['recent_show'].values())} lần, bấm {sum(by['recent_click'].values())}")
+    if by.get("osaka_price") or by.get("osaka_map"):
+        out.append(f"📍 Osaka iPhone 18 Pro Max 256GB: {sum(by['osaka_price'].values())} lượt mở giá tiệm, "
+                   f"{sum(by['osaka_map'].values())} lượt mở bản đồ")
     if by.get("land_exit"):  # 07/11/2026: điểm bỏ đi của người vào từ link
         ex = by["land_exit"]; n = sum(ex.values())
         nm = {"shop": "bấm sang tiệm", "click": "có bấm/gõ", "scroll": "chỉ cuộn", "none": "không làm gì"}
