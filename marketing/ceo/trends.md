@@ -1,20 +1,20 @@
-# Trend nhanh — 09/12/2026 18:20 JST
+# Trend nhanh — 10/12/2026 12:20 JST
 
-## ⚡ Giá đổi mạnh (so với giá cuối ngày 08/12) — không thêm biến động mới kể từ 12:20
-- iPhone Duo 2TB: 550.000 → **543.000円 (−7.000)**, ルデヤ (02/12: 565.000). Duo 1TB: 465.100 → **461.000 (−4.100)**.
-- PS5 デジタル 30周年 [CFI-2000B30]: 112.500 → **120.000 (+7.500)**, 1丁目.
-- Switch 2022 ネオンブルー HAD-S-KABAH: 43.600 → 41.900 (−1.700, −3,9%), 森森.
-- Box Pokémon: chỉ đổi nhỏ (ホワイトフレア デラックス +700; スペシャルBOX トウホク/フクオカ +200).
-- Lời/lỗ so với giá Apple: không mẫu nào đổi dấu. Duo cả 4 bản vẫn lỗ (−8.800 đến −31.800).
+## ⚡ Giá đổi mạnh (so với giá cuối ngày 09/12)
+- Không có món hot nào đổi ≥2% hay ≥3.000円 trong ngày. iPhone 18 / Duo / 17, Switch 2, PS5 đứng giá.
+- Box 30th CELEBRATION: 18.100 → 18.500 (+400, 1丁目). Xu hướng 2 tuần: tăng đều 16.000 (01/12) → 18.500 (+16%).
+- Box 30th FUTURISTIC: 39.500 (4 tiệm). 25/11: 45.000 → 01/12: 37.000 → hồi lên 39.500.
+- ハドウシーカー box: 6.600 (モバイル一番, 4 tiệm).
+- Lời/lỗ so với giá Apple: không mẫu nào đổi dấu. Duo vẫn lỗ cả 4 bản; Duo 2TB 543.000 (−31.800).
 
 ## 🗣 Đang hỏi nhiều (web)
-- 23 máy đến 18h, 69% quay lại. Vào từ link: iPhone 18 Pro Max 18 lượt (gồm bản 256GB). Quét mã vạch: Switch 2, PS5, máy ảnh Canon.
-- Mục "Hôm nay" vẫn 0 lượt bấm giá; chip 18 Pro Max được bấm 7 lần → hướng thử chip ngày 13/12 (playbook).
+- Sáng 10/12 có 11 máy (7 mới). Vào từ link: iPhone 18 Pro Max 256GB. Bấm tiệm: AirPods Pro 3 → ゲストモバイル (32.500, cao nhất).
+- Mối lo §1–2 vẫn vậy: 18PM và Duo đã thấp hơn giá Apple.
 
 ## 📰 Tin có nguồn
-- Phân tích của DIME (12/2026): giá thu mua iPhone 18 cuối năm có thể chững lại vì giá máy mới tăng làm nhu cầu máy cũ cao hơn; năm ngoái giá vẫn giảm tới giữa tháng 12. Đây là nhận định, không phải số liệu.
-- Pokémon Center Online 30周年: kết quả bốc thăm 17/12 từ 15:00, người trúng đặt mua 17/12–22/12 16:59 (PCO).
+- Counterpoint (qua selectra.jp): iPhone 18 Pro bán 3 tuần đầu ở Nhật ít hơn 17 Pro 27%, do tăng giá. Giải thích vì sao giá kai yếu.
+- Box 30th FUTURISTIC: スニダン 02/12 ghi giá thu mua từ 4万 (10 tháng trước 6万). Báo nước ngoài (SI) nói tỉ lệ ra thẻ hiếm cao nên giá thẻ lẻ giảm. Giá kai 4 tiệm hiện 39.500, khớp hướng đó.
 
 ## 🎯 Góc nội dung
-- "Duo 2TB một tuần mất 22.000円": biểu đồ /p/ Duo 2TB, chỉ ghi giá đã qua.
-- Nhắc lịch 17/12 (kết quả PCO 30周年): người trúng sẽ có hàng sau 22/12, giá kai box 30th có thể bị ảnh hưởng khi hàng về. Chỉ nói "theo dõi", không dự đoán.
+- "Box 30th thường tăng 16% trong 10 ngày, bản FUTURISTIC giảm từ 45k": 2 box cùng tên nhưng đi ngược nhau, kèm biểu đồ /p/.
+- Lịch: kết quả bốc thăm PCO 30周年 ngày 17/12, 楽天ブックス 30th mở 11/12 → nguồn hàng 30th có thể tăng cuối tháng; chỉ nói "theo dõi".
