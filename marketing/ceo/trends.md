@@ -1,20 +1,22 @@
-# Trend nhanh — 10/12/2026 12:20 JST
+# Trend nhanh — 10/12/2026 18:17
 
-## ⚡ Giá đổi mạnh (so với giá cuối ngày 09/12)
-- Không có món hot nào đổi ≥2% hay ≥3.000円 trong ngày. iPhone 18 / Duo / 17, Switch 2, PS5 đứng giá.
-- Box 30th CELEBRATION: 18.100 → 18.500 (+400, 1丁目). Xu hướng 2 tuần: tăng đều 16.000 (01/12) → 18.500 (+16%).
-- Box 30th FUTURISTIC: 39.500 (4 tiệm). 25/11: 45.000 → 01/12: 37.000 → hồi lên 39.500.
-- ハドウシーカー box: 6.600 (モバイル一番, 4 tiệm).
-- Lời/lỗ so với giá Apple: không mẫu nào đổi dấu. Duo vẫn lỗ cả 4 bản; Duo 2TB 543.000 (−31.800).
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua)
+- 30th CELEBRATION BOX: 18.100 → 19.000円 (1丁目, +5,0%); 01/12 là 16.000 → +19% trong 10 ngày
+- 30th CELEBRATION カードセット 9種: 10.800 → 13.500円 (東坂, +25%; ほむら cũng 13.500 → số khớp)
+- FUTURISTIC BOX: 39.500 → 40.000円 (モバイル一番); 25/11 là 45.000
+- OP-13 受け継がれる意志 14.100 → 15.000 (+6,4%); ハドウシーカー 6.800 → 6.500 (−4,4%)
+- iPhone/Duo đứng giá: 18PM 256 232.700 (森森), Duo 256 353.000 (ゲストモバイル), Duo 2TB 542.500 (ルデヤ)
+- Steam Machine 2TB + Controller 290k → 270k (東坂, −6,9%)
+- Bảng lời/lỗ: không mẫu nào đổi dấu hôm nay
 
-## 🗣 Đang hỏi nhiều (web)
-- Sáng 10/12 có 11 máy (7 mới). Vào từ link: iPhone 18 Pro Max 256GB. Bấm tiệm: AirPods Pro 3 → ゲストモバイル (32.500, cao nhất).
-- Mối lo §1–2 vẫn vậy: 18PM và Duo đã thấp hơn giá Apple.
+## 🗣 Đang được hỏi/xem nhiều (web 10/12 tới 18h)
+- iPhone 18 Pro Max 256 vẫn là từ khoá vào chính; trang box 30th là trang /p/ xem nhiều nhất (6)
+- Lượng vào thấp (21 máy, 11 mới); Yahoo 1, chatgpt.com 1
 
-## 📰 Tin có nguồn
-- Counterpoint (qua selectra.jp): iPhone 18 Pro bán 3 tuần đầu ở Nhật ít hơn 17 Pro 27%, do tăng giá. Giải thích vì sao giá kai yếu.
-- Box 30th FUTURISTIC: スニダン 02/12 ghi giá thu mua từ 4万 (giữa tháng 10: 6万). Báo nước ngoài (SI) nói tỉ lệ ra thẻ hiếm cao nên giá thẻ lẻ giảm. Giá kai 4 tiệm hiện 39.500, khớp hướng đó.
+## 📰 Tin
+- B-Stock (Mỹ): giá máy cũ 18 Pro không giảm mà tăng, "hối hận sau mua" (appleworld.today 12/2026) — dữ liệu Mỹ, không phải Nhật
+- DIME: năm ngoái iPhone 16 chạm đáy giá thu ngày 13/12; năm nay dự đoán "có thể ngừng giảm" (dime.jp)
 
 ## 🎯 Góc nội dung
-- "Box 30th thường tăng 16% trong 10 ngày, bản FUTURISTIC giảm từ 45k": 2 box cùng tên nhưng đi ngược nhau, kèm biểu đồ /p/.
-- Lịch: kết quả bốc thăm PCO 30周年 ngày 17/12, 楽天ブックス 30th mở 11/12 → nguồn hàng 30th có thể tăng cuối tháng; chỉ nói "theo dõi".
+- "Box 30th thường tăng 19% trong 10 ngày, bản FUTURISTIC giảm" — đã lên /tin/2026-12-10/
+- Bộ カードセット 9種 +25% trong 1 ngày: nếu giữ được tới mai thì đáng 1 dòng bản tin (chưa đăng, chờ xác nhận ngày 2)
