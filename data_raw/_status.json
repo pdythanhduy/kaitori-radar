@@ -2,127 +2,127 @@
  "mobile_ichiban:2": {
   "ok": true,
   "n": 20,
-  "ts": "2026-12-09 15:43"
+  "ts": "2026-12-10 11:10"
  },
  "morimori:01": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/01 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:12"
+  "ok": true,
+  "n": 173,
+  "ts": "2026-12-10 10:47"
  },
  "morimori:02": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/02 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:13"
+  "ok": true,
+  "n": 1,
+  "ts": "2026-12-10 10:48"
  },
  "morimori:03": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/03 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:14"
+  "ok": true,
+  "n": 710,
+  "ts": "2026-12-10 10:48"
  },
  "morimori:04": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/04 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:14"
+  "ok": true,
+  "n": 423,
+  "ts": "2026-12-10 10:49"
  },
  "morimori:05": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/05 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:15"
+  "ok": true,
+  "n": 601,
+  "ts": "2026-12-10 10:49"
  },
  "morimori:06": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/06 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:16"
+  "ok": true,
+  "n": 347,
+  "ts": "2026-12-10 10:51"
  },
  "morimori:07": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/07 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:16"
+  "ok": true,
+  "n": 135,
+  "ts": "2026-12-10 10:51"
  },
  "morimori:08": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/08 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:17"
+  "ok": true,
+  "n": 356,
+  "ts": "2026-12-10 10:51"
  },
  "morimori:09": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/09 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:18"
+  "ok": true,
+  "n": 37,
+  "ts": "2026-12-10 10:52"
  },
  "morimori:10": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/10 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:18"
+  "ok": true,
+  "n": 0,
+  "ts": "2026-12-10 10:52"
  },
  "morimori:12": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/12 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:19"
+  "ok": true,
+  "n": 0,
+  "ts": "2026-12-10 10:52"
  },
  "morimori:13": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/13 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:20"
+  "ok": true,
+  "n": 2,
+  "ts": "2026-12-10 10:52"
  },
  "morimori:14": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/14 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:20"
+  "ok": true,
+  "n": 169,
+  "ts": "2026-12-10 10:52"
  },
  "morimori:15": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/15 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:21"
+  "ok": true,
+  "n": 109,
+  "ts": "2026-12-10 10:52"
  },
  "morimori:16": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/16 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:22"
+  "ok": true,
+  "n": 34,
+  "ts": "2026-12-10 10:53"
  },
  "morimori:18": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/18 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:22"
+  "ok": true,
+  "n": 5,
+  "ts": "2026-12-10 10:53"
  },
  "morimori:19": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/19 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:23"
+  "ok": true,
+  "n": 134,
+  "ts": "2026-12-10 10:53"
  },
  "morimori:24": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/24 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:24"
+  "ok": true,
+  "n": 7,
+  "ts": "2026-12-10 10:53"
  },
  "morimori:27": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/27 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:24"
+  "ok": true,
+  "n": 0,
+  "ts": "2026-12-10 10:53"
  },
  "morimori:31": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/31 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:25"
+  "ok": true,
+  "n": 2,
+  "ts": "2026-12-10 10:53"
  },
  "morimori:99": {
-  "ok": false,
-  "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/99 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) at ",
-  "ts": "2026-12-09 15:26"
+  "ok": true,
+  "n": 307,
+  "ts": "2026-12-10 10:53"
  },
  "mobile_ichiban:1": {
   "ok": true,
   "n": 11,
-  "ts": "2026-12-10 10:41"
+  "ts": "2026-12-10 11:10"
  },
  "mobile_ichiban:3": {
   "ok": true,
   "n": 20,
-  "ts": "2026-12-10 10:41"
+  "ts": "2026-12-10 11:10"
  },
  "homura:box": {
   "ok": true,
   "n": 84,
-  "ts": "2026-12-10 10:41"
+  "ts": "2026-12-10 11:12"
  },
  "morimori:0301": {
   "ok": true,
@@ -151,8 +151,8 @@
  },
  "rudeya:full": {
   "ok": true,
-  "n": 3443,
-  "ts": "2026-12-09 15:26"
+  "n": 3453,
+  "ts": "2026-12-10 10:54"
  },
  "rudeya:hot": {
   "ok": true,
@@ -162,22 +162,22 @@
  "panda:full": {
   "ok": true,
   "n": 982,
-  "ts": "2026-12-09 15:33"
+  "ts": "2026-12-10 11:00"
  },
  "guestmobile:full": {
   "ok": true,
   "n": 1512,
-  "ts": "2026-12-09 15:39"
+  "ts": "2026-12-10 11:06"
  },
  "toban:full": {
   "ok": true,
-  "n": 1191,
-  "ts": "2026-12-09 15:40"
+  "n": 1207,
+  "ts": "2026-12-10 11:07"
  },
  "keitaigod:full": {
   "ok": true,
   "n": 2570,
-  "ts": "2026-12-09 15:40"
+  "ts": "2026-12-10 11:08"
  },
  "panda:hot": {
   "ok": true,
@@ -206,8 +206,8 @@
  },
  "ichome:full": {
   "ok": true,
-  "n": 1833,
-  "ts": "2026-12-09 15:43"
+  "n": 1834,
+  "ts": "2026-12-10 11:10"
  },
  "mobasute:hot": {
   "ok": false,
