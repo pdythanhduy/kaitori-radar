@@ -13,7 +13,7 @@
 
 ## 📰 Tin có nguồn
 - Counterpoint (qua selectra.jp): iPhone 18 Pro bán 3 tuần đầu ở Nhật ít hơn 17 Pro 27%, do tăng giá. Giải thích vì sao giá kai yếu.
-- Box 30th FUTURISTIC: スニダン 02/12 ghi giá thu mua từ 4万 (10 tháng trước 6万). Báo nước ngoài (SI) nói tỉ lệ ra thẻ hiếm cao nên giá thẻ lẻ giảm. Giá kai 4 tiệm hiện 39.500, khớp hướng đó.
+- Box 30th FUTURISTIC: スニダン 02/12 ghi giá thu mua từ 4万 (giữa tháng 10: 6万). Báo nước ngoài (SI) nói tỉ lệ ra thẻ hiếm cao nên giá thẻ lẻ giảm. Giá kai 4 tiệm hiện 39.500, khớp hướng đó.
 
 ## 🎯 Góc nội dung
 - "Box 30th thường tăng 16% trong 10 ngày, bản FUTURISTIC giảm từ 45k": 2 box cùng tên nhưng đi ngược nhau, kèm biểu đồ /p/.
