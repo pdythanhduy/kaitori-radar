@@ -429,3 +429,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Đã làm:** **giữ nguyên** web (playbook: giữ ổn định các trang thuộc đợt đo 08–21/12; tín hiệu yếu thì đo tiếp, không sửa cho đủ chỉ tiêu). Hôm qua đã sửa lỗi gõ "iphoned18" và thêm trang PS5.
 - **Xem lại:** 13/12 "Hôm nay" (nếu bấm giá vẫn 0 → đề xuất đổi thành chip như Hay xem), daily_open, trang giày; 14/12 "Bán ở đâu hôm nay" + 4 trang JP + PS5.
 - **Chờ user:** (1) đồng ý gắn mã giới thiệu 森森 75798 rõ hơn ở nút sang 森森 (森森 là tiệm được bấm nhiều nhất); (2) xác minh X thủ công; (3) Search Console; (4) A8 / もしも số tiền thật; (5) Yahoo Client ID / 楽天 App ID.
+
+### 10/12/2026 (web; FB bình luận dừng; X đọc lại được từ sáng 10/12)
+- **Hôm qua (09/12):** Cloudflare **82 lượt truy cập / 154 lượt xem** (08/12: 59/125; TB 7 ngày 02–08/12: 57 lượt). Nguồn: Yahoo検索 **2** (08/12: 4; TB 7 ngày 2,4), Google 0 (TB 0), **không rõ nguồn 80**. Path: / 62, **/vi/ 56**, /c/camera/ 3, /c/card/ 3. Máy tính 52 / điện thoại 30.
+  - events_report: **29 máy**, **mới 9** (08/12: 24; TB 7 ngày 25,6), quay lại 20 = 68%. Vào từ link 53 (18PM 30 gồm 256GB, 17PM 3). Quét mã vạch ra giá 12 (Switch 2, PS5, Canon). **Bấm sang tiệm 1** (08/12: 4). Chip Hay xem 13. Mục "Hôm nay": hiện 27, bấm giá 0 (ngày thứ 3).
+- **Nhận định:** lượt truy cập tăng nhưng máy mới giảm mạnh (9 so với TB 25,6). Phần tăng nằm ở máy tính không rõ nguồn và khách quen. Đã kiểm tra bộ đếm trên web thật (playwright 10/12): sự kiện vẫn gửi bình thường, không lỗi JS → không phải do bản sửa app.js v=101; buổi sáng 09/12 (trước bản sửa) cũng mới chỉ có 3 máy mới. Lượt kiểm tra này tạo thêm 1 máy mới giả trong số 10/12.
+- **Trend:** không tin mới (radar 10/12). Lịch bốc thăm: thêm プレバン OP-18 đợt 2 (hạn 10/12 23:00, trang chính thức), ジョーシン 30th (hạn 10/12 20:00), 楽天ブックス 30th/ハドウシーカー (11–14/12), しまむら 30周年 (tới 13/12). Duo 2TB 543k (02/12: 565k).
+- **Đã làm:** giữ nguyên web (đợt đo 08–21/12). Hôm qua: sửa tìm mã máy trong tên dòng tiệm (bee-s-kb6pa, v=101); deal_scan bỏ qua dung lượng khi lọc màu → PS5 30周年 デジタル lên bản tin. User thêm 09/12 tối: so giá Osaka cho 18PM 256 và box trên /guide/tiem-kaitori/ (xem lại 17/12).
+- **Xem lại:** 13/12 mục "Hôm nay" → chip; 14/12 "Bán ở đâu hôm nay" + 4 trang JP + PS5; 17/12 phần Osaka trên /guide/tiem-kaitori/.
+- **Chờ user:** (1) OK đọc quy định giới thiệu 森森 trước khi gắn mã 75798; (2) Search Console; (3) A8 / もしも số tiền thật; (4) Yahoo Client ID / 楽天 App ID.
