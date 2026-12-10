@@ -63,3 +63,9 @@
 - Gần hoà vốn: ATH-TWX9MK2 −539, PS5 Slim CFI-2200B01 −880, Switch 2 Zelda 40周年 −900, XF16-55 −1.000.
 - WebSearch "定価以上 買取 12月": không có món cụ thể có nguồn 48h.
 - Bài học: nhóm PS5 bản giới hạn (30周年) có lúc giá bán lẻ thấp hơn giá kai, nhưng chênh chỉ nằm ở 1 tiệm; nên hỏi 1丁目 trước khi mua.
+
+### 10/12
+- Kiểm 124 món, **0 món**. Gần hoà vốn: PS5 Slim CFI-2200B01 +301 (価格.com 53.999 → kai 54.300, quá ít để tính), ATH-TWX9MK2 −539, Switch 2 Zelda 40周年 −900, WF-1000XM6 −972, Switch 2 国内専用 −1.296.
+- PS5 30周年 デジタル (deal hôm qua +11.532) đã biến mất: người bán 108.468円 không còn, 価格.com giờ thấp nhất 403.312円. Trang K0001654607 là **「特別セット」**, có thể là bộ khác với món tiệm kai thu → deal hôm qua có thể là 1 tin rao lẻ hoặc khác bộ. Giá kai hôm nay 120.000 ở 3 tiệm (1丁目, 森森, パンダ).
+- WebSearch "定価以上 買取": không có món cụ thể có nguồn 48h.
+- Bài học: với bản giới hạn (30周年…), trang 価格.com có thể gộp "特別セット" và giá dao động rất mạnh → chênh lớn chỉ kéo dài 1 ngày; trên bản tin cần nhắc "kiểm tra đúng bộ trước khi mua".
