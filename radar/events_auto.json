@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10 17:12",
+ "updated": "2026-12-10 17:41",
  "sources": {
-  "pokemon_center": "lỗi: 403 Client Error: Forbidden for url: https://wr.pokemoncenter-online.com/?c=pol&",
+  "pokemon_center": "ok",
   "one_piece": "ok"
  },
  "events": [
