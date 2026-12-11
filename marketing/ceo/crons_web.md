@@ -51,3 +51,8 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 ## CEO Kaizen — mục tiêu 1.000 người/ngày
 - Giữ lịch 08:47 JST và dùng prompt `[CEO hằng ngày` trong `crons.json` khi gia hạn. Lượt đang chạy đọc `playbook.md` mới nhất trước khi chọn việc để áp dụng ngay mục Kaizen.
 - Facebook và hai lịch đọc X đã dừng vẫn tắt khi khôi phục. Lịch Kaizen dùng dữ liệu website, học từ nguồn chính thức và triển khai một cải tiến có số đo mỗi ngày khi có đủ căn cứ.
+
+## Gia hạn 12/12/2026 07:41
+- Xoá + tạo lại 10 lịch (prompt nguyên văn lượt chạy gần nhất; CEO dùng prompt "Kaizen tới 1.000" trong crons.json theo commit e58f7d6a của user): Chuyển mạng 1円 9b971079 (13 9 T2,T5) · CEO d845495b (47 8) · săn trend 41b72e32 (47 11,17) · kiểm tra web mỗi giờ 160bece7 (52 9-22) · lịch săn hàng 抽選 2f3e44fd (13 8) · radar thị trường 9686ef36 (23 8) · radar HK fa55cc60 (33 13, không Telegram) · săn món có lời afce0004 (27 10, không --send) · giày bán lại ca400cd3 (43 10) · nghiên cứu đồ cũ Linx 5d908578 (17 11 T2,T5, nội bộ).
+- KHÔNG tạo lại: FB (Thảo Diệp/Thành Duy), 2 lịch X (X Osaka, PS5 Pro X), stock_watch (dừng 06/12).
+- Lượt gia hạn kế: 5564d76d → 18/12 7:41.
