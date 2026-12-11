@@ -69,3 +69,9 @@
 - PS5 30周年 デジタル (deal hôm qua +11.532) đã biến mất: người bán 108.468円 không còn, 価格.com giờ thấp nhất 403.312円. Trang K0001654607 là **「特別セット」**, có thể là bộ khác với món tiệm kai thu → deal hôm qua có thể là 1 tin rao lẻ hoặc khác bộ. Giá kai hôm nay 120.000 ở 3 tiệm (1丁目, 森森, パンダ).
 - WebSearch "定価以上 買取": không có món cụ thể có nguồn 48h.
 - Bài học: với bản giới hạn (30周年…), trang 価格.com có thể gộp "特別セット" và giá dao động rất mạnh → chênh lớn chỉ kéo dài 1 ngày; trên bản tin cần nhắc "kiểm tra đúng bộ trước khi mua".
+
+### 11/12
+- Kiểm 125 món, **0 món**. Gần hoà vốn: PS5 Slim CFI-2200B01 +500 (価格.com 54.000 → kai 54.500, quá ít sau phí đi lại), ATH-TWX9MK2 −539, WF-1000XM6 −998, PS5 デジタル ダブルパック CFIJ-10032 −1.000, Switch 2 Zelda 40周年 −1.000, Switch 2 国内専用 −1.100.
+- Bộ lọc vẫn chặn đúng: DualSense Edge 30周年 không bị ghép với máy PS5; RF70-200 / Z6III bị bỏ vì tiệm rẻ nhất là hàng outlet.
+- WebSearch "定価以上 買取 12月": không có món cụ thể có nguồn 48h.
+- Bài học: 3 ngày liền nhóm PS5/Switch 2 nằm sát hoà vốn (±1.000円) → giá bán lẻ và giá kai đã cân bằng; deal thật chỉ xuất hiện ở bản giới hạn hoặc tin rao lẻ, nên chỉ cần quét 1 lần/ngày như hiện tại.
