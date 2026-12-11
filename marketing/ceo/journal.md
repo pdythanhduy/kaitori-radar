@@ -438,3 +438,15 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Đã làm:** giữ nguyên web (đợt đo 08–21/12). Hôm qua: sửa tìm mã máy trong tên dòng tiệm (bee-s-kb6pa, v=101); deal_scan bỏ qua dung lượng khi lọc màu → PS5 30周年 デジタル lên bản tin. User thêm 09/12 tối: so giá Osaka cho 18PM 256 và box trên /guide/tiem-kaitori/ (xem lại 17/12).
 - **Xem lại:** 13/12 mục "Hôm nay" → chip; 14/12 "Bán ở đâu hôm nay" + 4 trang JP + PS5; 17/12 phần Osaka trên /guide/tiem-kaitori/.
 - **Chờ user:** (1) OK đọc quy định giới thiệu 森森 trước khi gắn mã 75798; (2) Search Console; (3) A8 / もしも số tiền thật; (4) Yahoo Client ID / 楽天 App ID.
+
+### 11/12/2026 (web; FB bình luận dừng; X đọc được)
+- **Hôm qua (10/12):** Cloudflare **46 lượt truy cập / 74 lượt xem** (09/12: 82/154; TB 7 ngày 03–09/12: 70,7 lượt). Path: /vi/ 31, / 23, /p/30th-celebration-box 6, /guide/pokeca-box-kaitori/ 5. Điện thoại 37 / máy tính 9; JP 44, VN 2.
+  - **Máy mới (bộ đếm hành vi): 16** (09/12: 9; TB 03–09/12: 24,0).
+  - **Yahoo: 2** (09/12: 2; TB 7 ngày 5,3 — ngày 03/12 có 20). **Google: 0** (TB 0).
+  - Không rõ nguồn: 43 (09/12: 80). ChatGPT 1.
+  - events_report: 30 máy, quay lại 14 (46%). Vào từ link 29 (18PM 18, "30" 3). Bấm sang tiệm 2 (AirPods Pro 3 → ゲストモバイル, ZV-E10M2 → 1丁目). Rời trang: có bấm/gõ 46%, không làm gì 15% (09/12: 34%). Bảng lời/lỗ mở 3. Mục "Hôm nay": hiện 7, bấm giá 0 (ngày thứ 4). Không có tìm hụt.
+- **Nhận định:** máy tính không rõ nguồn biến mất (52 → 9) nên lượt vào giảm, nhưng khách điện thoại và máy mới tăng lại. Ngày 09/12 nhiều khả năng bị máy tính lặp/quét thổi lên. Trang box 30th là trang sản phẩm được xem nhiều nhất.
+- **Trend:** box 30th thường 16.000 (01/12) → 19.000 (1丁目, +19%); カードセット9種 10.800 → 13.500 (+25%, chờ xác nhận ngày 2); FUTURISTIC 40.000 (25/11: 45.000). iPhone/Duo đứng giá. Lịch bốc thăm: thêm イトーヨーカドー 30周年 店頭 (11–13/12, nguồn tổng hợp). PS5 Pro chỉ ノジマ tới 13/12. Không có tin HK/TQ mới.
+- **Đã làm:** theo ưu tiên playbook 10/12 — trang JP /guide/pokeca-box-kaitori/ thêm khối 「注目BOXの最高買取価格」 ở đầu bài: 30th CELEBRATION BOX và 151, giá cao nhất + tiệm + số tiệm, link /p/, điều kiện シュリンク trích từ ghi chú tiệm (ホムラ: シュリンク無し 17.000円). Lên 11/12, **đối chiếu 25/12** (14 ngày): lượt xem trang + lượt từ Yahoo theo URL. Hôm qua: dòng bản tin box 30th vs FUTURISTIC (đo lượt xem 2 trang /p/ tới 13/12, mốc 6).
+- **Xem lại:** 13/12 "Hôm nay" → chip; 14/12 "Bán ở đâu hôm nay" + trang JP + PS5; 17/12 Osaka trên /guide/tiem-kaitori/; 25/12 khối 注目BOX.
+- **Chờ user:** (1) OK đọc quy định giới thiệu 森森 trước khi gắn mã 75798; (2) OK gắn link /p/ trong dòng tin thị trường của bản tin; (3) Search Console; (4) A8 / もしも số tiền thật.
