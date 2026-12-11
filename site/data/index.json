@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11 21:44",
+ "updated": "2026-12-11 22:11",
  "shops": {
   "morimori": {
    "name": "森森買取",
@@ -50,18 +50,18 @@
  "cats": {
   "phone": {
    "label": "スマホ",
-   "count": 1252,
-   "multi": 475
+   "count": 1253,
+   "multi": 476
   },
   "tablet": {
    "label": "タブレット",
-   "count": 713,
+   "count": 712,
    "multi": 251
   },
   "game": {
    "label": "ゲーム機",
-   "count": 628,
-   "multi": 289
+   "count": 627,
+   "multi": 287
   },
   "card": {
    "label": "トレカ",
@@ -70,41 +70,41 @@
   },
   "pc": {
    "label": "パソコン",
-   "count": 396,
-   "multi": 13
+   "count": 363,
+   "multi": 9
   },
   "camera": {
    "label": "カメラ",
-   "count": 1332,
-   "multi": 576
+   "count": 1339,
+   "multi": 582
   },
   "audio": {
    "label": "オーディオ",
-   "count": 402,
-   "multi": 166
+   "count": 397,
+   "multi": 167
   },
   "appliance": {
    "label": "家電・美容",
    "count": 1764,
-   "multi": 115
+   "multi": 112
   },
   "watch": {
    "label": "腕時計",
    "count": 255,
-   "multi": 62
+   "multi": 61
   },
   "hobby": {
    "label": "ホビー・フィギュア",
-   "count": 136,
-   "multi": 4
+   "count": 137,
+   "multi": 10
   },
   "other": {
    "label": "その他",
-   "count": 1040,
-   "multi": 3
+   "count": 1045,
+   "multi": 7
   }
  },
- "total": 8964,
+ "total": 8938,
  "status": {
   "mobile_ichiban:2": {
    "ok": true,
@@ -219,42 +219,42 @@
   "mobile_ichiban:1": {
    "ok": true,
    "n": 11,
-   "ts": "2026-12-11 21:43"
+   "ts": "2026-12-11 22:11"
   },
   "mobile_ichiban:3": {
    "ok": true,
    "n": 20,
-   "ts": "2026-12-11 21:43"
+   "ts": "2026-12-11 22:11"
   },
   "homura:box": {
    "ok": true,
    "n": 92,
-   "ts": "2026-12-11 21:44"
+   "ts": "2026-12-11 22:11"
   },
   "morimori:0301": {
-   "ok": false,
-   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/0301 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) a",
-   "ts": "2026-12-11 21:37"
+   "ok": true,
+   "n": 211,
+   "ts": "2026-12-11 22:07"
   },
   "morimori:0101": {
-   "ok": false,
-   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/0101 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) a",
-   "ts": "2026-12-11 21:38"
+   "ok": true,
+   "n": 123,
+   "ts": "2026-12-11 22:07"
   },
   "morimori:0104": {
-   "ok": false,
-   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/0104 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443) a",
-   "ts": "2026-12-11 21:39"
+   "ok": true,
+   "n": 74,
+   "ts": "2026-12-11 22:08"
   },
   "morimori:2401010": {
-   "ok": false,
-   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/2401010 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443",
-   "ts": "2026-12-11 21:39"
+   "ok": true,
+   "n": 7,
+   "ts": "2026-12-11 22:08"
   },
   "morimori:2401001": {
-   "ok": false,
-   "err": "HTTPSConnectionPool(host='www.morimori-kaitori.jp', port=443): Max retries exceeded with url: /category/2401001 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.morimori-kaitori.jp', port=443",
-   "ts": "2026-12-11 21:40"
+   "ok": true,
+   "n": 27,
+   "ts": "2026-12-11 22:08"
   },
   "rudeya:full": {
    "ok": true,
@@ -264,7 +264,7 @@
   "rudeya:hot": {
    "ok": true,
    "n": 300,
-   "ts": "2026-12-11 21:41"
+   "ts": "2026-12-11 22:08"
   },
   "panda:full": {
    "ok": true,
@@ -289,27 +289,27 @@
   "panda:hot": {
    "ok": true,
    "n": 338,
-   "ts": "2026-12-11 21:41"
+   "ts": "2026-12-11 22:08"
   },
   "guestmobile:hot": {
    "ok": true,
    "n": 143,
-   "ts": "2026-12-11 21:42"
+   "ts": "2026-12-11 22:10"
   },
   "toban:hot": {
    "ok": true,
    "n": 1213,
-   "ts": "2026-12-11 21:42"
+   "ts": "2026-12-11 22:10"
   },
   "keitaigod:hot": {
    "ok": true,
    "n": 296,
-   "ts": "2026-12-11 21:43"
+   "ts": "2026-12-11 22:11"
   },
   "ichome:hot": {
    "ok": true,
    "n": 408,
-   "ts": "2026-12-11 21:44"
+   "ts": "2026-12-11 22:11"
   },
   "ichome:full": {
    "ok": true,
