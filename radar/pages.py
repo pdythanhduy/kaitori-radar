@@ -420,10 +420,16 @@ def cat_page(cat: str, its: list, n_all: int, updated: str, rk_html: str = "") -
     for g, lst in groups.items():
         lis = "".join(f'<li><a href="/p/{i["_slug"]}/">{e(i["name"])}</a><b>{yen(i["best"])}</b><small>{i["n_shops"]}店</small></li>' for i in lst)
         secs.append(f"<section><h2>{e(g)}</h2><ul class=\"rel\">{lis}</ul></section>")
+    card_links = ""
+    if cat == "card" and any(i["key"].startswith("box:") and i["n_shops"] >= 3 for i in its):
+        card_links = ('<nav class="toc" aria-label="ポケモンカードのガイド">'
+                      '<a href="/guide/pokeca-box-kaitori/">ポケカBOXの買取価格・シュリンク条件</a>'
+                      '<a href="/guide/pokemon-lottery/">ポケカの抽選・販売カレンダー</a></nav>')
     body = f"""<nav class="bc"><a href="/">トップ</a> › {e(label)}</nav>
 <h1>{e(label)}の買取価格比較</h1>
 <p class="lead">{e(label)}（新品・未開封）{n_all:,}商品のうち、複数店で比較できる{len(its):,}商品の最高買取価格です。絞り込み・並び替えは<a href="/?c={cat}">比較ツール</a>で。</p>
 <p class="upd">最終更新：{e(updated)} JST</p>
+{card_links}
 {f'<h2>{e(label)}の買取価格ランキング</h2>{rk_html}<p class="cta"><a href="/ranking/">全カテゴリのランキング →</a></p><h2>全商品一覧</h2>' if rk_html else ''}
 {''.join(secs)}"""
     ld = [crumbs([("トップ", "/"), (label, f"/c/{cat}/")])]

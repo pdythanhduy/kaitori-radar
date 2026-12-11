@@ -1554,6 +1554,8 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
         jp_events.append(f'<li id="{ev_id(event)}" style="scroll-margin-top:70px"><b>{e(title)}</b><br>'
                          f'<small>{e(period)} JST</small>{source}</li>')
     jp_body = '<ul class="tips">' + ''.join(jp_events) + '</ul>' if jp_events else '<p>現在掲載中の抽選・販売予定はありません。</p>'
+    if boxes:
+        jp_body += '<p><a href="/guide/pokeca-box-kaitori/">ポケカBOXの買取価格とシュリンクの条件を比較する →</a></p>'
     write("/guide/pokemon-lottery/", "ポケカ抽選・販売カレンダー｜買取プライス",
           "ポケモンカードの抽選応募期限、発売予定、情報元を掲載。",
           "ポケカ抽選・販売カレンダー", jp_body)
