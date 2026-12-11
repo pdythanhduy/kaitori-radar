@@ -450,3 +450,8 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Đã làm:** theo ưu tiên playbook 10/12 — trang JP /guide/pokeca-box-kaitori/ thêm khối 「注目BOXの最高買取価格」 ở đầu bài: 30th CELEBRATION BOX và 151, giá cao nhất + tiệm + số tiệm, link /p/, điều kiện シュリンク trích từ ghi chú tiệm (ホムラ: シュリンク無し 17.000円). Lên 11/12, **đối chiếu 25/12** (14 ngày): lượt xem trang + lượt từ Yahoo theo URL. Hôm qua: dòng bản tin box 30th vs FUTURISTIC (đo lượt xem 2 trang /p/ tới 13/12, mốc 6).
 - **Xem lại:** 13/12 "Hôm nay" → chip; 14/12 "Bán ở đâu hôm nay" + trang JP + PS5; 17/12 Osaka trên /guide/tiem-kaitori/; 25/12 khối 注目BOX.
 - **Chờ user:** (1) OK đọc quy định giới thiệu 森森 trước khi gắn mã 75798; (2) OK gắn link /p/ trong dòng tin thị trường của bản tin; (3) Search Console; (4) A8 / もしも số tiền thật.
+
+### 11/12 18:30 — Google Search Console (đọc bằng Chrome, user OK)
+- Lập chỉ mục: 50 trang được index; 2.180 chưa (1.996 "đã phát hiện – chưa index", 135 "đã thu thập – chưa index", 22 canonical, 18 redirect, 6 lỗi 404).
+- Hiệu suất 28 ngày (12/11–09/12): 6 lượt bấm, 36 lượt hiển thị, vị trí TB 35,4. Truy vấn: iphone11promax買取 (3 lượt hiển thị, vị trí 57,7), オーパ 買取相場, 買取 プレミア…
+- Kết luận: kỹ thuật ổn, Google chưa tin web (mới, ít backlink) → chỉ index 50 trang. Đề xuất: Yêu cầu lập chỉ mục 5 trang chủ lực (chờ user OK); đo số trang index + lượt hiển thị sau 14 ngày (25/12).
