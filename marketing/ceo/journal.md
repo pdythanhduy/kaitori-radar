@@ -455,3 +455,8 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Lập chỉ mục: 50 trang được index; 2.180 chưa (1.996 "đã phát hiện – chưa index", 135 "đã thu thập – chưa index", 22 canonical, 18 redirect, 6 lỗi 404).
 - Hiệu suất 28 ngày (12/11–09/12): 6 lượt bấm, 36 lượt hiển thị, vị trí TB 35,4. Truy vấn: iphone11promax買取 (3 lượt hiển thị, vị trí 57,7), オーパ 買取相場, 買取 プレミア…
 - Kết luận: kỹ thuật ổn, Google chưa tin web (mới, ít backlink) → chỉ index 50 trang. Đề xuất: Yêu cầu lập chỉ mục 5 trang chủ lực (chờ user OK); đo số trang index + lượt hiển thị sau 14 ngày (25/12).
+
+### 12/12 — Search Console: yêu cầu index + gửi lại sitemap (user: "view thấp nên làm gì đi")
+- Kiểm tra URL: trang chủ JA đã index; /vi/, /guide/gia-kai-iphone-18-pro-max/, /p/30th-celebration-box-299b30/ = "Google không xác định được URL"; /guide/pokeca-box-kaitori/ = "đã thu thập – chưa index". → Đã bấm Yêu cầu lập chỉ mục 4 trang.
+- Sitemap: Google đọc lần cuối 18/11 (2.145 URL, trước khi lọc noindex) → đã gửi lại /sitemap.xml 12/12 (hiện 590 URL, lastmod 11/12).
+- Đo lại 19/12 và 25/12: số trang index (mốc 50), lượt hiển thị 28 ngày (mốc 36), 4 trang trên đã index chưa.
