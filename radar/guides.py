@@ -220,9 +220,26 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
 
     # ---------------------------------------------------------------- 2. ポケカBOX
     if boxes:
+        # 11/12 (playbook 10/12): 30th CELEBRATION và 151 lên đầu bài (Yahoo vào trang này); ghi điều kiện màng co khi tiệm có ghi
+        feat = []
+        for k in ("box:30thcelebration", "box:sv2a"):
+            it = next((i for i in items.get("card", []) if i["key"] == k and i.get("prices")), None)
+            if not it:
+                continue
+            ps = sorted(it["prices"].items(), key=lambda kv: -kv[1]["price"])
+            s1, p1 = ps[0]
+            name = e(it["name"])
+            link = f'<a href="/p/{it["_slug"]}/">{name}</a>' if it.get("_slug") else name
+            shr = [(e(shops.get(s, {}).get("name", s)), e(" ".join(p["note"].split()).split("。")[0][:30]))
+                   for s, p in ps if "シュリンク" in (p.get("note") or "")]
+            shr = [f"{a}「{b}」" for a, b in shr]
+            feat.append(f"<li><b>{link}</b>：最高 <b>{_yen(p1['price'])}</b>（{e(shops.get(s1, {}).get('name', s1))}・{len(ps)}店比較）"
+                        + (f"<br><small>シュリンク条件：{' / '.join(shr[:3])}</small>" if shr else "") + "</li>")
+        feat_html = (f'<h2>注目BOXの最高買取価格（{e(updated)}時点）</h2><ul class="tips">{"".join(feat)}</ul>' if feat else "")
         body = f"""
 <p>ポケモンカードの未開封BOXは、<b>同じBOXでも買取店によって買取価格が異なります</b>。
 下の表は、複数の大手買取店が買取している人気BOXを、毎時自動で比較したものです（3店舗以上で価格がある商品）。</p>
+{feat_html}
 <h2>ポケカ・トレカBOX 買取価格比較表（未開封・シュリンク付き）</h2>
 {_table(boxes, shops, e)}
 <h2>BOXを高く売るためのポイント</h2>
