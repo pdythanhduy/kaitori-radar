@@ -1,22 +1,21 @@
-# Trend nhanh — 10/12/2026 18:17
+# Trend nhanh — 11/12/2026 12:20
 
 ## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua)
-- 30th CELEBRATION BOX: 18.100 → 19.000円 (1丁目, +5,0%); 01/12 là 16.000 → +19% trong 10 ngày
-- 30th CELEBRATION カードセット 9種: 10.800 → 13.500円 (東坂, +25%; ほむら cũng 13.500 → số khớp)
-- FUTURISTIC BOX: 39.500 → 40.000円 (モバイル一番); 25/11 là 45.000
-- OP-13 受け継がれる意志 14.100 → 15.000 (+6,4%); ハドウシーカー 6.800 → 6.500 (−4,4%)
-- iPhone/Duo đứng giá: 18PM 256 232.700 (森森), Duo 256 353.000 (ゲストモバイル), Duo 2TB 542.500 (ルデヤ)
-- Steam Machine 2TB + Controller 290k → 270k (東坂, −6,9%)
-- Bảng lời/lỗ: không mẫu nào đổi dấu hôm nay
+- Box 151【SV2A】: 40.500 → 41.800円 (森森, +3,2%)
+- Box nhỏ đồng loạt +4–5% ở 東坂: インフェルノX 13.500 → 14.200, ニンジャスピナー 6.300 → 6.600, アビスアイ 6.900 → 7.200, メガブレイブ 7.400 → 7.700
+- Box 30th thường giữ 19.000 (1丁目); カードセット9種 về 13.500 (東坂), các tiệm khác 10.800–12.300 → đợt +25% hôm qua chỉ ở 1–2 tiệm
+- FUTURISTIC 40.000 (モバイル一番), không đổi
+- iPhone/Duo, Switch 2, PS5: không món nào đổi ≥2%. Bảng lời/lỗ: không mẫu nào đổi dấu
+- Bỏ: Galaxy Z Fold8 256GB "+58.000" là lỗi ghép (gộp với Ultra 512GB) → đã sửa bộ ghép, giá đúng ~195–202k (khớp PRICE BASE 28/10: 200.000)
 
-## 🗣 Đang được hỏi/xem nhiều (web 10/12 tới 18h)
-- iPhone 18 Pro Max 256 vẫn là từ khoá vào chính; trang box 30th là trang /p/ xem nhiều nhất (6)
-- Lượng vào thấp (21 máy, 11 mới); Yahoo 1, chatgpt.com 1
+## 🗣 Đang được hỏi/xem nhiều (web)
+- Từ khoá vào: "30" (box 30th) 3 lượt sáng nay, iPhone 18 Pro Max vẫn số 1
+- Trang /p/ box 30th xem nhiều nhất hôm qua (6); trang so giá box đã có khối 注目BOX + link từ kết quả tìm
 
 ## 📰 Tin
-- B-Stock (Mỹ): giá máy cũ 18 Pro không giảm mà tăng, "hối hận sau mua" (appleworld.today 12/2026) — dữ liệu Mỹ, không phải Nhật
-- DIME: năm ngoái iPhone 16 chạm đáy giá thu ngày 13/12; năm nay dự đoán "có thể ngừng giảm" (dime.jp)
+- Không có tin tái bán ポケカ tuần này có nguồn (altema chỉ có bài tổng hợp cũ)
+- PRICE BASE (28/10): Fold8 256GB 200.000 / 512GB 210.000 / 1TB 237.000; Ultra là mẫu riêng
 
 ## 🎯 Góc nội dung
-- "Box 30th thường tăng 19% trong 10 ngày, bản FUTURISTIC giảm" — đã lên /tin/2026-12-10/
-- Bộ カードセット 9種 +25% trong 1 ngày: nếu giữ được tới mai thì đáng 1 dòng bản tin (chưa đăng, chờ xác nhận ngày 2)
+- "Box 151 lại lên 41.800円" — box cũ tăng đều khi box 30th hút người bán
+- Tránh nói "カードセット9種 +25%": chỉ 1 tiệm, các tiệm khác thấp hơn 1.200–2.700円
