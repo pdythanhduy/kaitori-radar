@@ -60,7 +60,8 @@ _MODEL_BAD = {"SIM", "USB", "LTE", "BOX", "HDMI", "OLED", "SSD", "HDD", "RAM", "
 
 
 _TOKEN = re.compile(r"[A-Z0-9][A-Z0-9.\-/]*[A-Z0-9]")
-_NOT_MODEL = re.compile(r"^(\d+(GB|TB|MB|MM|W|V|HZ|K|P|CM|INCH|インチ)?|F\d[\d.\-]*|M\d|[A-Z]\d|20\d\d|\d+\.\d+)$")
+# 11/12: FOLD8/FLIP7 là tên đời máy, không phải số model (森森 không ghi SM-… → Fold8 thường lẫn với Fold8 Ultra)
+_NOT_MODEL = re.compile(r"^(\d+(GB|TB|MB|MM|W|V|HZ|K|P|CM|INCH|インチ)?|F\d[\d.\-]*|M\d|[A-Z]\d|20\d\d|\d+\.\d+|FOLD\d+|FLIP\d+)$")
 
 
 def model_code(name: str) -> str | None:
@@ -118,6 +119,19 @@ def card_set(name: str):
     return code, core
 
 
+def _storage(name: str) -> str | None:
+    """Dung lượng bộ nhớ trong tên ('256GB', '512G+12G', '1TB(1024GB)') → '256GB'/'1TB'; bỏ RAM (<64GB)."""
+    s = unicodedata.normalize("NFKC", name).upper()
+    best = 0
+    for n, u in re.findall(r"(\d+)\s*(TB|GB|G)(?![A-Z])", s):
+        v = int(n) * (1024 if u == "TB" else 1)
+        if v >= 64:
+            best = best or v  # lấy số đầu tiên đủ lớn ("1TB(1024GB)" → 1TB)
+    if not best:
+        return None
+    return f"{best // 1024}TB" if best >= 1024 and best % 1024 == 0 else f"{best}GB"
+
+
 def make_key(cat: str, name: str) -> str:
     if "iphone" in name.lower():
         k = iphone_key(name)
@@ -132,6 +146,11 @@ def make_key(cat: str, name: str) -> str:
         return "name:" + name_key(name)  # bộ kit/set: số model của 1 linh kiện không đại diện cả bộ
     mc = model_code(name)
     if mc:
+        # 11/12: mã Samsung SM-… không có dung lượng → 256GB/512GB/1TB bị gộp 1 dòng (Fold8 256GB hiện giá bản Ultra 512GB)
+        if mc.startswith("SM-"):
+            cap = _storage(name)
+            if cap:
+                return f"model:{mc} {cap}"
         return "model:" + mc
     return "name:" + name_key(name)
 
