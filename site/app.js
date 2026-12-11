@@ -731,7 +731,7 @@
       bg.id = "boxGuide";
       bg.className = "small";
       bg.innerHTML = `<a href="/guide/pokeca-box-kaitori/">🃏 ${lang === "vi" ? "So giá box Pokémon (30th, 151) và điều kiện màng co →" : "注目BOX（30th・151）とシュリンク条件の比較 →"}</a>`;
-      bg.querySelector("a").addEventListener("click", () => window.kpTrack?.("box_guide", { q: st.q }));
+      bg.querySelector("a").addEventListener("click", () => window.kpTrack?.("box_guide", { item: st.q }));
       $("#list").before(bg);
     }
     if (bg) bg.hidden = !showBg;
