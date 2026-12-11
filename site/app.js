@@ -723,6 +723,18 @@
     const landing = !!st.q && st.q === landQ && view.length > 0 && view.length <= 3;
     document.body.classList.toggle("landq", landing);
     renderFacets(); renderActive(); renderQuick(); paint(true);
+    // 11/12: người tìm "30" (box 30th) dừng ở trang chủ → link sang trang so giá box (注目BOX 30th/151, điều kiện シュリンク)
+    let bg = $("#boxGuide");
+    const showBg = !!st.q && view.slice(0, 5).some((i) => (i.key || "").startsWith("box:"));
+    if (showBg && !bg) {
+      bg = document.createElement("p");
+      bg.id = "boxGuide";
+      bg.className = "small";
+      bg.innerHTML = `<a href="/guide/pokeca-box-kaitori/">🃏 ${lang === "vi" ? "So giá box Pokémon (30th, 151) và điều kiện màng co →" : "注目BOX（30th・151）とシュリンク条件の比較 →"}</a>`;
+      bg.querySelector("a").addEventListener("click", () => window.kpTrack?.("box_guide", { q: st.q }));
+      $("#list").before(bg);
+    }
+    if (bg) bg.hidden = !showBg;
     if (st.q && st.q === landQ && view.length && view.length <= 3) noteSeen(view[0]);
     if (landItem && !viewedLandItem && view.length === 1 && idOf(view[0]) === landItem) {
       viewedLandItem = true;
