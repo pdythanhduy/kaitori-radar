@@ -72,6 +72,13 @@
   try {
     var td = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10);
     var lv = localStorage.getItem("kp_lastday"), nd = +(localStorage.getItem("kp_days") || 0) + 1;
+    var campaign = new URLSearchParams(location.search);
+    if (live && location.pathname === "/guide/pokeca-box-kaitori/" &&
+      campaign.get("utm_source") === "line_openchat" && campaign.get("utm_campaign") === "pokeca_jp_7d" &&
+      !localStorage.getItem("kp_pokeca_line_7d")) {
+      localStorage.setItem("kp_pokeca_line_7d", "1");
+      beacon("pokeca_line_visit", { step: lv ? "returning" : "new" });
+    }
     if (lv !== td) {
       var gap = lv ? Math.round((Date.parse(td) - Date.parse(lv)) / 864e5) : -1;
       beacon("visit", { step: gap < 0 ? "new" : gap <= 1 ? "1d" : gap <= 7 ? "2-7d" : "8d+", value: lv ? (nd >= 6 ? "6+" : String(nd)) : "1" });

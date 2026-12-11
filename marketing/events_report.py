@@ -92,6 +92,10 @@ def summary(day_from: str, day_to: str, top: int = 6) -> str:
     if by.get("osaka_box_price") or by.get("osaka_box_map"):
         out.append(f"🃏 Osaka box Pokémon/One Piece: {sum(by['osaka_box_price'].values())} lượt mở giá tiệm, "
                    f"{sum(by['osaka_box_map'].values())} lượt mở bản đồ")
+    if by.get("pokeca_line_visit"):
+        line = by["pokeca_line_visit"]
+        out.append(f"🔗 Pokémon LINE: {sum(line.values())} thiết bị mở link lần đầu, "
+                   f"{line['new']} mới với web, {line['returning']} đã ghé trước đó")
     if by.get("box_guide"):  # 11/12: link trang chủ → /guide/pokeca-box-kaitori/
         out.append(f"🃏 Bấm link so giá box (từ kết quả tìm): {sum(by['box_guide'].values())} — " + _top(by["box_guide"]))
     if by.get("land_exit"):  # 07/11/2026: điểm bỏ đi của người vào từ link
