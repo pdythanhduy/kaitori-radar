@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-11 11:13",
+"updated": "2026-12-12 11:13",
 "items": [
 {
 "url": "/articles/33628/",
@@ -116,7 +116,7 @@
 "models": [
 {
 "name": "BEAMS × Salomon XT-Quest GORE-TEX \"Black\"",
-"low": 45500
+"low": 45000
 }
 ]
 },
@@ -139,11 +139,11 @@
 "models": [
 {
 "name": "COMME des GARCONS HOMME × New Balance 1890A \"Beige\"",
-"low": 46300
+"low": 46200
 },
 {
 "name": "COMME des GARCONS HOMME × New Balance 1890A \"Black\"",
-"low": 49900
+"low": 56500
 }
 ]
 },
@@ -162,7 +162,7 @@
 "models": [
 {
 "name": "Nike ACG Rufus \"Limestone and Black\"",
-"low": 15631
+"low": 15625
 }
 ]
 },
@@ -188,11 +188,11 @@
 },
 {
 "name": "New Balance 990V4 \"Black\"",
-"low": 29000
+"low": 29800
 },
 {
 "name": "New Balance 990V4 \"Grey Silver\"",
-"low": 23197
+"low": 23187
 },
 {
 "name": "New Balance 990V7 Made in USA \"Kool Gray/Calcium\"",
@@ -208,15 +208,15 @@
 },
 {
 "name": "New Balance 992 \"Gray\" (2025/2026)",
-"low": 31000
+"low": 31499
 },
 {
 "name": "New Balance 992 \"Navy\" (2025/2026)",
-"low": 29799
+"low": 30800
 },
 {
 "name": "New Balance 992 \"Triple Black\" (2025/2026)",
-"low": 29000
+"low": 29800
 },
 {
 "name": "New Balance Made in USA 993 \"Triple Black\"",
@@ -278,7 +278,7 @@
 },
 {
 "name": "Nike TD Air Jordan 6 Retro \"White/Infrared\" (2026)",
-"low": 18000
+"low": 20000
 }
 ]
 },
@@ -324,7 +324,7 @@
 "models": [
 {
 "name": "NEIGHBORHOOD × Converse All Star LGCY Hi NH \"Black\"",
-"low": 28300
+"low": 27400
 }
 ]
 },
@@ -493,7 +493,7 @@
 },
 {
 "name": "Melitta Baumeister × Nike Women's Air Rift Rocker \"Brown/Light Iron Ore\"",
-"low": 37900
+"low": 36900
 }
 ]
 },
@@ -512,7 +512,7 @@
 "models": [
 {
 "name": "Nike Air Max 95 Big Bubble GORE-TEX \"Light Bone/Black\"",
-"low": 24300
+"low": 24250
 }
 ]
 },
@@ -597,15 +597,15 @@
 "models": [
 {
 "name": "Carhartt WIP × Nike Air Max Goadome Low WIP \"Black\"",
-"low": 26494
+"low": 26000
 },
 {
 "name": "Carhartt WIP × Nike Air Max Goadome Low WIP \"Light British Tan\"",
-"low": 30000
+"low": 30100
 },
 {
 "name": "Carhartt WIP × Nike Air Max Goadome Low WIP \"Twilight Marsh\"",
-"low": 40000
+"low": 41500
 }
 ]
 },
@@ -643,7 +643,7 @@
 "models": [
 {
 "name": "New Balance 992 \"Light Arctic Grey/Black/Blue Gemstone\"",
-"low": 39999
+"low": 33000
 }
 ]
 },
@@ -711,15 +711,15 @@
 },
 {
 "name": "Supreme × Timberland Diamond Plate 6inch Premium Waterproof Boot \"Black\"",
-"low": 46880
+"low": 46490
 },
 {
 "name": "Supreme × Timberland Bandana Field Boot \"Black\" (26FW Week13)",
-"low": 41000
+"low": 40000
 },
 {
 "name": "Supreme × Timberland Bandana Field Boot \"Green\" (26FW Week13)",
-"low": 38880
+"low": 38870
 },
 {
 "name": "Supreme × Timberland Bandana Field Boot \"Brown\" (26FW Week13)",
@@ -773,7 +773,7 @@
 "models": [
 {
 "name": "Nike SB Air Force 1 Low \"Navy/Black\"",
-"low": 17480
+"low": 17000
 }
 ]
 },
@@ -919,7 +919,7 @@
 },
 {
 "name": "NEEDLES × OTW by Vans Mountain Edition Vibram \"Black\"",
-"low": 21000
+"low": 20000
 }
 ]
 },
@@ -980,11 +980,11 @@
 "models": [
 {
 "name": "Nike Women's Moon Shoe OG Lthr SP \"Black/Yellow Ochre\"",
-"low": 29543
+"low": 29493
 },
 {
 "name": "Nike Women's Moon Shoe OG Leather SP \"Brown\"",
-"low": 29543
+"low": 29493
 },
 {
 "name": "Nike Women's Moon Shoe OG Leather SP \"Red\"",
@@ -1046,7 +1046,7 @@
 },
 {
 "name": "Brain Dead × adidas Zuperklimb \"Triple Black\" - 出品0 / オファー0 Brain Dead × adidas Zuperklimb",
-"low": 29990
+"low": 29900
 }
 ]
 },
@@ -1069,11 +1069,11 @@
 "models": [
 {
 "name": "Slam Jam × Converse All Star LGCY Hi \"Jet Black/Volcanic Ash\"",
-"low": 12800
+"low": 12000
 },
 {
 "name": "Slam Jam × Converse Weapon OX \"Jet Black/Volcanic Ash\"",
-"low": 20499
+"low": 19800
 }
 ]
 },
@@ -1161,11 +1161,11 @@
 "models": [
 {
 "name": "Corteiz × Nike Shox R419 \"Metallic Silver/University Red\" - 出品0 / オファー0 Corteiz × Nike Sho",
-"low": 35900
+"low": 35990
 },
 {
 "name": "Corteiz × Nike Shox R419 \"Game Royal\"",
-"low": 60000
+"low": 59800
 }
 ]
 },
@@ -1188,7 +1188,7 @@
 "models": [
 {
 "name": "Nike Air Jordan 3 \"Not Nice\"",
-"low": 30555
+"low": 30499
 }
 ]
 },
@@ -1240,11 +1240,11 @@
 "models": [
 {
 "name": "Travis Scott × Rockstar Games × Nike Air Force 1 Low '07 \"GTA 6/White\" - 出品0 / オファー17 Trav",
-"low": 33333
+"low": 34000
 },
 {
 "name": "Travis Scott × Rockstar Games × Nike Air Force 1 Low '07 \"GTA 6/Black\"",
-"low": 29000
+"low": 30000
 }
 ]
 },
@@ -1267,7 +1267,7 @@
 },
 {
 "name": "Supreme × Nike Air Force 1 Low \"White\"",
-"low": 19680
+"low": 19669
 }
 ]
 },
@@ -1436,7 +1436,7 @@
 "models": [
 {
 "name": "KITH Ronnie Fieg × STAR WARS × Asics Gel-Lyte 3 Remastered \"Castlerock\"",
-"low": 30900
+"low": 29999
 }
 ]
 },
@@ -1486,7 +1486,7 @@
 "models": [
 {
 "name": "Nike Kobe 9 EM Low Protro \"Philippines\"",
-"low": 20000
+"low": 26500
 }
 ]
 },
@@ -1544,7 +1544,7 @@
 "models": [
 {
 "name": "Vans Old Skool 36 Pearlized Pack \"Black\"",
-"low": 16000
+"low": 17580
 },
 {
 "name": "Vans Old Skool 36 Pearlized Pack \"Marshmallow\"",
@@ -1613,7 +1613,7 @@
 "models": [
 {
 "name": "Vans Premium Old Skool 36 Pearlized Pack \"Yacht Club\"",
-"low": 16899
+"low": 13000
 },
 {
 "name": "Vans Premium Old Skool 36 Pearlized Pack \"Black/Fluro Lime\"",
@@ -1671,7 +1671,7 @@
 },
 {
 "name": "Vans Premium Old Skool 36 Souvenir \"Black\"",
-"low": 16000
+"low": 15989
 }
 ]
 },
@@ -1690,7 +1690,7 @@
 "models": [
 {
 "name": "Vans Premium Old Skool 36 Souvenir \"Warm Brown\"",
-"low": 34500
+"low": 32000
 },
 {
 "name": "Vans Premium Old Skool 36 Souvenir \"Asphalt\"",
@@ -1744,11 +1744,11 @@
 "models": [
 {
 "name": "UNDERCOVER GYAKUSOU × Nike Vomero Plus \"Black\"",
-"low": 30799
+"low": 29790
 },
 {
 "name": "UNDERCOVER GYAKUSOU × Nike Alphafly 4 \"Sail/University Red\"",
-"low": 46500
+"low": 46290
 }
 ]
 },
@@ -1771,7 +1771,7 @@
 "models": [
 {
 "name": "Nike Air Bakin High SP \"Black\"",
-"low": 27800
+"low": 26900
 }
 ]
 },
@@ -1817,18 +1817,18 @@
 "models": [
 {
 "name": "Nike Air Max 95 OG Big Bubble \"Sport Green/Safety Orange\"",
-"low": 19555
+"low": 19995
 },
 {
 "name": "Nike Air Max 95 Big Bubble \"Blue Sapphire/Metallic Silver\"",
-"low": 11300
+"low": 11000
 }
 ]
 },
 {
 "url": "/articles/31879/",
 "title": "12/4・12/5発売｜Nike Mind 002 \"Black/Hyper Crimson\"｜抽選/販売/定価情報",
-"msrp": 20900,
+"msrp": 22330,
 "date": "2026-12-04",
 "release": "2026-12-04",
 "shops": [
@@ -1848,7 +1848,7 @@
 "models": [
 {
 "name": "Nike Mind 002 \"Black/Hyper Crimson\"",
-"low": 18666
+"low": 18555
 }
 ]
 },
@@ -1890,7 +1890,7 @@
 "models": [
 {
 "name": "Nike Air Jordan 10 \"Sacramento\" (2026)",
-"low": 31200
+"low": 30900
 }
 ]
 },
@@ -1913,7 +1913,7 @@
 "models": [
 {
 "name": "SoleFly × Nike Air Jordan 5 Retro \"Anthracite/Aurora Green\"",
-"low": 37798
+"low": 37000
 }
 ]
 },
@@ -1940,7 +1940,7 @@
 "models": [
 {
 "name": "Paisaboys × Nike SB Paul Rodriguez Zoom Air Low QS \"Imperial Blue/Varsity Red\"",
-"low": 22199
+"low": 22190
 }
 ]
 },
@@ -1982,7 +1982,7 @@
 "models": [
 {
 "name": "Tekken × .SWOOSH × Nike Air Max 1 \"Combo\"",
-"low": 70000
+"low": 48000
 }
 ]
 },
@@ -2001,7 +2001,7 @@
 "models": [
 {
 "name": "Vans Premium Old Skool 36 Pearlized Pack \"Racing Red\"",
-"low": 17500
+"low": 16999
 }
 ]
 },
@@ -2043,11 +2043,11 @@
 "models": [
 {
 "name": "Pharrell Williams × adidas Jellyfish \"Frozen Green\"",
-"low": 52000
+"low": 51000
 },
 {
 "name": "Pharrell Williams × adidas Adistar Jellyfish \"Auburn/Timber\"",
-"low": 67998
+"low": 53999
 }
 ]
 },
@@ -2066,38 +2066,7 @@
 "models": [
 {
 "name": "MLB Los Angeles Dodgers × Vans Old Skool \"Blue\"",
-"low": 15400
-}
-]
-},
-{
-"url": "/articles/33812/",
-"title": "12/12発売｜Nike Air Jordan 11 Retro OG \"Space Jam\"｜抽選/販売/定価情報",
-"msrp": 28600,
-"date": "2026-12-12",
-"release": "2026-12-12",
-"shops": [
-{
-"kind": "抽選",
-"text": "全サイズ mita sneakers 12/5 14:00～10 19:00"
-},
-{
-"kind": "抽選",
-"text": "メンズ(CT8012-900) SNKRS Jordan World of Flight Tokyo Shibuya / Osakaにて店舗受け取り 12/11 18:00〜18:10(アプリ) atmos 11/28 9:00〜12/10 8:59(アプリ) GS(378038-900) atmos 11/28 9:00〜12/10 8:59(アプリ) PS(378039-900) atmos 11/28 9:00〜12/10 8:59(アプリ) TD(378040-900…"
-},
-{
-"kind": "オンライン販売",
-"text": "全サイズ SNKRS 9:00〜販売開始 メンズ(CT8012-900) A+S 9:00〜販売開始 Forget-me-nots 9:00〜販売開始 ABC-MART GS 9:00〜販売開始 GS(378038-900) A+S 9:00〜販売開始 ABC-MART GS 9:00〜販売開始"
-}
-],
-"models": [
-{
-"name": "Nike GS Air Jordan 11 \"Space Jam\" - 出品0 / オファー0 Nike PS Air Jordan 11 \"Space Jam\" - 出品0 / ",
-"low": 30000
-},
-{
-"name": "Nike Air Jordan 11 \"Space Jam\" (2026)",
-"low": 38599
+"low": 15200
 }
 ]
 },
@@ -2110,7 +2079,7 @@
 "shops": [
 {
 "kind": "オンライン販売",
-"text": "BILLY'S 0:00〜販売開始"
+"text": "BILLY'S 0:00〜販売開始 GR8 10:00〜販売開始"
 },
 {
 "kind": "抽選",
@@ -2120,7 +2089,7 @@
 "models": [
 {
 "name": "INVINCIBLE × MADNESS × Asics Gel-Kayano 12.1 \"Shadow Fragments\"",
-"low": 43999
+"low": 38800
 }
 ]
 },
@@ -2143,7 +2112,7 @@
 "models": [
 {
 "name": "NEIGHBORHOOD × adidas Superstar 2026 \"Triple Black\"",
-"low": 34955
+"low": 29999
 }
 ]
 },
@@ -2155,8 +2124,12 @@
 "release": "2026-12-19",
 "shops": [
 {
+"kind": "抽選",
+"text": "メンズ(HV0823-001) atmos 12/12 9:00〜17 8:59(アプリ)"
+},
+{
 "kind": "オンライン販売",
-"text": "SNKRS 9:00〜販売開始"
+"text": "全サイズ SNKRS 9:00〜販売開始 PS(IV4003-001) atmos 12/19〜販売開始 TD(IV4006-001) atmos 12/19〜販売開始"
 }
 ],
 "models": []
