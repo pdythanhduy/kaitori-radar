@@ -22,7 +22,7 @@ PICKS = [
     ("card", "box:30thcelebration", "ポケカ30th BOX"),
     ("card", "box:インフェルノx", "インフェルノX"),
 ]
-URL = "https://kaitoriprice.com/?utm_source=x&utm_medium=social&utm_campaign=daily_price"  # GPT cố vấn 12/12: gắn UTM để đo X
+URL = "https://kaitoriprice.com/?utm_source=x&utm_medium=social&utm_campaign=" + ("compare" if "--compare" in sys.argv else "daily_price")  # GPT cố vấn 12/12: gắn UTM để đo X
 TAGS = "#買取 #買取価格"
 
 
@@ -70,8 +70,32 @@ def draft() -> str:
     return "\n".join([head, *body, tail])
 
 
+def draft_compare() -> str:
+    """20:30 (cố vấn GPT): so sánh giữa tiệm — món chủ lực có chênh cao nhất−thấp nhất lớn nhất."""
+    now = datetime.now(JST)
+    lines()  # nạp CATS
+    rows = []
+    for cat, key, label in PICKS:
+        it = CATS.get(cat, {}).get(key)
+        if not it or (it.get("n_shops") or 0) < 3:
+            continue
+        ps = sorted(((p["price"], s) for s, p in it["prices"].items() if p.get("price")), reverse=True)
+        if len(ps) >= 3:
+            rows.append((ps[0][0] - ps[-1][0], label, ps[0], ps[-1]))
+    rows.sort(reverse=True)
+    if not rows:
+        return ""
+    gap, label, hi, lo = rows[0]
+    body = [f"【売る前に比較 {now.month}/{now.day}】", label,
+            f"最高 {hi[0]:,}円 {SHOP.get(hi[1], hi[1])}", f"最低 {lo[0]:,}円 {SHOP.get(lo[1], lo[1])}",
+            f"→ 店選びだけで {gap:,}円の差💡"]
+    if len(rows) > 1:
+        body.append(f"{rows[1][1]}も {rows[1][0]:,}円差")
+    return "\n".join(body + [f"買取9店を毎時比較👇\n{URL}", "※価格は変動します", TAGS])
+
+
 if __name__ == "__main__":
-    d = draft()
+    d = draft_compare() if "--compare" in sys.argv else draft()
     print(d)
     print(f"\n(độ dài X: {weight(d)}/280)")
     log = ROOT / "marketing/ceo/x_drafts.md"
