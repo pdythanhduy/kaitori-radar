@@ -393,6 +393,7 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **06/12 (user: "nội dung hữu ích khiến người xem nán lại, muốn mở lại check"):** 7 ngày: 187 lượt vào từ link → 45% chỉ cuộn, 20% không làm gì (27 rời <5s), quay lại 32%. Bản tin giá mỗi ngày (/tin/, /news/) có sẵn nhưng **chưa có link từ trang chủ** → thêm link "📰 Bản tin giá mỗi ngày" dưới khối tăng/giảm (VI→/tin/, JP→/news/), đo bằng sự kiện `daily_open`. Playwright OK. **Xem lại 13/12:** daily_open/ngày, tỉ lệ quay lại.
 
 #### Tìm không ra – chưa có hàng
+- 12/12 13:54: "xiaomi mz / mzb / mzb0" (gõ dần mã MZB0…, mã sản phẩm in trên hộp Xiaomi). Data có 20+ mẫu Xiaomi nhưng chỉ theo tên/mã nhà mạng (XIG07, A301XM…), không có mã MZB → không đoán được mẫu nào, không thêm tiếng lóng. Nếu lặp lại ≥2 ngày: xem các tiệm có in mã MZB không để thêm vào nq.
 - 06/12: "contax t2" (máy film cũ, không tiệm nào trong 9 tiệm thu hàng mới) → không thêm.
 - 06/12: trang mới /guide/giay-san-loi/ (user yêu cầu): giá gốc vs giá rao スニダン + cách bốc thăm từng đôi; 46/135 mẫu còn lời sau phí. Review 13/12 lượt xem.
 - 06/12 23:54: mục "Hôm nay" /vi/ đã merge + deploy (f3b308ca + sửa của user b56a9aec: link ?item= đúng phiên bản, end_time hạn bốc thăm, sự kiện today_share). 13/12 xem: today_show/today_item/today_src/today_cal/today_watch/today_share + dòng '♥ Máy đã lưu món' (visit_w) trong events_report.
