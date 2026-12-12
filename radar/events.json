@@ -134,6 +134,22 @@
    "end_time": "23:59",
    "title_ja": "イトーヨーカドー：30周年BOXほか 店頭抽選",
    "where_ja": "イトーヨーカドー（一部店舗・アリオ含む）"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-17",
+   "end": "2026-12-22",
+   "time": "15:00",
+   "end_time": "16:59",
+   "title": "Pokémon Center Online: công bố kết quả bốc thăm 30th CELEBRATION FUTURISTIC BOX (đợt 01–07/12), người trúng đặt hàng tới 22/12",
+   "where": "ポケモンセンターオンライン",
+   "note": "Chỉ cho người đã đăng ký đợt 01–07/12; trúng thì phải tự đặt hàng trong hạn, quá hạn là mất",
+   "src": "https://www.inside-games.jp/article/2026/12/05/192133.html",
+   "confirmed": false,
+   "match": "30th CELEBRATION",
+   "title_ja": "ポケセンオンライン：30th CELEBRATION FUTURISTIC BOX 抽選結果発表・購入期間",
+   "where_ja": "ポケモンセンターオンライン"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
