@@ -825,8 +825,14 @@
       // tìm trong ≤ 2 nhóm (vd link ?q=iPhone từ Facebook): tải luôn lịch sử để có biểu đồ + nhãn xu hướng
       const [all] = await Promise.all([Promise.all(use.map(loadCat)).then((a) => a.flat()), use.length <= 2 ? Promise.all(use.map(loadHist)) : null]);
       // 09/12: "bee-s-kb6pa" (mã bộ Switch 2 + Mario Kart) không ra: mã máy chỉ có trong tên dòng của tiệm (p.n) → tìm cả mã trong đó
-      const codes = (i) => Object.values(i.prices || {}).map((p) => ((p && p.n) || "").match(/[A-Z]{2,}[A-Z\d]*-[A-Z\d-]{3,}/g) || []).flat().join("");
-      base = all.filter((i) => hit((i.name + i.key + (i._f.series || "") + codes(i)).toLowerCase().replace(/\s/g, ""), byTok));
+      const codes = (i) => Object.values(i.prices || {}).flatMap((p) => {
+        const listingCodes = (p?.n || "").match(/[A-Z]{2,}[A-Z\d]*-[A-Z\d-]{3,}/g) || [];
+        // Mã Xiaomi nằm trong ghi chú 型番. Chỉ lấy mã đầy đủ vì ghi chú có thể bị cắt.
+        const modelNote = (p?.note || "").split(/型番\s*[:：]/)[1] || "";
+        const xiaomiCodes = modelNote.match(/\bMZB[A-Z\d]{4}JP\b/gi) || [];
+        return [...listingCodes, ...xiaomiCodes];
+      });
+      base = all.filter((i) => hit((i.name + i.key + (i._f.series || "") + "|" + codes(i).join("|")).toLowerCase().replace(/\s/g, ""), byTok));
     } else {
       base = (await Promise.all([loadCat(st.cat), loadHist(st.cat)]))[0];
     }
