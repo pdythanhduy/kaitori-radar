@@ -17,18 +17,6 @@
   },
   {
    "kind": "lottery",
-   "cat": "onepiece",
-   "date": "2026-11-30",
-   "end": "2026-12-05",
-   "time": "23:59",
-   "title": "JUMP SHOP 15 tiệm: bốc thăm スタートデッキ 砂漠の王女と海賊たち / バロックワークス",
-   "where": "JUMP SHOP (Tokyo, Yokohama, Osaka, Nagoya, Sapporo, Sendai, Hiroshima, Fukuoka)",
-   "note": "Mỗi tiệm có trang nhận đơn riêng; ngày là ngày đăng tin",
-   "src": "https://x.com/tcg_chusen/status/2127534465052545137",
-   "confirmed": false
-  },
-  {
-   "kind": "lottery",
    "cat": "game",
    "date": "2026-12-01",
    "end": "2026-12-13",
@@ -150,6 +138,19 @@
    "match": "30th CELEBRATION",
    "title_ja": "ポケセンオンライン：30th CELEBRATION FUTURISTIC BOX 抽選結果発表・購入期間",
    "where_ja": "ポケモンセンターオンライン"
+  },
+  {
+   "kind": "lottery",
+   "cat": "onepiece",
+   "date": "2026-12-11",
+   "end": "2026-12-14",
+   "time": "09:59",
+   "title": "楽天ブックス: bốc thăm online box One Piece Heroines Edition vol.2【EB-05】/ 世界最強の戦士【OP-17】/ 神の支配【OP-18】/ 決戦の刻【OP-16】",
+   "where": "楽天ブックス (online)",
+   "note": "Nhận đơn 11/12 10:00 – 14/12 9:59",
+   "src": "https://x.com/M23d20jpnj8NPJJ/status/2131893684056838633",
+   "confirmed": false,
+   "match": "Heroines Edition vol.2"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
