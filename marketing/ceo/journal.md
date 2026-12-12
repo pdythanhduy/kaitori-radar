@@ -460,3 +460,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Kiểm tra URL: trang chủ JA đã index; /vi/, /guide/gia-kai-iphone-18-pro-max/, /p/30th-celebration-box-299b30/ = "Google không xác định được URL"; /guide/pokeca-box-kaitori/ = "đã thu thập – chưa index". → Đã bấm Yêu cầu lập chỉ mục 4 trang.
 - Sitemap: Google đọc lần cuối 18/11 (2.145 URL, trước khi lọc noindex) → đã gửi lại /sitemap.xml 12/12 (hiện 590 URL, lastmod 11/12).
 - Đo lại 19/12 và 25/12: số trang index (mốc 50), lượt hiển thị 28 ngày (mốc 36), 4 trang trên đã index chưa.
+
+### 12/12 (CEO Kaizen 08:47)
+- **Số hôm qua 11/12 (trọn ngày):** Cloudflare 39 lượt vào / 74 lượt xem. Thiết bị 23, mới 11 (10/12: 16; TB 04–10/12: 22,7). Yahoo 3 (10/12: 2; TB 3,9), Google 0 (TB 0). Không rõ nguồn: 35. Bấm sang tiệm 9 (10/12: 2; TB 6,3).
+- **Tuần 05–11/12 vs mốc:** 242 lượt thiết bị/ngày-cộng-dồn (TB 34,6/ngày), 143 thiết bị mới — giảm so với 03–09/12 (265 / 168). Vẫn dưới mốc 100/ngày.
+- **Search Console (đã có quyền, Chrome):** 50 trang index / 2.180 chưa; 28 ngày 6 click, 36 hiển thị. Đã yêu cầu index 4 trang + gửi lại sitemap (Google đọc lần cuối 18/11). Nút thắt chính = khám phá (Google + kênh mới), không phải UI.
+- **Học từ 買取X (/chusen, /faq):** danh sách 抽選 có trạng thái 受付中/受付前/当選発表待ち, lịch dạng calendar, ☆ yêu thích + email nhắc trước hạn. Quan sát, không sao chép nội dung.
+- **Áp dụng:** /guide/lich-san-hang/ thêm nhãn trạng thái tính trên trình duyệt theo ngày JST: "⏰ hết hạn hôm nay", "⏳ còn N ngày" (≤3), "🔜 chưa mở"/"🔜 sắp bán". Tính ở client để không sai khi web nghỉ build đêm. Playwright mobile OK, 0 lỗi JS. Không đụng 10 trang sản phẩm đang đo.
+- **Mốc trước:** lich-san-hang 3 lượt xem 05–11/12 (Cloudflare). Xem lại 19/12: lượt xem trang + guide_click tới trang này; cỡ mẫu nhỏ nên chỉ coi là tín hiệu.
+- **Bước tiếp:** 19/12 kiểm tra index 4 trang; chờ user chọn kênh mới (X JP đề xuất).

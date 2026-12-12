@@ -1588,11 +1588,11 @@ Tiệm ghi mã set trong ngoặc 【】, ví dụ 【OP-13】受け継がれる�
                     price = f'<p class="ev-p">💴 Giá kai hiện tại: <b>{_yen(it["best"])}</b> ({e(sname(it["best_shop"]))}, {it["n_shops"]} tiệm){gap} · {nm}</p>'
             src = f' · <a href="{e(x["src"])}" target="_blank" rel="noopener nofollow">nguồn{" chính thức" if x.get("auto") else ""}</a>' if x.get("src") else ""
             warn = "" if x.get("confirmed", True) else ' <span class="ev-w">chưa xác nhận</span>'
-            return (f'<li class="ev" id="{ev_id(x)}" data-c="{e(cat)}"><div class="ev-d">{ic} <b>{when}</b> · {e(kl)}{warn}</div><div class="ev-t">{e(x["title"])}</div>'
+            return (f'<li class="ev" id="{ev_id(x)}" data-c="{e(cat)}" data-d="{e(x["date"])}" data-e="{e(x.get("end") or "")}" data-k="{e(x.get("kind") or "")}"><div class="ev-d">{ic} <b>{when}</b> · {e(kl)}{warn}<span class="ev-s" hidden></span></div><div class="ev-t">{e(x["title"])}</div>'
                     f'<p class="ev-n">{e(x.get("where", ""))}{" — " + e(x["note"]) if x.get("note") else ""}{src}</p>{price}</li>')
         EVCSS = ("<style>.evs{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}.ev{scroll-margin-top:70px;border:1px solid #e4e4e7;border-radius:12px;padding:10px 12px;background:#fff}"
                  ".ev-d{font-size:.85rem;color:#52525b}.ev-t{font-weight:800;margin:2px 0}.ev-n,.ev-p{margin:4px 0 0;font-size:.85rem}"
-                 ".ev:target{outline:3px solid #f59e0b}.ev-w{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700}"
+                 ".ev:target{outline:3px solid #f59e0b}.ev-w{background:#fef3c7;color:#92400e;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700}.ev-s{background:#f4f4f5;color:#3f3f46;border-radius:6px;padding:0 6px;font-size:.75rem;font-weight:700;margin-left:4px}.ev-hot{background:#fee2e2;color:#991b1b}"
                  ".evf{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.evf button{border:1px solid #d4d4d8;background:#fff;color:#18181b;border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer}"
                  ".evf button[aria-pressed=true]{background:#18181b;color:#fff;border-color:#18181b}</style>")
         TIPS = """
@@ -1651,6 +1651,7 @@ Mục nào tiệm đã thu thì ghi luôn <b>giá kai hiện tại</b>. Mục gh
 <ul class="evs" id="evs">{''.join(ev_li(x) for x in evs)}</ul>
 {watch_html}
 <script>document.querySelectorAll('.evf button').forEach(b=>b.onclick=()=>{{document.querySelectorAll('.evf button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('#evs .ev').forEach(li=>li.hidden=!!f&&li.dataset.c!==f)}})</script>
+<script>(()=>{{const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),D=s=>Date.parse(s+"T00:00:00Z");document.querySelectorAll('#evs .ev').forEach(li=>{{const s=li.querySelector('.ev-s'),d=li.dataset.d,en=li.dataset.e;if(!s||!d)return;let x="",h=0;if(d>t)x=li.dataset.k==="release"?"🔜 sắp bán":"🔜 chưa mở";else if(en&&li.dataset.k!=="release"){{const n=Math.round((D(en)-D(t))/864e5);if(n===0){{x="⏰ hết hạn hôm nay";h=1}}else if(n>0&&n<=3){{x="⏳ còn "+n+" ngày";h=1}}else if(n<0)x="đã hết hạn"}}if(x){{s.textContent=x;s.hidden=false;if(h)s.classList.add("ev-hot")}}}})}})()</script>
 {TIPS}
 {FB}
 {FOOT}"""
