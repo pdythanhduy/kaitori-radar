@@ -442,6 +442,26 @@ VI_DESC = ("So sánh giá thu mua hàng mới (chưa mở hộp) tại 9 tiệm 
            "hộp thẻ Pokémon, máy ảnh. Biết ngay tiệm nào trả cao nhất trước khi bán. Miễn phí.")
 
 
+POP_QUOTA = {"phone": 10, "game": 5, "card": 6, "tablet": 3, "audio": 3, "camera": 3}
+
+
+def pop_links(all_items: dict) -> int:
+    """12/12 (cố vấn GPT): trang chủ không có link nào tới /p/ → Google ít crawl trang sản phẩm.
+    Chèn ~30 link trang sản phẩm chủ lực (được index, nhiều tiệm nhất) vào chân trang chủ, giữa <!--pop--> và <!--/pop-->."""
+    picks = []
+    for cat, k in POP_QUOTA.items():
+        its = [i for i in all_items.get(cat, []) if i.get("_slug") and indexable(i)]
+        its.sort(key=lambda i: ((cat, i["key"]) not in PRIORITY_GUIDES, -(i.get("n_shops") or 0), -(i.get("best") or 0)))
+        picks += its[:k]
+    links = " · ".join(f'<a href="/p/{i["_slug"]}/">{e(i["name"])}</a>' for i in picks)
+    fp = SITE / "index.html"
+    s = fp.read_text(encoding="utf-8")
+    s2 = re.sub(r"<!--pop-->.*?<!--/pop-->", lambda m: f"<!--pop-->{links}<!--/pop-->", s, count=1, flags=re.S)
+    if s2 != s:
+        fp.write_text(s2, encoding="utf-8")
+    return len(picks)
+
+
 def build_vi():
     """/vi/: bản trang chủ có tiêu đề/mô tả/ảnh xem trước tiếng Việt (Facebook, Zalo không chạy JS nên cần HTML riêng)."""
     s = (SITE / "index.html").read_text(encoding="utf-8")
@@ -560,6 +580,7 @@ def build() -> int:
     urls += guides.build(all_items, shops, updated, page, e, SITE, BASE)
     from . import daily  # bài "giá hôm nay" mỗi ngày (VI /tin/, JA /news/) — user 22/11
     urls = daily.build(all_items, all_hist, shops, updated, page, e, SITE) + urls
+    print("pop links:", pop_links(all_items))
     build_vi()
     try:  # mục "Hôm nay" /vi/ — lỗi thì trang vẫn chạy (app.js tự ẩn phần thiếu dữ liệu)
         (DATA / "today.json").write_text(json.dumps(today_json(all_items, all_hist, updated), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
