@@ -75,3 +75,9 @@
 - Bộ lọc vẫn chặn đúng: DualSense Edge 30周年 không bị ghép với máy PS5; RF70-200 / Z6III bị bỏ vì tiệm rẻ nhất là hàng outlet.
 - WebSearch "定価以上 買取 12月": không có món cụ thể có nguồn 48h.
 - Bài học: 3 ngày liền nhóm PS5/Switch 2 nằm sát hoà vốn (±1.000円) → giá bán lẻ và giá kai đã cân bằng; deal thật chỉ xuất hiện ở bản giới hạn hoặc tin rao lẻ, nên chỉ cần quét 1 lần/ngày như hiện tại.
+
+### 12/12
+- Kiểm 125 món, **0 món** (đã 3/4 ngày gần nhất không có món nào) → web không hiện mục mua rẻ hôm nay. Gần hoà vốn: PS5 Slim CFI-2200B01 +200 (価格.com 55.000 → kai 55.200), Xbox Series S 512GB −300, ATH-TWX9MK2 −439, Switch 2 国内専用 −758, WF-1000XM6 −1.000, Switch 2 Zelda 40周年 −1.200, PS5 デジタル ダブルパック −1.550.
+- Bộ lọc chặn đúng: DualSense Edge 30周年 không bị ghép với máy PS5; RF70-200 / FZ55 bị bỏ vì tiệm rẻ nhất là hàng outlet/cũ.
+- WebSearch "定価以上 買取 新品 12月": chỉ có trang ước tính price-base, không có món cụ thể có nguồn trong 48h.
+- Bài học: PS5 Slim nằm sát hoà vốn 4 ngày liền (+200 đến +500), giá kai Slim nhích từ 54.300 lên 55.200 nhưng giá bán lẻ cũng tăng theo; cơ hội thật vẫn chỉ đến từ bốc thăm hoặc giá gốc.
