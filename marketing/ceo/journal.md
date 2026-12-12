@@ -470,3 +470,8 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Áp dụng:** /guide/lich-san-hang/ thêm nhãn trạng thái tính trên trình duyệt theo ngày JST: "⏰ hết hạn hôm nay", "⏳ còn N ngày" (≤3), "🔜 chưa mở"/"🔜 sắp bán". Tính ở client để không sai khi web nghỉ build đêm. Playwright mobile OK, 0 lỗi JS. Không đụng 10 trang sản phẩm đang đo.
 - **Mốc trước:** lich-san-hang 3 lượt xem 05–11/12 (Cloudflare). Xem lại 19/12: lượt xem trang + guide_click tới trang này; cỡ mẫu nhỏ nên chỉ coi là tín hiệu.
 - **Bước tiếp:** 19/12 kiểm tra index 4 trang; chờ user chọn kênh mới (X JP đề xuất).
+
+### 12/12 Cố vấn GPT (lần đầu, user yêu cầu)
+- Hỏi ChatGPT (project Kaitoi, chat "Ưu tiên tăng thiết bị mới") với số thật 12/12. GPT: P0 SEO kỹ thuật + 30 trang chủ lực (mục tiêu +10–30 trang index), P1 X tiếng Nhật 2 bài/ngày (12:15 giá tăng, 20:30 so sánh tiệm; 5 máy mới/ngày từ X), P2 UTM + trang đích (bấm sang tiệm 15% → 20%). HOLD: thêm tiệm/crawler/tính năng/quảng cáo. Không tạo thêm trang AI hàng loạt.
+- Đồng ý: UTM, nhấn "chênh giữa tiệm", tập trung trang có sẵn; kiểm 20 URL mẫu (robots/canonical/hreflang/HTTP) trước khi xin index. Chưa đồng ý ngay: 2 bài X/ngày (bắt đầu 1 bài, user tự đăng), sửa nội dung 30 trang (10 trang đo cố định tới 21/12 → chỉ thêm internal link).
+- Đã làm: x_draft.py gắn utm_source=x + dòng "店により◯円の差". Cron cố vấn GPT 09:07 hằng ngày (45ce8d07).

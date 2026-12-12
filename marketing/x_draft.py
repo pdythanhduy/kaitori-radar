@@ -22,7 +22,7 @@ PICKS = [
     ("card", "box:30thcelebration", "ポケカ30th BOX"),
     ("card", "box:インフェルノx", "インフェルノX"),
 ]
-URL = "https://kaitoriprice.com/"
+URL = "https://kaitoriprice.com/?utm_source=x&utm_medium=social&utm_campaign=daily_price"  # GPT cố vấn 12/12: gắn UTM để đo X
 TAGS = "#買取 #買取価格"
 
 
@@ -32,8 +32,11 @@ def weight(s: str) -> int:
     return sum(2 if ord(c) > 0x2000 else 1 for c in s2) + (23 if URL in s else 0)
 
 
+CATS = {}
+
+
 def lines():
-    cats, out = {}, []
+    cats, out = CATS, []
     for cat, key, label in PICKS:
         if cat not in cats:
             cats[cat] = {it["key"]: it for it in json.loads((ROOT / f"site/data/cat/{cat}.json").read_text(encoding="utf-8"))}
@@ -46,11 +49,22 @@ def lines():
     return out
 
 
+def gap_line(cats):
+    """GPT cố vấn 12/12: nói rõ 'so sánh thì được thêm bao nhiêu' — món có chênh giữa tiệm lớn nhất trong PICKS."""
+    best = None
+    for cat, key, label in PICKS:
+        it = cats.get(cat, {}).get(key)
+        if it and it.get("spread") and it.get("n_shops", 0) >= 3 and (not best or it["spread"] > best[0]):
+            best = (it["spread"], label)
+    return f"{best[1]}は店により{best[0]:,}円の差💡" if best else ""
+
+
 def draft() -> str:
     now = datetime.now(JST)
     head = f"【本日の最高買取価格 {now.month}/{now.day} {now:%H}時】"
     body = lines()
-    tail = f"買取9店を毎時比較👇\n{URL}\n{TAGS}"
+    g = gap_line(CATS)
+    tail = (g + "\n" if g else "") + f"買取9店を毎時比較👇\n{URL}\n{TAGS}"
     while body and weight("\n".join([head, *body, tail])) > 280:
         body.pop()
     return "\n".join([head, *body, tail])
