@@ -56,3 +56,7 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 - Xoá + tạo lại 10 lịch (prompt nguyên văn lượt chạy gần nhất; CEO dùng prompt "Kaizen tới 1.000" trong crons.json theo commit e58f7d6a của user): Chuyển mạng 1円 9b971079 (13 9 T2,T5) · CEO d845495b (47 8) · săn trend 41b72e32 (47 11,17) · kiểm tra web mỗi giờ 160bece7 (52 9-22) · lịch săn hàng 抽選 2f3e44fd (13 8) · radar thị trường 9686ef36 (23 8) · radar HK fa55cc60 (33 13, không Telegram) · săn món có lời afce0004 (27 10, không --send) · giày bán lại ca400cd3 (43 10) · nghiên cứu đồ cũ Linx 5d908578 (17 11 T2,T5, nội bộ).
 - KHÔNG tạo lại: FB (Thảo Diệp/Thành Duy), 2 lịch X (X Osaka, PS5 Pro X), stock_watch (dừng 06/12).
 - Lượt gia hạn kế: 5564d76d → 18/12 7:41.
+
+## Cố vấn GPT 12/12
+- 45ce8d07 (7 9 * * *) — báo số ngày hôm qua cho ChatGPT project Kaitoi, ghi journal, làm ≤1 việc an toàn
+- a2eda5f3 (4 12 * * *) bản nháp X trưa; 8a5ef3a1 (19 20 * * *) bản nháp X tối so sánh tiệm — user tự đăng
