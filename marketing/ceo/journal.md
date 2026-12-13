@@ -485,3 +485,9 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Mốc & đo:** qpick_click có "📈" (mốc 0, vì trước đây 0 bấm giá ở "Hôm nay"); xem lại **20/12** (7 ngày). Giữ khối "Hôm nay" nguyên.
 - **Nhận xét phụ:** today.json chỉ build lại sau ~10:11, nên trước giờ đó khối biến động báo "chưa cập nhật" và chip không hiện — chấp nhận được.
 - **Bước tiếp:** 14/12 "Bán ở đâu hôm nay" + trang JP + PS5; 19/12 Search Console (index vs 50); X chờ user đăng.
+
+### 13/12 Cố vấn GPT
+- Gửi CEO DAILY REPORT 12/12 (40 lượt vào, 30 thiết bị, 15 mới, Google 0, X chưa đăng). GPT chấm "VÀNG": chuyển đổi khá hơn (bấm tiệm 10%) nhưng chưa tăng trưởng. Khuyên: P0 nút chia sẻ giá qua LINE/sao chép link có UTM (≥5 máy mới từ chia sẻ/tuần), P1 giảm tìm không ra 29% → <20%, P2 hiện chênh giữa tiệm trên trang sản phẩm. SEO: dồn link theo ngữ cảnh vào guide ポケカBOX → guide 18 Pro Max → /p/ box 30th; kiểm tra Googlebot có bị Cloudflare chặn không. HOLD thêm chip/tính năng không phục vụ tăng trưởng. Nhắc: X chưa đăng là vấn đề thực thi.
+- Đồng ý: chia sẻ có UTM (web chỉ có nút chia sẻ trong khối "Hôm nay", trang /p/ chưa có) — nhưng /p/ thuộc 10 trang đo tới 21/12 → làm từ 22/12. Đồng ý kiểm tra Googlebot. Chip 📈 hôm nay giữ thử 7 ngày (GPT OK), không thêm chip khác.
+- Đã làm: curl với UA Googlebot 5 URL ưu tiên + sitemap + robots → tất cả 200, nội dung đủ (10–17 KB). Giới hạn: giả UA không thay được Security Events của Cloudflare — xem log thật cần dashboard/GSC Crawl Stats (19/12).
+- Việc tới: 14/12 báo GPT trạng thái index/crawl 5 URL (GSC URL Inspection, nếu Chrome vào được); 22/12 nút chia sẻ LINE/copy trên /p/ có utm_source=share.
