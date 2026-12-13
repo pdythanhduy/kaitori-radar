@@ -476,3 +476,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Đồng ý: UTM, nhấn "chênh giữa tiệm", tập trung trang có sẵn; kiểm 20 URL mẫu (robots/canonical/hreflang/HTTP) trước khi xin index. Chưa đồng ý ngay: 2 bài X/ngày (bắt đầu 1 bài, user tự đăng), sửa nội dung 30 trang (10 trang đo cố định tới 21/12 → chỉ thêm internal link).
 - Đã làm: x_draft.py gắn utm_source=x + dòng "店により◯円の差". Cron cố vấn GPT 09:07 hằng ngày (45ce8d07).
 - 12/12 tối, user "ok làm theo gpt đi": (1) kiểm 20 URL mẫu: 200, canonical đúng, không noindex sai, robots Allow; trang /p/ ít tiệm đã noindex từ 20/11 → kỹ thuật ổn. (2) Phát hiện trang chủ JA/VI **0 link tới /p/** → 3700f022 chèn 30 link sản phẩm chủ lực vào chân trang chủ lúc build. Đo: số trang index 19/12 so 50, impressions 25/12 so 36. (3) X: bản nháp trưa (giá) + tối (so sánh tiệm, b04aa849), cron a2eda5f3 / 8a5ef3a1; user tự đăng. Đo: nguồn t.co/x.com + máy mới so 20,4.
+
+### 13/12/2026 (CEO Kaizen 08:47)
+- **Hôm qua 12/12 (trọn ngày):** Cloudflare 40 lượt vào / 92 lượt xem (11/12: 39/74). Thiết bị 30, **mới 15** (11/12: 11; TB 05–11/12: 20,4). Yahoo 3, Bing 2, Google 0; không rõ nguồn 35. Bấm sang tiệm 5; người vào từ link bấm tiệm 10% (7 ngày: 4%). Chưa có lượt từ t.co/x.com (bài X chưa đăng). "Vào từ link: x (2)" = ai đó mở /?q=x, không phải X.
+- **Tuần 06–12/12:** TB 59,4 lượt vào/ngày; 234 lượt thiết bị (TB 33,4/ngày), 130 máy mới — giảm so 05–11/12 (242 / 143). Yahoo 17, Google 0. Quay lại 44%. Vẫn dưới mốc 100/ngày.
+- **Nút thắt (xem lại hẹn 13/12):** mục "Hôm nay" 7 ngày hiện 146 lần, bấm giá **0**; chip 🔥 Hay xem được bấm 9 lần chỉ riêng 12/12. Bài học (quan sát từ chính web): khách bấm chip ngắn ở đầu trang, không cuộn xuống khối thẻ.
+- **Áp dụng:** app.js v=106 — món biến động mạnh nhất hôm nay (today.json movers[0]) thành 1 chip "📈 16e 256GB ▲2,800円" đầu hàng chip, link đúng món (JA/VI). Chỉ hiện khi today.json là ngày JST hôm nay. Playwright 390px ja/vi: chip hiện, bấm ra đúng 1 món, 0 lỗi JS, không tràn ngang. Không đụng 10 trang đo.
+- **Mốc & đo:** qpick_click có "📈" (mốc 0, vì trước đây 0 bấm giá ở "Hôm nay"); xem lại **20/12** (7 ngày). Giữ khối "Hôm nay" nguyên.
+- **Nhận xét phụ:** today.json chỉ build lại sau ~10:11, nên trước giờ đó khối biến động báo "chưa cập nhật" và chip không hiện — chấp nhận được.
+- **Bước tiếp:** 14/12 "Bán ở đâu hôm nay" + trang JP + PS5; 19/12 Search Console (index vs 50); X chờ user đăng.

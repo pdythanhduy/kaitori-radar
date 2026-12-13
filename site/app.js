@@ -188,7 +188,17 @@
     const err = todayMessage(t.error);
     todayRendered = true;
     paint(d ? todayMovers(d) : err, d ? todayEvents(d) : err, wl, Object.keys(mine.watch).length);
+    moverChip(d);
     if (!todayShown) { todayShown = true; window.kpTrack?.("today_show", { n: Object.keys(mine.watch).length ? "watch" : "nowatch" }); }
+  }
+  // 13/12: 7 ngày "Hôm nay" hiện 146 lần, bấm giá 0; chip 🔥 Hay xem được bấm ~9/ngày → đưa món biến động mạnh nhất thành 1 chip 📈 đầu hàng chip
+  function moverChip(d) {
+    const qp = $("#qpick"); if (!qp || !d || d.today !== jstDay()) return;
+    const m = (d.movers || []).find((x) => x && x.best && x.d); if (!m) return;
+    let a = qp.querySelector("a.qp-mv");
+    if (!a) { a = document.createElement("a"); a.className = "qp-mv"; qp.querySelector("span")?.after(a); }
+    a.href = todayItemUrl(m.name, m.id);
+    a.textContent = `📈 ${m.name.replace(/^iPhone /, "")} ${dYen(m.d)}`;
   }
   function pickTodayPane(button) {
     todayPane = button.dataset.tdPane;
