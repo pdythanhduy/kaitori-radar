@@ -1,4 +1,4 @@
-# Trend nhanh — 13/12/2026 17:25
+# Trend nhanh — 13/12/2026 18:17 (giá 18:11; không đổi so với lượt 17:25)
 
 ## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua, món hot ≥3 tiệm)
 - Hôm nay không món hot nào đổi ≥2% hay ≥3.000円. Lớn nhất: box スノーハザード / ストームエメラルダ / ハドウシーカー −300 (≈−4%, 1丁目/当番), スペシャルBOXヒロシマ +200
