@@ -1,23 +1,20 @@
-# Trend nhanh — 12/12/2026 18:00
+# Trend nhanh — 13/12/2026 17:25
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua, món ≥3 tiệm)
-- Máy ảnh PowerShot G7X MarkIII シルバー 149.000 → 179.000 (森森, +20%; ルデヤ 177.100) — giữ từ trưa
-- Mới chiều nay: iPhone 16e 256GB 109.500 → 112.300 (ゲストモバイル, +2,6%); tay cầm Pro Switch 2 Zelda 40周年 14.650 → 13.100 (−10,6%)
-- Box ポケカ cũ nhích đều ở 森森: ブラックボルト DX 20.500 → 21.300, ホワイトフレア DX 17.700 → 18.300, スノーハザード 9.400 → 9.800; 東坂 メガブレイブ 7.700 → 8.000
-- Box ポケセンセット メガブレイブ 13.000 → 16.000 chỉ ở 東坂 (tiệm khác 8.000–9.000) → bỏ, không phải trend chung
-- Giảm: Dyson V12 42.000 → 39.000, OM-1 12-100 302.500 → 295.800, WH-1000XM5 33.000 → 32.000
-- iPhone 18/Duo/17, Switch 2, PS5 máy: không món nào đổi ≥2% hay ≥3.000円
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua, món hot ≥3 tiệm)
+- Hôm nay không món hot nào đổi ≥2% hay ≥3.000円. Lớn nhất: box スノーハザード / ストームエメラルダ / ハドウシーカー −300 (≈−4%, 1丁目/当番), スペシャルBOXヒロシマ +200
+- iPhone 18 Pro Max 256GB 231.300 → 230.600 (森森, −700); Duo 256GB đứng 351.000 (ゲストモバイル)
+- 7 ngày (06 → 13/12): box 30th CELEBRATION 17.500 → 19.000 (+8,6%, 当番); Switch 2 国内版 54.500 → 55.500 (+1,8%, 1丁目); Duo 256 354.000 → 351.000 (−0,8%)
 - Bảng lời/lỗ: không mẫu nào đổi dấu so với hôm qua
 
-## 🗣 Đang hỏi/xem nhiều (web hôm nay)
-- 23 máy tới 18h (≈ cả ngày 11/12), 52% quay lại; bấm sang tiệm 4
-- Tìm: xiaomi (gõ mã MZB0 trên hộp — data không có, đã ghi journal), canon / kiss x10, g7 → máy ảnh đang được hỏi
-- Vào từ link: iPhone 18 Pro Max là chính
+## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 17h)
+- 16 máy (6 mới, 62% quay lại); 0 lượt tìm không ra
+- Tìm: カードセット 9種 (30th), ハドウシーカー, pokemon → box/thẻ Pokémon là chủ đề chính chủ nhật
+- Vào từ link: iPhone 18 Pro Max là chính; chip Hay xem 18 Pro Max / 17 Pro Max / Box 30th được bấm 7 lần
 
 ## 📰 Tin
-- Pokémon Center Online: kết quả bốc thăm 30th CELEBRATION FUTURISTIC BOX công bố 17/12 15:00, người trúng đặt hàng 17/12 15:00–22/12 16:59 (inside-games.jp 05/12) → đã thêm vào lịch săn hàng
-- Không có tin giá kai iPhone mới trong 48h
+- Không có tin 24–48h có nguồn về giá kai iPhone 18 hay ポケカ 再販 tuần này (WebSearch 13/12)
+- Đã có trong lịch: PCO công bố kết quả bốc thăm 30th FUTURISTIC 17/12 15:00; 楽天ブックス bốc thăm box One Piece hạn 14/12 9:59
 
 ## 🎯 Góc nội dung
-- "Trúng bốc thăm box 30th ngày 17/12: đặt hàng trước 22/12 16:59, giá kai box 30th hôm nay xem trên web"
-- Máy ảnh compact (G7X) đang lên giá mạnh ở 森森/ルデヤ — khách hỏi Canon nhiều hôm nay
+- "Box 30th CELEBRATION tăng 1 tuần liền: 17.500 → 19.000円 (+8,6%) — trước 17/12 (kết quả bốc thăm PCO) xem giá kai trên web"
+- iPhone 18 Pro Max / Duo đứng giá cả tuần (biến động < 1%) — so sánh tiệm vẫn là cách được thêm tiền (Duo chênh 21.000円 giữa tiệm)
