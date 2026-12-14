@@ -425,6 +425,17 @@ def cat_page(cat: str, its: list, n_all: int, updated: str, rk_html: str = "") -
         card_links = ('<nav class="toc" aria-label="ポケモンカードのガイド">'
                       '<a href="/guide/pokeca-box-kaitori/">ポケカBOXの買取価格・シュリンク条件</a>'
                       '<a href="/guide/pokemon-lottery/">ポケカの抽選・販売カレンダー</a></nav>')
+    # 14/12: /c/game (12 lượt xem/7 ngày) và /c/phone chưa có link tới guide JP cùng chủ đề (chỉ /c/card có) → thêm link ngữ cảnh cho SEO
+    GUIDE_LINKS = {
+        "phone": [("iphone-18-kaitori", "iPhone 18 Pro・Pro Max・Duoを一番高く売る方法"), ("iphone-17-kaitori", "iPhone 17・Air・16 買取価格比較")],
+        "game": [("switch2-kaitori", "Nintendo Switch 2 買取価格比較"), ("ps5-kaitori", "PS5・PS5 Pro 買取価格比較")],
+        "tablet": [("ipad-kaitori", "iPad 買取価格比較")],
+        "audio": [("airpods-kaitori", "AirPods Pro 3 買取価格比較")],
+    }
+    if cat in GUIDE_LINKS:
+        card_links = (f'<nav class="toc" aria-label="{e(label)}のガイド">'
+                      + "".join(f'<a href="/guide/{s}/">{e(t)}</a>' for s, t in GUIDE_LINKS[cat])
+                      + '</nav>')
     body = f"""<nav class="bc"><a href="/">トップ</a> › {e(label)}</nav>
 <h1>{e(label)}の買取価格比較</h1>
 <p class="lead">{e(label)}（新品・未開封）{n_all:,}商品のうち、複数店で比較できる{len(its):,}商品の最高買取価格です。絞り込み・並び替えは<a href="/?c={cat}">比較ツール</a>で。</p>

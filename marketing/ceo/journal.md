@@ -491,3 +491,14 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Đồng ý: chia sẻ có UTM (web chỉ có nút chia sẻ trong khối "Hôm nay", trang /p/ chưa có) — nhưng /p/ thuộc 10 trang đo tới 21/12 → làm từ 22/12. Đồng ý kiểm tra Googlebot. Chip 📈 hôm nay giữ thử 7 ngày (GPT OK), không thêm chip khác.
 - Đã làm: curl với UA Googlebot 5 URL ưu tiên + sitemap + robots → tất cả 200, nội dung đủ (10–17 KB). Giới hạn: giả UA không thay được Security Events của Cloudflare — xem log thật cần dashboard/GSC Crawl Stats (19/12).
 - Việc tới: 14/12 báo GPT trạng thái index/crawl 5 URL (GSC URL Inspection, nếu Chrome vào được); 22/12 nút chia sẻ LINE/copy trên /p/ có utm_source=share.
+
+### 14/12/2026 (CEO Kaizen 08:47)
+- **Hôm qua 13/12 (Chủ nhật, trọn ngày):** Cloudflare 29 lượt vào / 91 lượt xem (12/12: 40/92). Thiết bị 19, mới 7 (12/12: 15; TB 06–12/12: 18,6). Yahoo 0, Google 0, t.co/x.com 0; không rõ nguồn 29. Bấm sang tiệm 1. Quay lại 63%. Tìm không ra 0%.
+- **Tuần 07–13/12 vs tuần trước:** 387 lượt vào (TB 55,3/ngày); 216 lượt thiết bị (TB 30,9/ngày), **111 máy mới** — giảm tiếp (06–12/12: 234/130; 05–11/12: 242/143). Yahoo 15, Google 0, X 3. Quay lại 48%. Tìm không ra 20% (8/39; tất cả đã có xử lý: tên hộp 「」 sửa 12/12, mã BEE-S-KB6PA sửa 09/12). Vẫn dưới mốc 100/ngày.
+- **Trang được xem 7 ngày:** / 380, /vi/ 248, **/guide/pokeca-box-kaitori/ 14** (03–09/12: 7 từ Yahoo), /c/game/ 12, /c/card/ 9, /p/ box 30th 8, /guide/gia-kai-iphone-18-pro-max/ 7, lich-san-hang 2.
+- **Xem lại hẹn 14/12:** "Bán ở đâu hôm nay" 7 ngày: 2 lượt thấy, 0 mở, 0 xem giá tiệm → không có tín hiệu; giữ nguyên, không đầu tư thêm. PS5: PS5 デジタル CFI-22 được bấm sang PANDA/当番 4 lần/7 ngày; không có đợt bốc thăm PS5 Pro mới (ノジマ đóng 13/12).
+- **Nút thắt:** khách mới từ tìm kiếm (Google 0). GPT 13/12 khuyên dồn link ngữ cảnh vào trang guide. Quan sát: /c/card/ đã link sang guide ポケカBOX (trang này tăng gấp đôi), còn /c/phone/, /c/game/, /c/tablet/, /c/audio/ **không có link nào tới guide JP cùng chủ đề**.
+- **Học (価格.com, trang danh mục — https://kakaku.com/pc/ ):** trang danh mục đặt sẵn link "特集/ガイド/選び方" cạnh danh sách để người tìm kiếm đi tiếp và bot hiểu cụm chủ đề. Ứng dụng: link trang danh mục → guide cùng chủ đề (quan sát; tác động SEO là giả thuyết).
+- **Áp dụng:** radar/pages.py — /c/phone/ → iphone-18-kaitori, iphone-17-kaitori; /c/game/ → switch2-kaitori, ps5-kaitori; /c/tablet/ → ipad-kaitori; /c/audio/ → airpods-kaitori (cùng mẫu nav.toc như /c/card/). Không đụng 10 trang /p/ đang đo. Build local OK (2042 trang, sitemap 590).
+- **Mốc & đo:** 7 ngày 07–13/12: guide iphone-18-kaitori, iphone-17-kaitori, switch2-kaitori, ps5-kaitori, ipad-kaitori, airpods-kaitori (Cloudflare theo URL, mốc: iphone-18-kaitori 1, 5 trang còn lại 0); xem lại **21/12** lượt xem 6 guide này + 25/12 lượt hiển thị GSC.
+- **Bước tiếp:** X vẫn chưa đăng (chờ user chọn tài khoản); 17/12 PCO; 19/12 GSC index vs 50; 20/12 chip 📈.
