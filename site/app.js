@@ -1370,7 +1370,7 @@
   // chia sẻ 1 sản phẩm: link mở đúng món (theo ngôn ngữ đang dùng) + tên, giá cao nhất, tiệm
   async function shareItem(it) {
     if (!it) return;
-    const t = T(), url = location.origin + (lang === "vi" ? "/vi/" : "/") + "?q=" + encodeURIComponent(it.name);
+    const t = T(), url = location.origin + (lang === "vi" ? "/vi/" : "/") + "?q=" + encodeURIComponent(it.name) + "&utm_source=share&utm_medium=item";  // 14/12: đo máy mới từ link chia sẻ
     const text = t.shareText(it.name, yen(it.best), SH[it.best_shop]?.name || "");
     window.kpTrack?.("share", { item: it.name });
     if (navigator.share) { try { await navigator.share({ title: it.name, text, url }); return; } catch (err) { if (err && err.name === "AbortError") return; } }

@@ -48,7 +48,9 @@
     var q0 = new URLSearchParams(location.search).get("q");
     var ref = document.referrer ? new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./, "") : "";
     if (ref === location.hostname) ref = "";
-    if (q0 || ref) beacon("land", { search_term: q0 || "(trang chủ)", value: ref || "(trực tiếp)" });
+    // 14/12 (cố vấn GPT): link chia sẻ/X có utm_source → ghi nguồn "utm:share" khi trình duyệt không gửi referrer (LINE, app)
+    var us = new URLSearchParams(location.search).get("utm_source");
+    if (q0 || ref || us) beacon("land", { search_term: q0 || "(trang chủ)", value: ref || (us ? "utm:" + us.slice(0, 20) : "(trực tiếp)") });
     // 07/11/2026: điểm bỏ đi — khi rời trang (đóng tab/chuyển app), người vào từ link đã làm gì và ở bao lâu
     if (q0 || ref) {
       var t0 = Date.now(), act = "none", done = false;

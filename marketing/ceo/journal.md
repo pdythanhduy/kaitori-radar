@@ -502,3 +502,10 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Áp dụng:** radar/pages.py — /c/phone/ → iphone-18-kaitori, iphone-17-kaitori; /c/game/ → switch2-kaitori, ps5-kaitori; /c/tablet/ → ipad-kaitori; /c/audio/ → airpods-kaitori (cùng mẫu nav.toc như /c/card/). Không đụng 10 trang /p/ đang đo. Build local OK (2042 trang, sitemap 590).
 - **Mốc & đo:** 7 ngày 07–13/12: guide iphone-18-kaitori, iphone-17-kaitori, switch2-kaitori, ps5-kaitori, ipad-kaitori, airpods-kaitori (Cloudflare theo URL, mốc: iphone-18-kaitori 1, 5 trang còn lại 0); xem lại **21/12** lượt xem 6 guide này + 25/12 lượt hiển thị GSC.
 - **Bước tiếp:** X vẫn chưa đăng (chờ user chọn tài khoản); 17/12 PCO; 19/12 GSC index vs 50; 20/12 chip 📈.
+
+### 14/12 Cố vấn GPT
+- Gửi CEO DAILY REPORT 13/12 (29 lượt vào, 19 thiết bị, 7 mới; tuần 111 mới, giảm 3 tuần liền; Google 0, Yahoo 0, X 0). GPT chấm **ĐỎ — khủng hoảng thu hút khách mới**; nhắc tỷ lệ quay lại 63% cao là do khách mới ít, không phải giữ chân tốt hơn.
+- (a) Việc duy nhất trên web: chia sẻ giá sản phẩm (LINE/sao chép) có utm_source=share; KPI 7 ngày: 10 lượt chia sẻ, 5 máy mới từ link chia sẻ. (b) Sitemap: giữ 590 URL, không thu gọn (Google cho tới 50.000 URL; thu gọn không làm index nhanh hơn); sau 19/12 có thể tách sitemap-core để đo. Lưu ý: curl giả Googlebot chưa chứng minh Googlebot thật vào được → xem URL Inspection Live Test / Crawl Stats.
+- Đồng ý cả hai. Trả lời câu GPT hỏi: 590/2042 là do trang /p/ ít tiệm (<3) đã noindex từ 20/11 (cố ý, tránh trang mỏng).
+- Đã làm: web ĐÃ có nút chia sẻ trên thẻ món (bấm mở dòng → ⇪), 7 ngày chỉ 2 lượt, nhưng link không có UTM nên không đo được máy mới. app.js v=107: link chia sẻ thêm `utm_source=share&utm_medium=item`; ga.js v=14: sự kiện land ghi nguồn "utm:<nguồn>" khi không có referrer (LINE/app không gửi referrer) → đo được cả link X có UTM. Playwright 390px ja/vi: link đúng, land = utm:share, 0 lỗi JS, không tràn ngang. Không đụng 10 trang /p/ (nút trên /p/ để 22/12).
+- Đo: "Vào từ link" nguồn utm:share + sự kiện share; mốc 2 lượt share/7 ngày, 0 máy mới từ chia sẻ. Xem lại 21/12.
