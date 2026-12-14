@@ -733,6 +733,11 @@
     const landing = !!st.q && st.q === landQ && view.length > 0 && view.length <= 3;
     document.body.classList.toggle("landq", landing);
     renderFacets(); renderActive(); renderQuick(); paint(true);
+    const source = $("#st29-source");
+    source.hidden = base.length > 0 || !/^st[-\s]?29[-\s]?001$/i.test(st.q.normalize("NFKC"));
+    if (!source.hidden) source.textContent = lang === "vi"
+      ? "Dragon Star · Xem giá bản thường và bản parallel ↗"
+      : "ドラゴンスターで通常版・パラレル版の買取価格を見る ↗";
     // 11/12: người tìm "30" (box 30th) dừng ở trang chủ → link sang trang so giá box (注目BOX 30th/151, điều kiện シュリンク)
     let bg = $("#boxGuide");
     const showBg = !!st.q && view.slice(0, 5).some((i) => (i.key || "").startsWith("box:"));
@@ -798,6 +803,9 @@
       const [items] = await Promise.all([loadCat(cat), loadHist(cat)]);
       if (landItem !== item) return;
       base = items.filter((it) => idOf(it) === item);
+    } else if (CATS.card && /^(?:ワンピ(?:ース)?|one\s*piece)$/i.test(st.q.normalize("NFKC"))) {
+      const [items] = await Promise.all([loadCat("card"), loadHist("card")]);
+      base = items.filter((i) => i._f.brand === "ONE PIECE");
     } else if (st.q) {
       // từ lóng hay gõ trong nhóm FB: "18 prm" / "18pm" = 18 Pro Max, "ip18" = iPhone 18, gõ thiếu "iphon"
       // 12/12: dán nguyên tên hộp "ポケモンカードゲームMEGA 拡張パック「インフェルノX」ボックス" không ra (tên trên web chỉ là "インフェルノX") → lấy phần trong 「」
