@@ -807,6 +807,8 @@
         .replace(/^(ポケモンカード|ポケモン|ポケカ)(?=.)/, "").replace(/セット9個?|9個?セット/g, "9種セット").replace(/箱/g, "box")
         // 23/11: "ちぇき" (gõ hiragana) không ra; tên trên web là チェキ
         .replace(/ちぇき/g, "チェキ")
+        // 14/12: "ワンピ", "ヒロインズ", "ワンピースマガジン" không ra (tên trên web là ONE PIECE / Heroines / magazine)
+        .replace(/ワンピース|ワンピ/g, "onepiece").replace(/ヒロインズ?/g, "heroines").replace(/マガジン/g, "magazine")
         // 25/11: bộ gõ Telex lọt dấu khi gõ "powershot" ("poư", "poơers"); "psv1" = PowerShot V1
         .replace(/oơ/g, "ow").replace(/ơ/g, "ow").replace(/ư/g, "w").replace(/^ps(?=v\d)/, "powershot")
         // 30/11: "ベブレド" (gõ tắt) không ra; tên trên web là ベイブレード
