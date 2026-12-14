@@ -139,6 +139,34 @@
    "confirmed": false,
    "match": "Heroines Edition vol.2",
    "title_ja": "プレミアムバンダイ：ONE PIECEカード Heroines Edition vol.2【EB-05】2次発送分 抽選"
+  },
+  {
+   "kind": "lottery",
+   "date": "2026-12-15",
+   "end": "2026-12-16",
+   "time": "23:59",
+   "where": "イオンスタイルオンライン (online)",
+   "note": "Nhận đơn 15/12 11:00 – 16/12 23:59; chỉ thanh toán bằng thẻ AEON đứng tên mình; công bố ~12:00 23/12",
+   "src": "https://x.com/tennyobuyer/status/2132620306133258500",
+   "confirmed": false,
+   "cat": "pokemon",
+   "title": "イオンスタイルオンライン: bốc thăm box 拡張パック 30th CELEBRATION",
+   "match": "30th CELEBRATION",
+   "title_ja": "イオンスタイルオンライン：ポケモンカード 30th CELEBRATION 抽選販売"
+  },
+  {
+   "kind": "lottery",
+   "date": "2026-12-15",
+   "end": "2026-12-16",
+   "time": "23:59",
+   "where": "イオンスタイルオンライン (online)",
+   "note": "Nhận đơn 15/12 11:00 – 16/12 23:59; chỉ thanh toán bằng thẻ AEON đứng tên mình; công bố ~12:00 23/12",
+   "src": "https://x.com/tennyobuyer/status/2132620306133258500",
+   "confirmed": false,
+   "cat": "onepiece",
+   "title": "イオンスタイルオンライン: bốc thăm box One Piece 神の支配【OP-18】",
+   "match": "神の支配",
+   "title_ja": "イオンスタイルオンライン：ONE PIECEカード 神の支配【OP-18】抽選販売"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
