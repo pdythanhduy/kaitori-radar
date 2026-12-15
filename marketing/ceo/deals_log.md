@@ -93,3 +93,9 @@
 - Bộ lọc chặn đúng: DualSense Edge 30周年 không ghép với máy PS5; RF70-200 bỏ vì tiệm rẻ nhất là outlet.
 - WebSearch "定価 以上 買取 12月 新品 逆転": chỉ có trang ước tính chung (price-base, hikakaku), không có món cụ thể có nguồn 48h.
 - Bài học: danh sách gần hoà vốn gần như không đổi 2 ngày → thị trường đứng; quét hằng ngày ít thêm thông tin. Vẫn đề xuất (chờ user) quét cách ngày.
+
+### 15/12
+- Kiểm 125 món, **0 món** đạt ngưỡng (6/7 ngày gần nhất không có) → web không hiện mục mua rẻ. Gần hoà vốn: Xbox Series S 512GB +600 (14/12 +400, dưới ngưỡng), Switch 2 国内専用 −377 (14/12 −980, kai/giá bán xích lại), ATH-TWX9MK2 −439, PS5 Ghost of Yotei ゴールド −550 (mới vào danh sách), Switch 2 Zelda 40周年 −1.299.
+- Bộ lọc chặn đúng: DualSense Edge 30周年 (CFI-ZCP1J30) không ghép với máy PS5.
+- WebSearch "定価以上 買取 新品 12月": chỉ có bảng ước tính chung (price-base), không có món cụ thể có nguồn 48h.
+- Bài học: Switch 2 国内専用 chênh thu hẹp còn −377 — nếu kai lên thêm ~1.000円 có thể thành món lời đầu tiên của tuần; vẫn không đủ trừ phí đi lại. Vẫn đề xuất (chờ user) quét cách ngày.
