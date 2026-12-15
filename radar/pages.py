@@ -610,6 +610,15 @@ def build() -> int:
             "Japanese buyback (kaitori) price comparison for new, sealed products across major shops in Japan, updated hourly.", "",
             "## カテゴリ別 買取価格比較", ""]
     llms += [f"- [{CAT_JA[c]}の買取価格比較]({BASE}/c/{c}/): {n:,}商品" for c, n in cats_present]
+    # 15/12: ChatGPT bắt đầu dẫn khách (9 lượt 08–14/12, toàn vào trang chủ) → liệt kê guide JP để AI dẫn đúng trang chủ đề
+    built = {u for u, _ in urls}
+    LLMS_GUIDES = [("iphone-18-kaitori", "iPhone 18 Pro・Pro Max・Duoを一番高く売る方法"), ("iphone-17-kaitori", "iPhone 17・Air・16 買取価格比較"),
+                   ("pokeca-box-kaitori", "ポケカBOXの買取価格比較"), ("switch2-kaitori", "Nintendo Switch 2 買取価格比較"),
+                   ("ps5-kaitori", "PS5・PS5 Pro 買取価格比較"), ("ipad-kaitori", "iPad 買取価格比較"),
+                   ("airpods-kaitori", "AirPods Pro 3 買取価格比較"), ("yoyaku-kaitori", "予約買取とは？")]
+    g = [f"- [{t}]({BASE}/guide/{s}/)" for s, t in LLMS_GUIDES if f"/guide/{s}/" in built]
+    if g:
+        llms += ["", "## 買取ガイド（機種別）", ""] + g
     llms += ["", "## 注意", "", "- 価格は各店舗の公開ページから自動取得した参考値です。実際の買取額は各店舗でご確認ください。", ""]
     (SITE / "llms.txt").write_text(nl.join(llms), encoding="utf-8")
     print("pages:", n_pages, "categories:", len(cats_present), "sitemap urls:", len(head) + len(urls))

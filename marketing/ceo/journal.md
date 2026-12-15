@@ -510,3 +510,13 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Đồng ý cả hai. Trả lời câu GPT hỏi: 590/2042 là do trang /p/ ít tiệm (<3) đã noindex từ 20/11 (cố ý, tránh trang mỏng).
 - Đã làm: web ĐÃ có nút chia sẻ trên thẻ món (bấm mở dòng → ⇪), 7 ngày chỉ 2 lượt, nhưng link không có UTM nên không đo được máy mới. app.js v=107: link chia sẻ thêm `utm_source=share&utm_medium=item`; ga.js v=14: sự kiện land ghi nguồn "utm:<nguồn>" khi không có referrer (LINE/app không gửi referrer) → đo được cả link X có UTM. Playwright 390px ja/vi: link đúng, land = utm:share, 0 lỗi JS, không tràn ngang. Không đụng 10 trang /p/ (nút trên /p/ để 22/12).
 - Đo: "Vào từ link" nguồn utm:share + sự kiện share; mốc 2 lượt share/7 ngày, 0 máy mới từ chia sẻ. Xem lại 21/12.
+
+### 15/12/2026 (CEO Kaizen 08:47)
+- **Hôm qua 14/12 (thứ Hai, trọn ngày):** Cloudflare 44 lượt vào / 132 lượt xem (13/12: 29/91, +52%). Thiết bị 23, mới 11 (13/12: 19/7). Yahoo 7 lượt vào (sự kiện land), **ChatGPT 7 (utm:chatgpt.com, mới đo được từ ga.js v=14)**, coccoc 2, Google 0. Bấm sang tiệm 13 (13/12: 1). Tìm không ra 5 (One Piece: ワンピ/ヒロインズ/マガジン đã sửa 20:54 app.js v=108; st29-001 là thẻ lẻ chưa có hàng).
+- **Tuần 08–14/12 vs tuần trước:** 339 lượt vào (TB 48,4/ngày; 07–13/12: 387); 190 lượt thiết bị (27,1/ngày), **93 máy mới** — giảm tuần thứ 4 (111 → 93). Yahoo 22 lượt vào (07–13/12: 15) ↑; ChatGPT 9; Google 0. Bấm sang tiệm 35. Quay lại 51%. Vẫn dưới mốc 100/ngày.
+- **Trang 7 ngày (Cloudflare):** /guide/pokeca-box-kaitori/ 12, /c/game/ 11, /c/card/ 10, /c/phone/ 6, /guide/gia-kai-iphone-18-pro-max/ 5, iphone-18-kaitori 1. Yahoo vào trang chủ JP (14 land có l=ja).
+- **Nút thắt:** khách mới giảm, Google 0; nguồn mới duy nhất đang lên là ChatGPT (9/tuần) nhưng 100% vào trang chủ → AI chưa biết trang chủ đề.
+- **Học (nguồn chính thức: llmstxt.org — đề xuất /llms.txt):** file Markdown ở gốc web, mục H2 liệt kê link quan trọng kèm mô tả để mô hình AI chọn đúng trang. Quan sát: llms.txt của mình chỉ có 11 trang danh mục, không có guide nào. Ứng dụng (giả thuyết): thêm guide JP theo máy để ChatGPT dẫn thẳng vào trang chủ đề. Đã kiểm robots.txt Allow all; OAI-SearchBot/ChatGPT-User curl 200.
+- **Áp dụng:** radar/pages.py — llms.txt thêm mục "## 買取ガイド（機種別）" 8 guide JP (chỉ ghi slug có trong build). Build local OK (2049 trang, sitemap 590). Không đụng 10 trang /p/ đang đo.
+- **Mốc & đo:** ChatGPT 08–14/12 = 9 lượt vào, 100% trang chủ, 0 vào guide. Xem lại **22/12**: lượt từ chatgpt.com (referrer hoặc utm) và trang đích; mục tiêu ≥1 lượt vào /guide/ từ ChatGPT.
+- **Bước tiếp:** 16/12 xác nhận đợt イオン抽選 (confirmed); 17/12 PCO + Kaizen tiem-kaitori; 19/12 GSC; 21/12 6 guide + share UTM; X vẫn chờ user chọn tài khoản.
