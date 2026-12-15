@@ -768,14 +768,16 @@
     }
     if (document.body.classList.contains("side-open")) updApply();
   }
+  let renderVersion = 0;
   async function render() {
+    const version = ++renderVersion;
     if (st.q !== landQ) landItem = "";
     if (!st.q || st.q !== landQ) document.body.classList.remove("landq");
     // 12/11: gõ tên nhóm hàng chung chung tiếng Việt ("thẻ", "thẻ bài", "máy game") không ra món nào → mở thẳng nhóm hàng
     if (st.q) {
       const g = st.q.normalize("NFC").toLowerCase().replace(/\s/g, "");
       const vc = { "thẻ": "card", "thẻbài": "card", "thẻpokemon": "card", "thẻpokémon": "card", "pokemon": "card", "pokémon": "card", "hộpthẻ": "card", "boxpokemon": "card", "máygame": "game", "mayga": "game", "maygame": "game" }[g];
-      if (vc && CATS[vc]) { window.kpTrack?.("search_cat", { q: st.q, cat: vc }); st.q = ""; st.cat = vc; st.view = "cat"; }
+      if (vc && CATS[vc]) { window.kpTrack?.("search_cat", { search_term: st.q, value: vc }); st.q = ""; st.cat = vc; st.view = "cat"; }
     }
     const listMode = st.view === "cat" || !!st.q;
     $("#home").hidden = st.view !== "home" || !!st.q;
@@ -797,15 +799,17 @@
     const itemParam = landItem ? `&item=${encodeURIComponent(landItem)}&lang=${lang}` : "";
     pv(st.q ? "?q=" + encodeURIComponent(st.q) + itemParam : "?c=" + st.cat);
     $("#hint").textContent = "…";
-    if (!landItem && st.q && /^\d{8,14}$/.test(st.q.trim())) { if (await openByJan(st.q.trim(), "typed")) return; }
+    if (!landItem && st.q && /^\d{8,14}$/.test(st.q.trim())) {
+      if (await openByJan(st.q.trim(), "typed", version) || version !== renderVersion) return;
+    }
+    let results;
     if (landItem) {
       const item = landItem, cat = item.split("|", 1)[0];
       const [items] = await Promise.all([loadCat(cat), loadHist(cat)]);
-      if (landItem !== item) return;
-      base = items.filter((it) => idOf(it) === item);
+      results = items.filter((it) => idOf(it) === item);
     } else if (CATS.card && /^(?:ワンピ(?:ース)?|one\s*piece)$/i.test(st.q.normalize("NFKC"))) {
       const [items] = await Promise.all([loadCat("card"), loadHist("card")]);
-      base = items.filter((i) => i._f.brand === "ONE PIECE");
+      results = items.filter((i) => i._f.brand === "ONE PIECE");
     } else if (st.q) {
       // từ lóng hay gõ trong nhóm FB: "18 prm" / "18pm" = 18 Pro Max, "ip18" = iPhone 18, gõ thiếu "iphon"
       // 12/12: dán nguyên tên hộp "ポケモンカードゲームMEGA 拡張パック「インフェルノX」ボックス" không ra (tên trên web chỉ là "インフェルノX") → lấy phần trong 「」
@@ -838,6 +842,7 @@
       const hit = (s, any) => any ? toks.every((t) => s.includes(t)) : s.includes(q);
       // tìm trước trong mục lục nhỏ → chỉ tải những nhóm có kết quả
       sidx ||= await fetch("data/search.json" + bust).then((r) => r.json()).catch(() => null);
+      if (version !== renderVersion) return;
       const sn = sidx ? sidx.map(([c, n]) => [c, n.toLowerCase().replace(/\s/g, "")]) : null;
       const byTok = !!sn && (toks.length > 1 || toks0.length > 1 || toks[0] !== q) && !sn.some(([, n]) => hit(n, false));
       const cats = sn ? [...new Set(sn.filter(([, n]) => hit(n, byTok)).map(([c]) => c))] : Object.keys(CATS);
@@ -852,11 +857,14 @@
         const xiaomiCodes = modelNote.match(/\bMZB[A-Z\d]{4}JP\b/gi) || [];
         return [...listingCodes, ...xiaomiCodes];
       });
-      base = all.filter((i) => hit((i.name + i.key + (i._f.series || "") + "|" + codes(i).join("|")).toLowerCase().replace(/\s/g, ""), byTok));
+      results = all.filter((i) => hit((i.name + i.key + (i._f.series || "") + "|" + codes(i).join("|")).toLowerCase().replace(/\s/g, ""), byTok));
     } else {
-      base = (await Promise.all([loadCat(st.cat), loadHist(st.cat)]))[0];
+      [results] = await Promise.all([loadCat(st.cat), loadHist(st.cat)]);
     }
+    if (version !== renderVersion) return;
+    base = results;
     refresh();
+    return view.length;
   }
   let lastPv = null, sidx = null, landQ = "", landItem = "", viewedLandItem = false, priceSeen = false;
   function clearFilters() { for (const k in st.f) st.f[k].clear(); st.price = 0; st.multi = st.gap = false; }
@@ -1137,11 +1145,13 @@
   // ================= 📷 Quét mã vạch (JAN) trên hộp → giá 9 tiệm (tên tiếng Nhật trên hộp khó gõ)
   let janMap = null, scanStream = null, scanStop = null;
   const loadJan = async () => (janMap ||= await fetch("data/jan.json" + bust).then((r) => r.json()).catch(() => ({})));
-  async function openByJan(code, src) {
+  async function openByJan(code, src, version = renderVersion) {
     const V = lang === "vi", id = (await loadJan())[code];
+    if (src === "typed" && version !== renderVersion) return false;
     if (!id) { window.kpTrack?.("scan_miss", { search_term: code, value: src }); toast(V ? `Chưa có giá cho mã ${code}. Thử gõ tên sản phẩm nhé` : `${code} の買取価格はまだありません`); return false; }
     const cut = id.indexOf("|"), cat = id.slice(0, cut), key = id.slice(cut + 1);
     const it = CATS[cat] ? (await loadCat(cat)).find((i) => i.key === key) : null;
+    if (src === "typed" && version !== renderVersion) return false;
     if (!it) { toast(V ? `Chưa có giá cho mã ${code}` : `${code} の買取価格はまだありません`); return false; }
     window.kpTrack?.("scan_ok", { item: it.name, value: src });
     st.q = landQ = it.name; landItem = id; viewedLandItem = false;
@@ -1339,8 +1349,20 @@
   }, { passive: true });
   $("#scrim").addEventListener("click", () => { openSide(false); cgOpen(false); drOpen(false); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { openSide(false); cgOpen(false); drOpen(false); } });
-  let qT, qL; $("#q").addEventListener("input", (e) => { clearTimeout(qT); clearTimeout(qL); qT = setTimeout(() => { st.q = e.target.value.trim(); clearFilters(); render(); }, 250);
-    qL = setTimeout(() => { const v = e.target.value.trim(); if (v.length >= 2) window.kpTrack?.($("#empty").hidden ? "search" : "search_none", { search_term: v.slice(0, 80) }); }, 1500); });
+  let qT, qL, inputVersion = 0;
+  $("#q").addEventListener("input", (e) => {
+    clearTimeout(qT); clearTimeout(qL);
+    const q = e.target.value.trim(), version = ++inputVersion;
+    const reportAt = Date.now() + 1500;
+    qT = setTimeout(async () => {
+      st.q = q; clearFilters();
+      const count = await render();
+      if (q.length < 2 || count === undefined || version !== inputVersion || st.q !== q) return;
+      qL = setTimeout(() => {
+        if (st.q === q) window.kpTrack?.(count ? "search" : "search_none", { search_term: q.slice(0, 80) });
+      }, Math.max(0, reportAt - Date.now()));
+    }, 250);
+  });
   $("#more").addEventListener("click", () => paint(false));
   // bảng: bấm "Xem cả N tiệm" để mở danh sách giá tất cả tiệm của món đó
   $("#list").addEventListener("click", (e) => {
