@@ -520,3 +520,10 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Áp dụng:** radar/pages.py — llms.txt thêm mục "## 買取ガイド（機種別）" 8 guide JP (chỉ ghi slug có trong build). Build local OK (2049 trang, sitemap 590). Không đụng 10 trang /p/ đang đo.
 - **Mốc & đo:** ChatGPT 08–14/12 = 9 lượt vào, 100% trang chủ, 0 vào guide. Xem lại **22/12**: lượt từ chatgpt.com (referrer hoặc utm) và trang đích; mục tiêu ≥1 lượt vào /guide/ từ ChatGPT.
 - **Bước tiếp:** 16/12 xác nhận đợt イオン抽選 (confirmed); 17/12 PCO + Kaizen tiem-kaitori; 19/12 GSC; 21/12 6 guide + share UTM; X vẫn chờ user chọn tài khoản.
+
+### 15/12 Cố vấn GPT
+- Gửi CEO DAILY REPORT 14/12 (44 lượt vào, 23 thiết bị, 11 mới; tuần 93 mới, giảm 4 tuần; Yahoo 22/tuần ↑, ChatGPT 9, Google 0). GPT: vẫn **ĐỎ** nhưng có tín hiệu Yahoo/ChatGPT; nhắc ChatGPT mới đo từ 14/12 nên chưa kết luận là "đang tăng".
+- (1) Chỉ 1 việc cho AI search: khối trả lời bằng dữ liệu thật ngay dưới H1 của guide ポケカBOX và iPhone 18 (giá cao nhất, chênh tiệm, giờ cập nhật, link sản phẩm, HTML không cần JS); KHÔNG thêm schema riêng cho AI; llms.txt HOLD. KPI 22/12: ≥3 lượt ChatGPT vào thẳng guide/sản phẩm; bấm sang tiệm ≥45/tuần.
+- Đánh giá: kiểm HTML tĩnh thì **2 guide này đã có sẵn khối đó** (giờ cập nhật + giá cao nhất 30th/151, chênh tiệm lớn nhất Duo 1TB 40.000円, bảng so sánh) → không cần sửa. llms.txt đã thêm sáng nay (rủi ro thấp, giữ). OAI-SearchBot: robots Allow, curl 200.
+- (2) Yahoo dùng công nghệ tìm kiếm Google → SEO chung; việc cụ thể: xem trang đích Yahoo. Đã làm: 14 lượt land Yahoo 08–14/12 vào **trang danh mục** /c/pc/ 3, /c/phone/ 3, /c/camera/ 2, tablet/audio/game/card 1, /p/ 2. Không sửa gì hôm nay vì /c/ vừa thêm link guide 14/12 (tránh lẫn 2 thay đổi); xem lại 21/12 cùng đợt đo guide.
+- Việc cần user: chọn tài khoản X (GPT cũng ghi "chủ web cần quyết định").
