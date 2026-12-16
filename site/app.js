@@ -730,7 +730,8 @@
     cnt.brand = counts("brand", (i) => i._f.brand);
     view = sortItems(base.filter((i) => passes(i)));
     $("#hint").textContent = $("#mhint").textContent = st.q ? T().hintQ(st.q, view.length.toLocaleString()) : T().hintCat(T().cats[st.cat], view.length.toLocaleString(), CATS[st.cat]?.multi?.toLocaleString() || 0);
-    const landing = !!st.q && st.q === landQ && view.length > 0 && view.length <= 3;
+    // 16/12: link hay vào nhất (?q=iPhone 18 Pro Max, Duo) ra đủ 4 dung lượng → trước chỉ ≤3 nên không vào chế độ trả lời, thẻ giá thấp, không đo price_seen
+    const landing = !!st.q && st.q === landQ && view.length > 0 && view.length <= 4;
     document.body.classList.toggle("landq", landing);
     renderFacets(); renderActive(); renderQuick(); paint(true);
     const source = $("#st29-source");
