@@ -536,3 +536,9 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Áp dụng:** site/app.js — chế độ trả lời cho landing ?q= khi ≤**4** kết quả (trước ≤3); app.js v=111 (commit ba086163). Playwright: 18 Pro Max / Duo / 18promax 256 đều landq=True, thẻ giá đầu y=176px. Deploy đã kiểm (live v=111). Không đụng 10 trang /p/ đang đo (đây là trang chủ ?q=).
 - **Mốc & đo:** trước sửa (09–15/12): land 187, price_seen 55 (29%), bấm sang tiệm 5% người vào từ link; 15/12 riêng: 33 land, 2 seen, 6%. Xem lại **23/12** (7 ngày trọn 16–22/12): mục tiêu bấm sang tiệm ≥8% người vào từ link; price_seen tăng là do đo thêm (không tính là cải thiện).
 - **Bước tiếp:** hôm nay xác nhận đợt イオン抽選 (hạn 23:59) — hiện vẫn confirmed:false; 17/12 PCO + tiem-kaitori Osaka; 19/12 GSC; 21/12 6 guide + share UTM; 22/12 ChatGPT → /guide/; X vẫn chờ user chọn tài khoản.
+
+### 16/12 Cố vấn GPT
+- Gửi CEO DAILY REPORT 15/12 (46 lượt vào, 31 thiết bị, 16 mới; 7 ngày 80 mới, giảm 5 kỳ; ChatGPT 15/tuần, Yahoo 17, Google 0; người vào từ link bấm sang tiệm 5%; sửa landq ≤4). GPT: vẫn **ĐỎ**, nhắc các kỳ 7 ngày chồng lấn nên "5 tuần giảm" chưa phải 5 điểm độc lập.
+- (1) Thẻ trả lời nhanh: đề xuất đổi CTA thẻ đầu thành nút rộng "森森買取で価格を確認" — nhưng **chưa làm**, chờ 23/12 đánh giá riêng thay đổi landq ≤4, chưa đạt 8% mới thử CTA. Đồng ý (tránh lẫn 2 thay đổi).
+- (2) APPROVE Bing Webmaster Tools + IndexNow: xác minh site, gửi sitemap 590 URL, kiểm index 10 /p/ + 8 guide; IndexNow chỉ gửi URL có thay đổi, gom batch. Đánh giá: hợp lý (Bing đã có 2 lượt; IndexNow không cần tài khoản), nhưng Bing Webmaster cần đăng nhập tài khoản Microsoft của user và IndexNow là tích hợp thường trực với dịch vụ ngoài (thêm key file + bước ping trong CI) → **đưa vào đề xuất cho user, chưa tự làm**.
+- Hôm nay không sửa thêm (đã có 1 thay đổi UI sáng nay).
