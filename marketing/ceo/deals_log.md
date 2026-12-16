@@ -99,3 +99,10 @@
 - Bộ lọc chặn đúng: DualSense Edge 30周年 (CFI-ZCP1J30) không ghép với máy PS5.
 - WebSearch "定価以上 買取 新品 12月": chỉ có bảng ước tính chung (price-base), không có món cụ thể có nguồn 48h.
 - Bài học: Switch 2 国内専用 chênh thu hẹp còn −377 — nếu kai lên thêm ~1.000円 có thể thành món lời đầu tiên của tuần; vẫn không đủ trừ phí đi lại. Vẫn đề xuất (chờ user) quét cách ngày.
+
+### 16/12
+- Kiểm 126 món (価格.com 最安 vs giá kai cao nhất), **0 món mua < kai**; web không có mục 💰 hôm nay (deals: []).
+- Gần hoà vốn: PS5 Slim 日本語専用 CFI-2200B01 55.000 → kai 56.100 (+1.100, quá mỏng sau phí ship/thời gian); Xbox Series S 512GB +500 (15/12: +600); Switch 2 国内 −1.388 (15/12: −377, kai giảm); ゼルダ40周年 Switch 2 −1.490; PS5 CFI-2000A01 −3.000.
+- Mới so 15/12: PS5 Slim 日本語専用 vào nhóm gần hoà vốn (+1.100). Bộ lọc vẫn loại đúng DualSense Edge 30周年 (tên tiệm có "PS5").
+- WebSearch ("買取 価格 逆転 新品 今日", "定価 以上 買取 12月"): không có món cụ thể có nguồn 48h.
+- Bài học: nhóm game là nơi duy nhất còn sát/vượt giá kai; mức lời ≤1.100円 không đáng đưa lên web — giữ ngưỡng hiện tại.
