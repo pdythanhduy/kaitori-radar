@@ -196,7 +196,8 @@
     const qp = $("#qpick"); if (!qp || !d || d.today !== jstDay()) return;
     const m = (d.movers || []).find((x) => x && x.best && x.d); if (!m) return;
     let a = qp.querySelector("a.qp-mv");
-    if (!a) { a = document.createElement("a"); a.className = "qp-mv"; qp.querySelector("span")?.after(a); }
+    if (!a) { a = document.createElement("a"); a.className = "qp-mv"; }
+    qp.querySelector(lang === "vi" ? "a[data-qpick-18]" : "span")?.after(a);
     a.href = todayItemUrl(m.name, m.id);
     a.textContent = `📈 ${m.name.replace(/^iPhone /, "")} ${dYen(m.d)}`;
   }

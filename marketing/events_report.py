@@ -44,10 +44,23 @@ def fetch(days: int) -> list[dict]:
 
 def summary(day_from: str, day_to: str, top: int = 6) -> str:
     """Tóm tắt các sự kiện trong khoảng ngày (YYYY-MM-DD, tính cả 2 đầu)."""
-    days = (datetime.now(JST).date() - datetime.fromisoformat(day_from).date()).days + 1
-    rows = [x for x in fetch(max(1, days)) if day_from <= x["day"] <= day_to]
+    pilot_start, pilot_end = "2026-12-17", "2026-12-23"
+    qpick_period = pilot_start <= day_to <= pilot_end
+    fetch_from = min(day_from, pilot_start) if qpick_period else day_from
+    days = (datetime.now(JST).date() - datetime.fromisoformat(fetch_from).date()).days + 1
+    all_rows = fetch(max(1, days))
+    rows = [x for x in all_rows if day_from <= x["day"] <= day_to]
+    qpick_report = ""
+    if qpick_period:
+        counts = Counter()
+        for x in all_rows:
+            if pilot_start <= x["day"] <= day_to and x["p"] == "/vi/" and x["e"] in ("qpick_18_open", "qpick_18_shop"):
+                counts[x["e"]] += x["n"]
+        opens, shops = counts["qpick_18_open"], counts["qpick_18_shop"]
+        rate = f" ({shops / opens:.0%})" if opens else ""
+        qpick_report = f"🔥 Hay xem 18 Pro Max VI (17–{day_to[-2:]}/12): {opens} lượt mở kết quả, {shops} lượt có bấm sang tiệm{rate}"
     if not rows:
-        return "🧭 Hành vi: chưa có sự kiện nào (theo dõi mới bật từ 03/11)."
+        return qpick_report or "🧭 Hành vi: chưa có sự kiện nào (theo dõi mới bật từ 03/11)."
     by = defaultdict(Counter)
     for x in rows:
         a = x["a"].strip()
@@ -84,6 +97,8 @@ def summary(day_from: str, day_to: str, top: int = 6) -> str:
         out.append(f"🏪 Bán ở đâu hôm nay: {sum(by['today_sell'].values())} lượt mở từ Hôm nay; {view} lượt thấy, {shops} lượt xem giá tiệm, {reserve} lượt xem cách giữ giá")
     if by.get("qpick_click"):  # 10/11: chip "🔥 Hay xem" trên trang chủ
         out.append("🔥 Bấm chip Hay xem: " + ", ".join(f"{k} ({n})" for k, n in by["qpick_click"].most_common(6)))
+    if qpick_report:
+        out.append(qpick_report)
     if by.get("recent_click") or by.get("recent_show"):
         out.append(f"👀 Dải 'lần trước bạn xem': hiện {sum(by['recent_show'].values())} lần, bấm {sum(by['recent_click'].values())}")
     if by.get("osaka_price") or by.get("osaka_map"):

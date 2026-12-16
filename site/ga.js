@@ -32,7 +32,23 @@
     } catch (e) {}
   }
   window.kpTrack = function (name, params) { beacon(name, params); if (window.gtag) window.gtag("event", name, params || {}); };
+  // Dấu bấm chỉ dùng trong tab hiện tại, được xoá ngay khi trang kết quả đọc.
+  var qpickKey = "kp_qpick_18";
+  function isQpick18Result() {
+    return location.pathname === "/vi/" &&
+      new URLSearchParams(location.search).get("q") === "iPhone 18 Pro Max";
+  }
+  var qpick18Active = false;
+  try {
+    var qpickAt = Number(sessionStorage.getItem(qpickKey));
+    if (qpickAt) sessionStorage.removeItem(qpickKey);
+    if (qpickAt && Date.now() - qpickAt < 60000 && isQpick18Result()) {
+      qpick18Active = true;
+      beacon("qpick_18_open");
+    }
+  } catch (e) {}
   window.kpPage = function () {
+    if (qpick18Active && !isQpick18Result()) qpick18Active = false;
     if (window.gtag) window.gtag("event", "page_view", { page_location: location.href, page_title: document.title });
   };
 
@@ -102,9 +118,21 @@
     var card = a.closest(".card"), item = card ? (card.querySelector(".c-name") || {}).textContent : (document.querySelector("h1") || {}).textContent;
     if (/sponsored/.test(a.rel)) return window.kpTrack("affiliate_click", { program: a.textContent.replace("→", "").trim(), item: (item || "").trim().slice(0, 100) });
     var shop = a.matches("a.sh") ? (a.querySelector(".sn b") || {}).textContent : (a.closest(".pt") && a.host && a.host !== location.host) ? a.textContent : a.matches(".sbest") ? (a.querySelector("b") || {}).textContent : "";
-    if (shop) return window.kpTrack("shop_click", { shop: shop.trim(), item: (item || "").trim().slice(0, 100) });
+    if (shop) {
+      if (qpick18Active && a.closest("#list") && isQpick18Result()) {
+        qpick18Active = false;
+        beacon("qpick_18_shop", { shop: shop.trim() });
+      }
+      return window.kpTrack("shop_click", { shop: shop.trim(), item: (item || "").trim().slice(0, 100) });
+    }
     if (a.closest(".pt") && /^\/p\//.test(a.getAttribute("href") || "")) return window.kpTrack("guide_item", { item: a.textContent.trim().slice(0, 100) });  // 04/12: bấm mẫu trong bảng trang hướng dẫn (trước bị ghi nhầm là shop_click)
-    if (a.closest("#qpick")) return window.kpTrack("qpick_click", { item: a.textContent.trim() });  // 10/11: chip 🔥 Hay xem trên trang chủ
+    if (a.closest("#qpick")) {
+      if (live && location.pathname === "/vi/" && a.hasAttribute("data-qpick-18") &&
+          !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+        try { sessionStorage.setItem(qpickKey, String(Date.now())); } catch (err) {}
+      }
+      return window.kpTrack("qpick_click", { item: a.textContent.trim() });
+    }
     if (/\/guide\//.test(a.getAttribute("href") || "")) window.kpTrack("guide_click", { item: a.getAttribute("href") });
   }, true);
 
