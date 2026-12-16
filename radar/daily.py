@@ -167,6 +167,7 @@ def build(all_items: dict, all_hist: dict, shops: dict, updated: str, page, e, s
                         + ("<p class=\"small\">Bài hôm nay tự cập nhật mỗi giờ theo giá mới nhất.</p>" if d == today else ""))
                 th = "<tr><th>Món</th><th>Giá thu cao nhất</th><th>So hôm trước</th></tr>"
                 body = (f"{lead}<h2>Bảng giá các món hot</h2><div class=\"tw\"><table class=\"pt\"><thead>{th}</thead><tbody>{''.join(rows)}</tbody></table></div>"
+                        '<p><a href="/guide/gia-kai-30th-celebration/">Xem giá thu mua Pokémon 30th CELEBRATION tại từng tiệm →</a></p>'
                         f"<h2>Tăng mạnh trong ngày</h2>{mv_list(up, lang)}<h2>Giảm mạnh trong ngày</h2>{mv_list(dn, lang)}{extra(d, lang)}"
                         '<p class="cta"><a href="/vi/">Xem giá tất cả sản phẩm ở 9 tiệm →</a></p>'
                         '<p class="small">Giá là giá thu cao nhất công khai trên web các tiệm cho hàng mới chưa mở; giá thực tế có thể khác. '
@@ -182,6 +183,7 @@ def build(all_items: dict, all_hist: dict, shops: dict, updated: str, page, e, s
                         + ("<p class=\"small\">本日の記事は最新価格で毎時自動更新されます。</p>" if d == today else ""))
                 th = "<tr><th>商品</th><th>最高買取価格</th><th>前日比</th></tr>"
                 body = (f"{lead}<h2>注目商品の買取価格</h2><div class=\"tw\"><table class=\"pt\"><thead>{th}</thead><tbody>{''.join(rows)}</tbody></table></div>"
+                        '<p><a href="/guide/pokeca-box-kaitori/">30th CELEBRATION・ポケモンカード151の最新買取価格を店舗別に比較 →</a></p>'
                         f"<h2>値上がりした商品</h2>{mv_list(up, lang)}<h2>値下がりした商品</h2>{mv_list(dn, lang)}{extra(d, lang)}"
                         '<p class="cta"><a href="/">全商品の買取価格を比較する →</a></p>'
                         '<p class="small">各買取店の公開ページから自動取得した新品・未開封の最高買取価格です。実際の買取額は各店舗でご確認ください。</p>'

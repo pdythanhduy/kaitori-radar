@@ -229,13 +229,18 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
             ps = sorted(it["prices"].items(), key=lambda kv: -kv[1]["price"])
             s1, p1 = ps[0]
             name = e(it["name"])
-            link = f'<a href="/p/{it["_slug"]}/">{name}</a>' if it.get("_slug") else name
-            shr = [(e(shops.get(s, {}).get("name", s)), e(" ".join(p["note"].split()).split("。")[0][:30]))
-                   for s, p in ps if "シュリンク" in (p.get("note") or "")]
-            shr = [f"{a}「{b}」" for a, b in shr]
-            feat.append(f"<li><b>{link}</b>：最高 <b>{_yen(p1['price'])}</b>（{e(shops.get(s1, {}).get('name', s1))}・{len(ps)}店比較）"
-                        + (f"<br><small>シュリンク条件：{' / '.join(shr[:3])}</small>" if shr else "") + "</li>")
-        feat_html = (f'<h2>注目BOXの最高買取価格（{e(updated)}時点）</h2><ul class="tips">{"".join(feat)}</ul>' if feat else "")
+            quotes = []
+            for sid, offer in ps:
+                shop = e(shops.get(sid, {}).get("name", sid))
+                link = f'<a href="{e(offer["url"])}" target="_blank" rel="noopener nofollow">{shop}</a>' if offer.get("url") else shop
+                note = " ".join((offer.get("note") or "").split())
+                quotes.append(f"<tr><td>{link}</td><td>{_yen(offer['price'])}</td><td>{e(note) if note else '―'}</td></tr>")
+            detail = f'<p><a href="/p/{it["_slug"]}/">価格推移・商品詳細を見る →</a></p>' if it.get("_slug") else ""
+            feat.append(f'<section id="{k.split(":")[1]}"><h3>{name}の買取価格</h3>'
+                        f"<p>最高 <b>{_yen(p1['price'])}</b>（{e(shops.get(s1, {}).get('name', s1))}・{len(ps)}店比較）</p>"
+                        '<div class="tw"><table class="pt"><thead><tr><th>買取店</th><th>買取価格</th><th>店舗の条件</th></tr></thead>'
+                        f"<tbody>{''.join(quotes)}</tbody></table></div>{detail}</section>")
+        feat_html = (f'<h2>30th CELEBRATION・ポケモンカード151（{e(updated)}時点）</h2>{"".join(feat)}' if feat else "")
         body = f"""
 <p>ポケモンカードの未開封BOXは、<b>同じBOXでも買取店によって買取価格が異なります</b>。
 下の表は、複数の大手買取店が買取している人気BOXを、毎時自動で比較したものです（3店舗以上で価格がある商品）。</p>
@@ -251,8 +256,8 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
 </ol>
 <p class="cta"><a href="/c/card/">トレカ・ポケカBOXの買取価格をすべて見る →</a></p>"""
         write("/guide/pokeca-box-kaitori/",
-              "ポケカBOX買取価格比較｜未開封BOXを一番高く売れる店は？ - 買取プライス",
-              "ポケモンカードの未開封BOX（シュリンク付き）の買取価格を大手買取店で毎時比較。151・ブラックボルトなど人気BOXの最高買取価格と高く売るコツ。",
+              "ポケカBOX買取価格比較｜30th CELEBRATION・ポケモンカード151 - 買取プライス",
+              "30th CELEBRATION・ポケモンカード151の未開封BOXを買取店ごとに比較。毎時更新の買取価格と、各店が公表するシュリンクなどの条件を確認できます。",
               "ポケカBOXの買取価格比較｜一番高く売れる店は？",
               body,
               [("シュリンクなしのBOXも買い取ってもらえますか？", "店舗によっては買取可能ですが、多くの場合シュリンク付きより大きく減額されます。"),
