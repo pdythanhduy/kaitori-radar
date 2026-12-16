@@ -195,6 +195,22 @@
    "title": "ドラゴンスター (Osaka): bốc thăm box One Piece 神の支配【OP-18】",
    "match": "神の支配",
    "title_ja": "ドラゴンスター関西：ONE PIECEカード 神の支配【OP-18】抽選販売"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-16",
+   "end": "2026-12-21",
+   "time": "15:00",
+   "where": "ポケモンセンターオンライン",
+   "title": "Pokémon Center Online: công bố kết quả bốc thăm box 30th CELEBRATION (15:00) và デッキセット エーフィ・ブラッキー (17:00), người trúng đặt hàng tới 21/12",
+   "title_ja": "ポケセンオンライン：30th CELEBRATION BOX・デッキセット 抽選結果発表・購入期間",
+   "note": "Chỉ cho người đã đăng ký đợt 01–07/12; trúng thì tự đặt hàng tới 21/12 16:59, quá hạn là mất; BOX giao 10–25/4/2027",
+   "src": "https://www.inside-games.jp/article/2026/12/05/192133.html",
+   "confirmed": false,
+   "match": "30th CELEBRATION",
+   "end_time": "16:59",
+   "where_ja": "ポケモンセンターオンライン"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
