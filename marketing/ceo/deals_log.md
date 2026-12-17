@@ -106,3 +106,10 @@
 - Mới so 15/12: PS5 Slim 日本語専用 vào nhóm gần hoà vốn (+1.100). Bộ lọc vẫn loại đúng DualSense Edge 30周年 (tên tiệm có "PS5").
 - WebSearch ("買取 価格 逆転 新品 今日", "定価 以上 買取 12月"): không có món cụ thể có nguồn 48h.
 - Bài học: nhóm game là nơi duy nhất còn sát/vượt giá kai; mức lời ≤1.100円 không đáng đưa lên web — giữ ngưỡng hiện tại.
+
+### 17/12
+- Kiểm 126 món (価格.com 最安 vs giá kai cao nhất), **0 món mua < kai**; web không có mục 💰 hôm nay (deals: []).
+- Gần hoà vốn: PS5 Slim 日本語専用 CFI-2200B01 55.000 → kai 56.800 (**+1.800**, 16/12: +1.100 — kai tăng 700); Xbox Series S 512GB +800 (16/12: +500); ATH-TWX9MK2 −539; Switch 2 ゼルダ40周年 −1.474; α7R V −3.448; PS5 Ghost of Yotei −3.700.
+- Ra khỏi nhóm gần: Switch 2 国内 (16/12 −1.388). Bộ lọc vẫn loại đúng DualSense Edge 30周年 và RF70-200 hàng outlet.
+- WebSearch ("買取 価格 逆転 新品 今日", "定価 以上 買取 12月"): không có món cụ thể có nguồn 48h.
+- Bài học: PS5 Slim 日本語専用 tăng 2 ngày liền (+1.100 → +1.800) nhưng vẫn mỏng sau ship; nếu vượt +3.000 thì mới đáng hiện trên web.
