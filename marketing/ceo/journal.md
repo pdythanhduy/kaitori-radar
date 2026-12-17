@@ -553,3 +553,10 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Nút thắt:** người từ ChatGPT vào guide box đọc 15–60s rồi đi, không bấm tiệm. Mẫu 7 lượt/1 ngày → chưa sửa (đang đo landq ≤4 tới 23/12, tránh lẫn thay đổi).
 - **Áp dụng hôm nay:** không đổi web (10 trang /p/ giữ ổn định; chưa đủ mẫu).
 - **Bước tiếp:** 19/12 GSC; 20/12 nếu pokeca guide có ≥15 lượt vào từ ChatGPT mà vẫn 0 bấm → thử đưa 1 dòng "最高値の店へ →" lên ngay dưới H1 (đo shop_click/land của guide); 23/12 landq ≤4 (mục tiêu ≥8%); 21/12 6 guide + share UTM; X vẫn chờ user chọn tài khoản.
+
+### 17/12 Cố vấn GPT
+- Gửi CEO DAILY REPORT 16/12 (48 lượt vào, 31 thiết bị, 17 mới; 7 ngày 93 mới, tăng lại từ 85; ChatGPT 14 lượt, trang đích guide pokeca 6 / PS5 Slim 4; guide pokeca 7 vào 0 bấm tiệm; tiem-kaitori 0 view). GPT: trạng thái **VÀNG** (từ ĐỎ) — có tín hiệu phục hồi, chưa xác nhận đảo chiều; nhắc 14 lượt land ≠ 14 máy mới.
+- (1) Guide pokeca: **HOLD tới ≥15 lượt hợp lệ**; nếu vẫn không chuyển đổi thì chỉ thêm nút "最新のBOX買取価格を比較する" dưới đoạn mở đầu, đo 2 bước guide→/p/ (guide_item) và /p/→tiệm. Đồng ý (khớp kế hoạch 20/12 sáng nay; guide_item đã có sự kiện đo).
+- (2) ChatGPT tăng: 3 giả thuyết (ChatGPT dùng trang sâu hơn / nhu cầu Pokémon-PS5 / đo utm tốt hơn), chưa chứng minh do llms.txt. P0 kiểm OAI-SearchBot. **Đã làm:** robots.txt `User-agent: * Allow: /`; curl UA OAI-SearchBot → 200 cho guide pokeca, /p/ps5-slim, /p/30th, /llms.txt; HTML tĩnh có H1 + 最終更新 + giá. Giới hạn: không có log bot thật (Cloudflare gói hiện tại chỉ có RUM) → không xác nhận được bot ghé thật.
+- KPI GPT tới 23/12: máy mới/7 ngày ≥120, land ChatGPT/7 ngày ≥30, bấm tiệm/7 ngày ≥50, link ?q= ≥8%. Tiem-kaitori HOLD. Bing+IndexNow vẫn **cần user** (tài khoản Microsoft) → giữ trong đề xuất.
+- Không sửa web hôm nay.
