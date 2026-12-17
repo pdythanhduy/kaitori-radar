@@ -1,22 +1,22 @@
-# Trend nhanh — 16/12/2026 18:15 (giá 17:41–18:11)
+# Trend nhanh — 17/12/2026 12:20 (giá 11:41–12:11)
 
 ## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua, món hot ≥3 tiệm)
 - iPhone/Duo: không mẫu nào đổi ≥2% hay ≥3.000円 trong ngày
-- Box 30th CELEBRATION: 18.500 → 18.100 (−2,2%, ルデヤ dẫn); 1丁目 17.000, トバン/ほむら 17.500, モバイル一番 15.000 — sau công bố trúng bốc thăm PCO 15:00
-- FUTURISTIC BOX: モバイル一番 40.000 / トバン 39.500 / ルデヤ 35.000 (chênh 5.000)
-- OP-11 神速の拳: 23.000 → 21.000 (−8,7%, ルデヤ, giá 10:53); 1丁目 19.000
-- Game: PS Portal CFIJ-18100 35.000 (+6,1%, ルデヤ); tay cầm CFI-ZCT2JZI 15.100 (−3,8%)
-- Khác: α1 II 730.000 (−2,7%); MacBook Air MH5U4J/A 153.000 (+2%)
+- Box 30th CELEBRATION: cao nhất 17.500 (ルデヤ/ほむら; chiều 16/12 18.100) — 1丁目 16.000, モバイル一番/ケータイゴッド 15.000
+- FUTURISTIC BOX (PCO công bố trúng 15:00 hôm nay): モバイル一番 40.000 / トバン 37.500 (−2.000) / ルデヤ 35.000
+- Box khác: sv4a (シャイニートレジャーex) 15.200 (+2,7%, トバン); メガドリームex 10.500 (−2,8%); メガシンフォニア 7.400 (−2,6%)
+- Game: tay cầm CFI-ZCT2JZM 14.500 (+2,8%, 森森). Bỏ CFI-ZCT1J12 1.900→8.600 (giá hôm qua lỗi)
+- Bảng lời/lỗ: không đổi dấu; sát hoà vốn: 16 Pro 128 −100, Pixel 10a 256 +300, 17 Pro 512 / 16 Pro Max 256 +1.700
 
-## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 18h)
-- 22 máy (12 mới); 0 lượt tìm không ra
-- Vào từ link: trang chủ 12, iPhone 18 Pro Max 11 (+ "Iphone 18promax 256" 2, "256GB" 2), 17 Pro Max 1, Duo 1
-- Box 30th: chưa thấy lượt vào tăng sau 15:00 (1 lượt mở dòng)
+## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 12h)
+- 16 máy (7 mới); ChatGPT 5 lượt vào buổi sáng (TB cả ngày 3,7)
+- Vào từ link: trang chủ 5, iPhone 18 Pro Max 4 + "256GB" 4, box 30th 2; chip 18 Pro Max 3
+- Tìm không ra: chỉ mã vạch 6937224177819 (không có hàng)
 
 ## 📰 Tin
-- Không có tin 24–48h có nguồn về giá kai iPhone 18 / ポケカ (WebSearch 18:15); kết quả PCO 30th 16/12 đã ở lịch
-- Bài cũ đáng tham khảo: gori.me "iPhone Duo 売るといくら? 米国22%減、日本15%前後"
+- Không có tin 24–48h có nguồn về giá kai iPhone 18 / ポケカ再販 (WebSearch 12:20)
+- Lịch: PCO công bố kết quả FUTURISTIC 15:00 hôm nay, đặt hàng tới 22/12 16:59 (đã có trong lịch)
 
 ## 🎯 Góc nội dung
-- "Trúng box 30th? Giá kai hôm nay 18.100円 (ルデヤ), tiệm thấp nhất 15.000 — chênh 3.100円"
-- "FUTURISTIC BOX: chênh 5.000円 giữa tiệm (40.000 vs 35.000)"
+- "Trúng FUTURISTIC? Giá kai hôm nay cao nhất 40.000円 (モバイル一番), thấp nhất 35.000 — chênh 5.000円"
+- "Box 30th đã về 17.500円 (−600 từ chiều qua) — so 6 tiệm trước khi bán"
