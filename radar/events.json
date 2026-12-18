@@ -31,32 +31,6 @@
   },
   {
    "kind": "lottery",
-   "cat": "onepiece",
-   "date": "2026-12-04",
-   "end": "2026-12-10",
-   "time": "23:00",
-   "title": "プレミアムバンダイ: bốc thăm box 神の支配【OP-18】 (đợt 2, giao 01/2027)",
-   "where": "プレミアムバンダイ (online)",
-   "note": "1BOX 24 gói 5.760円; mỗi người 1 hộp; ai đã mua món này ở プレミアムバンダイ thì không được; kết quả giữa tháng 12",
-   "src": "https://p-bandai.jp/item/item-1000262408/",
-   "confirmed": true,
-   "match": "神の支配"
-  },
-  {
-   "kind": "lottery",
-   "cat": "pokemon",
-   "date": "2026-12-10",
-   "end": "2026-12-10",
-   "time": "20:00",
-   "title": "ジョーシン: bốc thăm 拡張パック 30th CELEBRATION tại tiệm",
-   "where": "Joshin các tiệm (nộp tại tiệm)",
-   "note": "Chỉ nộp tại tiệm; cần app Joshin hạng ゴールドスマイル trở lên; 1 người 1 lần, tối đa 20 gói",
-   "src": "https://x.com/lifeprep_list/status/2130800116177281123",
-   "confirmed": false,
-   "match": "30th CELEBRATION BOX"
-  },
-  {
-   "kind": "lottery",
    "cat": "pokemon",
    "date": "2026-12-11",
    "end": "2026-12-14",
@@ -211,6 +185,34 @@
    "match": "30th CELEBRATION",
    "end_time": "16:59",
    "where_ja": "ポケモンセンターオンライン"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-18",
+   "end": "2026-12-20",
+   "time": "23:59",
+   "title": "ホビーステーション Kansai: bốc thăm box ポケカ ハドウシーカー (tái bản)",
+   "where": "ホビーステーション 日本橋2s・神戸三宮・KYOTO (Kansai 3 tiệm)",
+   "where_ja": "ホビーステーション（日本橋2s・神戸三宮・KYOTO店）",
+   "note": "Nhận đơn 18/12 12:00 – 20/12 23:59; bắt buộc thẻ マイナンバーカード; chọn 1 trong 3 tiệm (Osaka: 日本橋2s). Theo tài khoản tổng hợp, kiểm tra trang tiệm trước khi đăng ký.",
+   "src": "https://x.com/search?q=%E3%83%9B%E3%83%93%E3%83%BC%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%20%E3%83%8F%E3%83%89%E3%82%A6%E3%82%B7%E3%83%BC%E3%82%AB%E3%83%BC&f=live",
+   "confirmed": false,
+   "match": "ハドウシーカー"
+  },
+  {
+   "kind": "lottery",
+   "cat": "onepiece",
+   "date": "2026-12-18",
+   "end": "2026-12-22",
+   "time": "23:59",
+   "title": "デクスタ (shop One Piece chính thức): bốc thăm box 神の支配【OP-18】",
+   "where": "ONE PIECEカードゲーム公式ショップ デクスタ (21 tiệm)",
+   "where_ja": "ONE PIECEカードゲーム公式ショップ・デクスタ（対象21店舗）",
+   "note": "Hạn 22/12 23:59; công bố 25/12 17:00; mua tại tiệm 03–06/01/2027 theo tiệm & giờ trúng; chọn 1 tiệm, 1 khung giờ. Theo tài khoản tổng hợp (ポケカレ！), kiểm tra trang chính thức.",
+   "src": "https://x.com/search?q=%E3%83%87%E3%82%AF%E3%82%B9%E3%82%BF%20OP-18%20%E6%8A%BD%E9%81%B8&f=live",
+   "confirmed": false,
+   "match": "神の支配"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
