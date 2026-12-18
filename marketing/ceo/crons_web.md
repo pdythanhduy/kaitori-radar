@@ -60,3 +60,8 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 ## Cố vấn GPT 12/12
 - 45ce8d07 (7 9 * * *) — báo số ngày hôm qua cho ChatGPT project Kaitoi, ghi journal, làm ≤1 việc an toàn
 - a2eda5f3 (4 12 * * *) bản nháp X trưa; 8a5ef3a1 (19 20 * * *) bản nháp X tối so sánh tiệm — user tự đăng
+
+### Gia hạn 19/12 08:45
+- Máy/phiên ngủ từ ~17/12 21:00 tới 19/12 08:43 → các lượt 18/12 dồn lại chạy một lần; CI update-prices vẫn chạy bình thường (index 18/12 22:41).
+- CronList: đủ 13 lịch lặp (MNP 9b971079, CEO d845495b, trend 41b72e32, hourly 160bece7, 抽選 2f3e44fd, radar 9686ef36, HK fa55cc60, deals afce0004, giày ca400cd3, Linx 5d908578, GPT 45ce8d07, X trưa a2eda5f3, X tối 8a5ef3a1) — còn sống, không tạo lại (CronCreate: lịch lặp hết hạn sau 30 ngày → ~11/01).
+- Lượt gia hạn kế: fe5bf926 (25/12 07:41, một lần). Không tạo lại FB / X Osaka / PS5 Pro X / stock_watch.
