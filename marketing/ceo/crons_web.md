@@ -65,3 +65,16 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 - Máy/phiên ngủ từ ~17/12 21:00 tới 19/12 08:43 → các lượt 18/12 dồn lại chạy một lần; CI update-prices vẫn chạy bình thường (index 18/12 22:41).
 - CronList: đủ 13 lịch lặp (MNP 9b971079, CEO d845495b, trend 41b72e32, hourly 160bece7, 抽選 2f3e44fd, radar 9686ef36, HK fa55cc60, deals afce0004, giày ca400cd3, Linx 5d908578, GPT 45ce8d07, X trưa a2eda5f3, X tối 8a5ef3a1) — còn sống, không tạo lại (CronCreate: lịch lặp hết hạn sau 30 ngày → ~11/01).
 - Lượt gia hạn kế: fe5bf926 (25/12 07:41, một lần). Không tạo lại FB / X Osaka / PS5 Pro X / stock_watch.
+
+### Giảm token 19/12 (user: "nên chạy ít lại để giảm token đi")
+| Lịch | Trước | Sau | ID mới |
+|---|---|---|---|
+| Kiểm tra web | 52 9-22 (14/ngày) | 52 10,14,18,22 (4/ngày) | 625bba55 |
+| Săn trend | 47 11,17 | 47 17 | 22e512d2 |
+| Radar HK | hằng ngày 13:33 | T2/T5 | 1ebeff67 |
+| Cố vấn GPT | hằng ngày 9:07 | T2/T5 | 2c95e691 |
+| Săn món có lời | hằng ngày 10:27 | T2/T4/T6 (bỏ WebSearch) | 17470783 |
+| Giày | hằng ngày 10:43 | T3/T6 | 27ab0453 |
+| Bản nháp X trưa/tối | hằng ngày | TẠM DỪNG (chưa có tài khoản X) | — |
+Giữ nguyên: radar thị trường 9686ef36, CEO d845495b, 抽選 2f3e44fd, MNP 9b971079 (T2/T5), Linx 5d908578 (T2/T5). Gia hạn kế: lượt một lần 25/12 07:41 (prompt mới, không tăng lại tần suất).
+Ước tính: ~32 lượt/ngày → ~11 lượt/ngày.
