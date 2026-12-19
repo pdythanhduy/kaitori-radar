@@ -213,6 +213,46 @@
    "src": "https://x.com/search?q=%E3%83%87%E3%82%AF%E3%82%B9%E3%82%BF%20OP-18%20%E6%8A%BD%E9%81%B8&f=live",
    "confirmed": false,
    "match": "神の支配"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-20",
+   "end": "2026-12-25",
+   "time": "20:00",
+   "title": "サポートチャンス Nipponbashi (Osaka): bốc thăm box 30th CELEBRATION",
+   "where": "サポートチャンス 日本橋 2 tiệm (Osaka, có オタロード店)",
+   "where_ja": "サポートチャンス 日本橋2店（大阪）",
+   "note": "Hạn 25/12 20:00; điều kiện: follow + repost bài X của tiệm (theo tài khoản tổng hợp だっと, kiểm tra X chính thức của tiệm).",
+   "src": "https://x.com/datto_TCG/status/2134432829761327257",
+   "confirmed": false,
+   "match": "30th CELEBRATION"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-19",
+   "end": "2026-12-21",
+   "title": "カードラボ NAMBA (Osaka): bốc thăm box 30th CELEBRATION",
+   "where": "カードラボ NAMBA店 (Osaka)",
+   "where_ja": "カードラボ NAMBA店（大阪）",
+   "note": "Nhận 19–21/12; điều kiện: follow + repost bài X của tiệm. Theo tài khoản tổng hợp だっと; trang tiệm c-labo.jp/blog/615762/.",
+   "src": "https://www.c-labo.jp/blog/615762/",
+   "confirmed": false,
+   "match": "30th CELEBRATION"
+  },
+  {
+   "kind": "online",
+   "cat": "onepiece",
+   "date": "2026-12-19",
+   "end": "2026-12-21",
+   "time": "23:00",
+   "title": "プレミアムバンダイ: bốc thăm box One Piece EAST BLUE【EB-06】",
+   "where": "プレミアムバンダイ (online)",
+   "where_ja": "プレミアムバンダイ",
+   "note": "Hạn 21/12 23:00; 1 box 5.760円, 1 người 1 box; công bố cuối 12, giao 01/2027 (phát hành 30/01/2027). Theo tài khoản tổng hợp, kiểm tra trang p-bandai.",
+   "src": "https://x.com/ramune_tcs/status/2134432771393114455",
+   "confirmed": false
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
