@@ -393,6 +393,7 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **06/12 (user: "nội dung hữu ích khiến người xem nán lại, muốn mở lại check"):** 7 ngày: 187 lượt vào từ link → 45% chỉ cuộn, 20% không làm gì (27 rời <5s), quay lại 32%. Bản tin giá mỗi ngày (/tin/, /news/) có sẵn nhưng **chưa có link từ trang chủ** → thêm link "📰 Bản tin giá mỗi ngày" dưới khối tăng/giảm (VI→/tin/, JP→/news/), đo bằng sự kiện `daily_open`. Playwright OK. **Xem lại 13/12:** daily_open/ngày, tỉ lệ quay lại.
 
 #### Tìm không ra – chưa có hàng
+- 19/12 (JP, trang chủ): "DM26-EX5" (デュエル・マスターズ — data chưa có món デュエマ nào) → không thêm. Lặp lại ≥2 ngày hoặc ≥3 lượt/tuần thì xem tiệm nào thu box デュエマ.
 - 17/12 09:54: quét/tìm mã vạch 6937224177819 (tiền tố 693 = hàng Trung Quốc, có thể là phụ kiện/điện thoại Trung Quốc) — không có trong data, tra web không ra sản phẩm → không thêm.
 - 16/12 19:54: quét mã vạch không ra 4582770059021, 4582770066609 (tiền tố JAN 4582770, không có trong data; tra web không ra sản phẩm; mã thứ 2 sai số kiểm tra EAN → có thể quét lỗi). Lặp lại ≥2 ngày thì tra tiền tố nhà sản xuất.
 - 14/12: "st29-001" (thẻ lẻ ST29 One Piece) — web chỉ có deck ST-29, không có thẻ lẻ
