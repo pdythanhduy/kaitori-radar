@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 18:11",
+ "updated": "2026-12-19 18:42",
  "shops": {
   "morimori": {
    "name": "森森買取",
@@ -60,7 +60,7 @@
   },
   "game": {
    "label": "ゲーム機",
-   "count": 623,
+   "count": 622,
    "multi": 289
   },
   "card": {
@@ -104,7 +104,7 @@
    "multi": 12
   }
  },
- "total": 9021,
+ "total": 9020,
  "status": {
   "mobile_ichiban:2": {
    "ok": true,
@@ -219,42 +219,42 @@
   "mobile_ichiban:1": {
    "ok": true,
    "n": 10,
-   "ts": "2026-12-19 18:11"
+   "ts": "2026-12-19 18:41"
   },
   "mobile_ichiban:3": {
    "ok": true,
    "n": 20,
-   "ts": "2026-12-19 18:11"
+   "ts": "2026-12-19 18:41"
   },
   "homura:box": {
    "ok": true,
    "n": 102,
-   "ts": "2026-12-19 18:11"
+   "ts": "2026-12-19 18:42"
   },
   "morimori:0301": {
    "ok": true,
    "n": 211,
-   "ts": "2026-12-19 18:07"
+   "ts": "2026-12-19 18:37"
   },
   "morimori:0101": {
    "ok": true,
    "n": 125,
-   "ts": "2026-12-19 18:07"
+   "ts": "2026-12-19 18:38"
   },
   "morimori:0104": {
    "ok": true,
    "n": 75,
-   "ts": "2026-12-19 18:08"
+   "ts": "2026-12-19 18:38"
   },
   "morimori:2401010": {
    "ok": true,
    "n": 7,
-   "ts": "2026-12-19 18:08"
+   "ts": "2026-12-19 18:38"
   },
   "morimori:2401001": {
    "ok": true,
    "n": 27,
-   "ts": "2026-12-19 18:08"
+   "ts": "2026-12-19 18:38"
   },
   "rudeya:full": {
    "ok": true,
@@ -264,7 +264,7 @@
   "rudeya:hot": {
    "ok": true,
    "n": 300,
-   "ts": "2026-12-19 18:08"
+   "ts": "2026-12-19 18:38"
   },
   "panda:full": {
    "ok": true,
@@ -287,29 +287,29 @@
    "ts": "2026-12-19 11:07"
   },
   "panda:hot": {
-   "ok": true,
-   "n": 338,
-   "ts": "2026-12-19 18:08"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='panda-kaitori.co.jp', port=443): Read timed out. (read timeout=40)",
+   "ts": "2026-12-19 18:38"
   },
   "guestmobile:hot": {
    "ok": true,
    "n": 143,
-   "ts": "2026-12-19 18:10"
+   "ts": "2026-12-19 18:40"
   },
   "toban:hot": {
    "ok": true,
    "n": 1190,
-   "ts": "2026-12-19 18:10"
+   "ts": "2026-12-19 18:40"
   },
   "keitaigod:hot": {
    "ok": true,
    "n": 295,
-   "ts": "2026-12-19 18:11"
+   "ts": "2026-12-19 18:41"
   },
   "ichome:hot": {
    "ok": true,
    "n": 411,
-   "ts": "2026-12-19 18:11"
+   "ts": "2026-12-19 18:42"
   },
   "ichome:full": {
    "ok": true,
