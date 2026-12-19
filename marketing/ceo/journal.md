@@ -572,3 +572,9 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Nút thắt:** Google — 681 URL Google đã biết nhưng không lập chỉ mục; khách mới đang đến từ ChatGPT/Yahoo, không từ Google.
 - **Áp dụng hôm nay:** không đổi web (đợt đo 10 /p/ tới 21/12; landq ≤4 đo tới 23/12; guide pokeca chờ 20/12).
 - **Bước tiếp:** 20/12 quyết định nút guide pokeca; 21/12 hết đợt đo 10 /p/ → xem các URL "Đã thu thập – chưa lập chỉ mục" mẫu 10 cái, chọn sửa nội dung mỏng/trùng; 22/12 ChatGPT; 23/12 landq; 25/12 GSC. Đề xuất user: Bing Webmaster + IndexNow; máy không ngủ đêm.
+
+### 19/12 Cố vấn GPT
+- Gửi báo cáo 17–18/12 (40/25 và 34/18 thiết bị/mới; 7 ngày 109 mới, +17%; ChatGPT 44/tuần, Yahoo 27; bấm tiệm 48; GSC 50/778 index). GPT: **VÀNG — đang phục hồi**.
+- (1) Google: chọn **A** — 22/12 lấy 10 URL "đã thu thập – chưa index" (cả trang nhiều/ít tiệm), kiểm canonical/HTML/trùng/giá; sửa 5 URL có vấn đề rõ, giữ 5 làm đối chứng; đánh giá 05/01/2027. Không B (trang 1–2 tiệm chưa chắc vô giá trị), không C (gộp URL có thể hại trang đang nhận ChatGPT). Đồng ý.
+- (2) Ưu tiên trang đích ChatGPT hơn guide từ 22/12: P0 /p/ PS5 Pro, P1 AirPods Pro 3 + box 30th, P2 guide pokeca + Switch 2; trước hết kiểm màn hình đầu mobile có giá cao nhất + tiệm + nút sang tiệm. Đồng ý (sau 21/12, hết đợt đo 10 /p/).
+- Không sửa web hôm nay.
