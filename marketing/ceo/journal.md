@@ -561,3 +561,14 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - (2) ChatGPT tăng: 3 giả thuyết (ChatGPT dùng trang sâu hơn / nhu cầu Pokémon-PS5 / đo utm tốt hơn), chưa chứng minh do llms.txt. P0 kiểm OAI-SearchBot. **Đã làm:** robots.txt `User-agent: * Allow: /`; curl UA OAI-SearchBot → 200 cho guide pokeca, /p/ps5-slim, /p/30th, /llms.txt; HTML tĩnh có H1 + 最終更新 + giá. Giới hạn: không có log bot thật (Cloudflare gói hiện tại chỉ có RUM) → không xác nhận được bot ghé thật.
 - KPI GPT tới 23/12: máy mới/7 ngày ≥120, land ChatGPT/7 ngày ≥30, bấm tiệm/7 ngày ≥50, link ?q= ≥8%. Tiem-kaitori HOLD. Bing+IndexNow vẫn **cần user** (tài khoản Microsoft) → giữ trong đề xuất.
 - Không sửa web hôm nay.
+
+### 19/12/2026 (CEO Kaizen 08:47 — lượt 18/12 bị lỡ do máy ngủ 17/12 21:00 → 19/12 08:43)
+- **17/12 (thứ Năm, trọn ngày):** Cloudflare 78 lượt vào / 132 xem. Thiết bị **40, mới 25** — cao nhất từ đầu tháng 12. Land: trực tiếp 32, **ChatGPT 13**, **Yahoo 8**, Bing 1, Google 0. Bấm sang tiệm 8.
+- **18/12 (thứ Sáu):** Cloudflare 55 / 129. Thiết bị 34, mới 18. Land: trực tiếp 32, ChatGPT 7 (utm 5 + ref 1 + utm:openai 1), Yahoo 4, coccoc 3, duckduckgo 1. Bấm sang tiệm **11**.
+- **7 ngày 12–18/12:** 208 lượt thiết bị (29,7/ngày), **109 máy mới** (10–16/12: 93; 11–17/12: 102), bấm sang tiệm 48 (10–16: 40). Tăng 3 kỳ liên tiếp; vẫn dưới mốc 100/ngày.
+- **Search Console (19/12, property https://kaitoriprice.com/; property domain không có quyền):** 28 ngày tới 17/12: 5 click / 28 hiển thị, CTR 17,9%, vị trí TB 40 (13/12: 6/36 → giảm). Lập chỉ mục (cập nhật 14/12): **50 được lập chỉ mục**, 728 chưa: "Đã phát hiện – chưa lập chỉ mục" 545, "Đã thu thập – chưa lập chỉ mục" 136, canonical thay thế 22, chuyển hướng 18, 404 6, noindex 1. Truy vấn có hiển thị: オーパ 買取相場 3, 買取 プレミア 2, 買取ナビ 2, 携帯 電話 買取 価格 1…
+- **ChatGPT 17–18/12 trang đích:** /p/playstation5-pro 6, /p/airpods-pro-3 3, guide pokeca 3, /p/30th 3, /p/x 3, /p/switch2 2 → ChatGPT dẫn vào trang sản phẩm sâu, không chỉ trang chủ. Guide pokeca tổng 16–18/12: 9 lượt ChatGPT + 1 Bing (<15 → vẫn HOLD tới 20/12).
+- **Học (nguồn chính thức: イオシス買取 価格表 https://k-tai-iosys.com/pricelist/smartphone/iphone/iphone18-pro-max/):** 1 trang bảng giá cho cả dòng máy (mọi dung lượng/màu/tình trạng trên 1 URL), mỗi mẫu có trang con. Ứng dụng: Google chỉ lập chỉ mục 50/778 trang → gom tín hiệu vào ít trang "dòng máy" (vd /guide/iphone-18-kaitori/) có thể hợp hơn tạo thêm /p/; chờ sau 21/12 (hết đợt đo 10 /p/).
+- **Nút thắt:** Google — 681 URL Google đã biết nhưng không lập chỉ mục; khách mới đang đến từ ChatGPT/Yahoo, không từ Google.
+- **Áp dụng hôm nay:** không đổi web (đợt đo 10 /p/ tới 21/12; landq ≤4 đo tới 23/12; guide pokeca chờ 20/12).
+- **Bước tiếp:** 20/12 quyết định nút guide pokeca; 21/12 hết đợt đo 10 /p/ → xem các URL "Đã thu thập – chưa lập chỉ mục" mẫu 10 cái, chọn sửa nội dung mỏng/trùng; 22/12 ChatGPT; 23/12 landq; 25/12 GSC. Đề xuất user: Bing Webmaster + IndexNow; máy không ngủ đêm.
