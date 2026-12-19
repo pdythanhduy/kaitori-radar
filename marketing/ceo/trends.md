@@ -1,21 +1,21 @@
-# Trend nhanh — 17/12/2026 18:20 (giá 17:41–18:11)
+# Trend nhanh — 19/12/2026 18:25 (giá 18:08–18:11)
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua, món hot ≥3 tiệm)
-- iPhone 18 Pro Max 2TB: 392.000 → 395.000 (+3.000, 1丁目; tuần 390.000). Các mẫu iPhone/Duo khác không đổi ≥2%
-- Box 30th CELEBRATION: 17.600 → 17.000 (−3,4%, トバン/ほむら; sáng nay 17.500; tuần 19.000 → −10,5%). ルデヤ 16.500, 1丁目 16.000, モバイル一番/ケータイゴッド 15.000
-- FUTURISTIC BOX sau công bố PCO 15:00: chưa đổi — モバイル一番 40.000 / トバン 37.500 / ルデヤ 35.000 (chênh 5.000)
-- Box khác: sv4a 15.200 (+2,7%); メガシンフォニア 7.400 (−2,6%); ハドウシーカー 6.050 (−2,4%)
-- Bỏ CFI-ZCT1J12 1.900→8.600 (giá hôm qua lỗi). Bảng lời/lỗ: không đổi dấu (16 Pro 128 −100, Pixel 10a 256 +300)
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 18/12)
+- iPhone 18/Duo/17, Switch 2, PS5: không mẫu nào đổi ≥2% hay ≥3.000円
+- Box tăng: ブラックボルトDX 20.500 → 21.600 (+5,4%, ほむら; 1丁目 18.000 → chênh 3.600); sv5k 10.300 → 10.700 (+3,9%, トバン); sv4a 15.400 → 15.800 (+2,6%)
+- Box giảm: サイバージャッジ 9.500 → 8.800 (−7,4%, 1丁目); ニンジャスピナー 7.500 → 7.100 (−5,3%, トバン); sv5a 10.000 → 9.600 (−4,0%; tuần 12.200 → −21%)
+- Box 30th: 17.000 (トバン/ほむら), không đổi so với 17/12; thấp nhất 15.000 (モバイル一番/ケータイゴッド)
+- AirPods Max 2 ミッドナイト: 61.500 → 64.500 (+4,9%, モバイル一番); iPad Air 13 M4 256: 153.000 (+2%, 森森)
 
 ## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 18h)
-- 26 máy (13 mới; hôm qua cùng giờ 21/11); ChatGPT vẫn vào đều
-- Vào từ link: trang chủ 8, iPhone 18 Pro Max 7 + "256GB" 5 + "18promax 256" 4, box 30th 3
-- Sau 15:00 FUTURISTIC chỉ 1 lượt mở dòng; tìm không ra chỉ mã vạch 6937224177819
+- 31 máy (22 mới, 9 quay lại); nguồn: Yahoo 6, ChatGPT 5, Bing 1
+- Vào từ link: trang chủ 13, "Iphone 18promax 256" 5, 30th 3; tìm: instax mini evo (3), iPhone 18 Pro 256/512/2TB
+- Quét ra giá: iPhone 18 Pro 256 (6), instax mini Evo (6+2) → instax đang được hỏi nhiều; tìm không ra 0%
 
 ## 📰 Tin
-- Không có tin 24–48h có nguồn về giá kai iPhone 18 / ポケカ (WebSearch 18:20)
-- Tham khảo cũ: スニダン — FUTURISTIC giá kai từ 63.000 (13/10) xuống 40.000 (02/12)
+- gori.me: iPhone Duo bán lại mất ~15% ở Nhật, ~22% ở Mỹ — https://gori.me/iphone/iphone-news/172617
+- Không thấy lịch 抽選 ポケカ mới 24–48h (楽天 MEGA đóng 14/12, giao 25–29/12 — famitsu)
 
 ## 🎯 Góc nội dung
-- "Box 30th giảm 10% trong tuần (19.000 → 17.000円) — tiệm cao nhất vs thấp nhất chênh 2.000円"
-- "Trúng FUTURISTIC hôm nay? Cao nhất 40.000円 (モバイル一番), thấp nhất 35.000"
+- "Box ブラックボルトDX lên 21.600円 — tiệm cao nhất và thấp nhất chênh 3.600円"
+- "instax mini Evo bán được bao nhiêu? So 4 tiệm" (đang được tìm/quét nhiều hôm nay)
