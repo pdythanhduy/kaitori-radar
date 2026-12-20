@@ -1,21 +1,21 @@
-# Trend nhanh — 19/12/2026 18:25 (giá 18:08–18:11)
+# Trend nhanh — 20/12/2026 18:20 (giá ~18:10, Chủ nhật)
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 18/12)
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 19/12)
 - iPhone 18/Duo/17, Switch 2, PS5: không mẫu nào đổi ≥2% hay ≥3.000円
-- Box tăng: ブラックボルトDX 20.500 → 21.600 (+5,4%, ほむら; 1丁目 18.000 → chênh 3.600); sv5k 10.300 → 10.700 (+3,9%, トバン); sv4a 15.400 → 15.800 (+2,6%)
-- Box giảm: サイバージャッジ 9.500 → 8.800 (−7,4%, 1丁目); ニンジャスピナー 7.500 → 7.100 (−5,3%, トバン); sv5a 10.000 → 9.600 (−4,0%; tuần 12.200 → −21%)
-- Box 30th: 17.000 (トバン/ほむら), không đổi so với 17/12; thấp nhất 15.000 (モバイル一番/ケータイゴッド)
-- AirPods Max 2 ミッドナイト: 61.500 → 64.500 (+4,9%, モバイル一番); iPad Air 13 M4 256: 153.000 (+2%, 森森)
+- Box giảm nhẹ (không box nào ≥5%): インフェルノX 15.000 → 14.300 (−4,7%, 森森); アビスアイ 7.500 → 7.200 (−4,0%, トバン); ストムエメラルダ 6.600 → 6.400 (−3,0%); sv4a 15.800 → 15.400 (−2,5%)
+- Box 30th: 17.100 (トバン/ほむら, +100 so 19/12); thấp nhất 15.000 (モバイル一番/ケータイゴッド) → chênh 2.100
+- Khác: Galaxy Z Fold7 512GB (SM-F966Q) 233.200 → 210.500 (−9,7%, ゲストモバイル — 1 tiệm, cần xem lại hôm sau); ống kính 16-35mm 263.500 (+3,3%, パンダ)
+- Bảng lời/lỗ: không thấy mẫu hot đổi dấu
 
 ## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 18h)
-- 31 máy (22 mới, 9 quay lại); nguồn: Yahoo 6, ChatGPT 5, Bing 1
-- Vào từ link: trang chủ 13, "Iphone 18promax 256" 5, 30th 3; tìm: instax mini evo (3), iPhone 18 Pro 256/512/2TB
-- Quét ra giá: iPhone 18 Pro 256 (6), instax mini Evo (6+2) → instax đang được hỏi nhiều; tìm không ra 0%
+- 29 máy (16 mới, 13 quay lại = 44%); Yahoo 4, ChatGPT 1 (Chủ nhật thấp)
+- Vào từ link: trang chủ 5, box 30th 4, iPhone 18 Pro Max 256 4, iPhone 17 Pro Max 2
+- Chip Hay xem: 17 Pro Max 3, 18 Pro Max 2; chip instax mới (từ trưa) chưa có lượt bấm
 
 ## 📰 Tin
-- gori.me: iPhone Duo bán lại mất ~15% ở Nhật, ~22% ở Mỹ — https://gori.me/iphone/iphone-news/172617
-- Không thấy lịch 抽選 ポケカ mới 24–48h (楽天 MEGA đóng 14/12, giao 25–29/12 — famitsu)
+- Không có tin 24–48h có nguồn về giá kai iPhone 18 / ポケカ (WebSearch 18:20)
+- Tham khảo (không rõ ngày): báo nước ngoài (Kotaku, SI.com) cho rằng thẻ lẻ 30th CELEBRATION ra nhiều nên giá thẻ lẻ giảm — chưa thấy ảnh hưởng tới giá kai box ở Nhật
 
 ## 🎯 Góc nội dung
-- "Box ブラックボルトDX lên 21.600円 — tiệm cao nhất và thấp nhất chênh 3.600円"
-- "instax mini Evo bán được bao nhiêu? So 4 tiệm" (đang được tìm/quét nhiều hôm nay)
+- "Box 30th: tiệm cao nhất 17.100円, thấp nhất 15.000 — chọn đúng tiệm lời thêm 2.100円"
+- "インフェルノX giảm 4,7% trong ngày — 森森 vẫn cao nhất 14.300円, ルデヤ 11.800"
