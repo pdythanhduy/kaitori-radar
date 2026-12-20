@@ -17,20 +17,6 @@
   },
   {
    "kind": "lottery",
-   "cat": "game",
-   "date": "2026-12-01",
-   "end": "2026-12-13",
-   "end_time": "23:59",
-   "time": "23:59",
-   "title": "ノジマオンライン: bốc thăm 新春福袋 PS5 Pro giá gốc 137.980円",
-   "where": "ノジマオンライン",
-   "note": "Bốc thăm trước (事前抽選) túi phúc năm mới; 137.980円 gồm thuế, miễn ship; nhận đơn tới 13/12 23:59 (theo bài X tổng hợp, chưa xem trang ノジマ — trang chặn script)",
-   "src": "https://x.com/riekilab/status/2127779880892780825",
-   "confirmed": false,
-   "match": "PlayStation5 Pro"
-  },
-  {
-   "kind": "lottery",
    "cat": "pokemon",
    "date": "2026-12-11",
    "end": "2026-12-14",
@@ -41,35 +27,6 @@
    "src": "https://x.com/torecadaily/status/2130797970396418360",
    "confirmed": false,
    "match": "30th CELEBRATION BOX"
-  },
-  {
-   "kind": "lottery",
-   "cat": "pokemon",
-   "date": "2026-12-10",
-   "end": "2026-12-13",
-   "time": "23:00",
-   "title": "しまむら: bốc thăm box 30周年 và các món khác qua app",
-   "where": "しまむら (app)",
-   "note": "Đăng ký qua app しまむら; điều kiện chi tiết xem trong app",
-   "src": "https://x.com/ryochan_pokemon/status/2130787493637390347",
-   "confirmed": false,
-   "match": "30th CELEBRATION BOX"
-  },
-  {
-   "kind": "lottery",
-   "cat": "pokemon",
-   "date": "2026-12-11",
-   "end": "2026-12-13",
-   "time": "10:00",
-   "title": "イトーヨーカドー: bốc thăm tại tiệm box 30周年 (30th CELEBRATION) và các món khác",
-   "where": "イトーヨーカドー các tiệm (một số tiệm, gồm cả アリオ)",
-   "note": "Quét mã QR đặt tại tiệm, đăng ký qua LivePocket; chỉ một số tiệm",
-   "src": "https://x.com/ryochan_pokemon/status/2131145248349073620",
-   "confirmed": false,
-   "match": "30th CELEBRATION BOX",
-   "end_time": "23:59",
-   "title_ja": "イトーヨーカドー：30周年BOXほか 店頭抽選",
-   "where_ja": "イトーヨーカドー（一部店舗・アリオ含む）"
   },
   {
    "kind": "lottery",
@@ -252,6 +209,19 @@
    "where_ja": "プレミアムバンダイ",
    "note": "Hạn 21/12 23:00; 1 box 5.760円, 1 người 1 box; công bố cuối 12, giao 01/2027 (phát hành 30/01/2027). Theo tài khoản tổng hợp, kiểm tra trang p-bandai.",
    "src": "https://x.com/ramune_tcs/status/2134432771393114455",
+   "confirmed": false
+  },
+  {
+   "kind": "lottery",
+   "cat": "onepiece",
+   "date": "2026-12-20",
+   "end": "2026-12-27",
+   "time": "19:59",
+   "title": "BIGMAGIC なんば (Osaka): bốc thăm 福袋 One Piece năm mới 2027 (ONE PIECEカード 新年福袋2027)",
+   "where": "BIGMAGIC なんば店 (Osaka)",
+   "where_ja": "BIGMAGIC なんば店（大阪）",
+   "note": "Nhận 20/12 16:03 – 27/12 19:59 qua LivePocket (cần tài khoản LivePocket); trúng thì chỉ mua tại tiệm ngày 03/01. Theo tài khoản tổng hợp だっと, kiểm tra trang LivePocket/X của tiệm.",
+   "src": "https://x.com/datto_TCG/status/2134793128666349624",
    "confirmed": false
   }
  ],
