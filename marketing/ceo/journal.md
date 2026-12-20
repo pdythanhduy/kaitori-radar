@@ -579,3 +579,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - (1) Google: chọn **A** — 22/12 lấy 10 URL "đã thu thập – chưa index" (cả trang nhiều/ít tiệm), kiểm canonical/HTML/trùng/giá; sửa 5 URL có vấn đề rõ, giữ 5 làm đối chứng; đánh giá 05/01/2027. Không B (trang 1–2 tiệm chưa chắc vô giá trị), không C (gộp URL có thể hại trang đang nhận ChatGPT). Đồng ý.
 - (2) Ưu tiên trang đích ChatGPT hơn guide từ 22/12: P0 /p/ PS5 Pro, P1 AirPods Pro 3 + box 30th, P2 guide pokeca + Switch 2; trước hết kiểm màn hình đầu mobile có giá cao nhất + tiệm + nút sang tiệm. Đồng ý (sau 21/12, hết đợt đo 10 /p/).
 - Không sửa web hôm nay.
+
+### 20/12/2026 (CEO Kaizen 08:47)
+- **Số 19/12**: 41 máy (29 mới — cao nhất từ trước tới nay, 12 quay lại); Cloudflare 66 lượt / 184 trang xem (18/12: 55/129); Yahoo 8 (bằng mốc cao nhất 17/12), ChatGPT 7, Bing 2, DuckDuckGo 1, Google 0; 7 lượt bấm sang tiệm.
+- **7 ngày 13–19/12**: 219 máy-ngày (tuần 12–18: 208, +5%), 123 máy mới (109, +13%), 50 bấm sang tiệm (48), Yahoo 32, ChatGPT 50. Trung bình ~31 máy/ngày → mốc 100 còn xa ×3.
+- **ChatGPT vào trang nào (13–19/12)**: guide pokeca 12, /p/ iPhone 17 256 6, PS5 Pro 6, box 30th 5, AirPods Pro 3 4, PS5 Slim 4, Switch 2 3.
+- **Quyết định guide pokeca (hẹn 20/12)**: 12 người vào từ ChatGPT trong 7 ngày (<15 ngưỡng) nhưng 14 ngày đã có 3 lượt bấm sang tiệm (トバン 2, ルデヤ 1; trước đó 0) → GIỮ nguyên, không thêm nút. Xem lại 27/12: bấm sang tiệm / người vào từ ChatGPT ≥10% thì giữ, <5% thì thêm nút giá ở màn hình đầu.
+- **Học từ tiệm cùng ngành** (モバイル一番 trang chủ https://www.mobile-ichiban.com/): đặt ngay trang chủ khối "確認事項" trước khi bán (pin ≥81% nếu không −10.000円, iCloud phải xoá, ネットワーク利用制限 ×, SoftBank cần 一括購入証明書) + banner 買取奨励金 cả gửi bưu điện. Ứng dụng: thêm checklist 4 dòng "Trước khi mang đi bán" dưới bảng giá /p/ iPhone — chỉ làm sau 21/12 (đang đo 10 trang /p/).
+- **Nút thắt**: Google 0 lượt (GSC 545 chưa index) → việc 22/12 (10 URL crawled-not-indexed, sửa 5 giữ 5). Hôm nay không sửa web: trang /p/ đang đóng băng; chip "instax mini Evo" trang chủ đang chờ user OK (hỏi 19/12).
+- **Bước tiếp**: 21/12 hết đợt đo 10 /p/ → 22/12 tổng kết + GSC; 23/12 landq/box 30th ?q.
