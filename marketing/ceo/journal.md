@@ -589,3 +589,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Nút thắt**: Google 0 lượt (GSC 545 chưa index) → việc 22/12 (10 URL crawled-not-indexed, sửa 5 giữ 5). Hôm nay không sửa web: trang /p/ đang đóng băng; chip "instax mini Evo" trang chủ đang chờ user OK (hỏi 19/12).
 - **Bước tiếp**: 21/12 hết đợt đo 10 /p/ → 22/12 tổng kết + GSC; 23/12 landq/box 30th ?q.
 - 20/12 12:00 (user OK): thêm chip "instax mini Evo" vào hàng 🔥 Hay xem (JP + VI, 853b5811). Mốc trước: 19/12 instax được tìm 3 lần + quét ra giá 8 lần, chưa có chip. Đo 21–23/12: lượt bấm chip (dòng "Bấm chip Hay xem") và bấm sang tiệm sau đó; giữ nếu ≥30%. Xem lại 24/12.
+- 20/12 18:20 (user OK): 22/12 nếu chip instax vẫn 0 lượt bấm → chuyển lên trước 'Box 30th' (mobile cuộn ngang, chip cuối khó thấy); đo 3 ngày trước/sau.
