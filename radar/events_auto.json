@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19 22:42",
+ "updated": "2026-12-20 09:27",
  "sources": {
   "pokemon_center": "ok",
   "one_piece": "ok"
@@ -42,32 +42,6 @@
    "confirmed": true,
    "auto": true,
    "match": "EB-06",
-   "_src": "one_piece"
-  },
-  {
-   "kind": "release",
-   "cat": "onepiece",
-   "date": "2026-12-19",
-   "title": "One Piece スタートデッキ バロックワークス【ST-38】",
-   "where": "Toàn quốc (bốc thăm / đặt trước tuỳ tiệm)",
-   "note": "Giá lẻ đề nghị 1 bộ: 1,430円(税込)",
-   "src": "https://www.onepiece-cardgame.com/products/",
-   "confirmed": true,
-   "auto": true,
-   "match": "ST-38",
-   "_src": "one_piece"
-  },
-  {
-   "kind": "release",
-   "cat": "onepiece",
-   "date": "2026-12-19",
-   "title": "One Piece スタートデッキ 砂漠の王女と海賊たち【ST-37】",
-   "where": "Toàn quốc (bốc thăm / đặt trước tuỳ tiệm)",
-   "note": "Giá lẻ đề nghị 1 bộ: 1,430円(税込)",
-   "src": "https://www.onepiece-cardgame.com/products/",
-   "confirmed": true,
-   "auto": true,
-   "match": "ST-37",
    "_src": "one_piece"
   }
  ]
