@@ -15,6 +15,8 @@
     if (me === "0") localStorage.removeItem("kp_me");
     if (localStorage.getItem("kp_me") === "1") live = false;
   } catch (e) {}
+  // 21/12: bot chạy JS (trình duyệt tự động / crawler) không tính là người xem
+  try { if (navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|preview|scrap/i.test(navigator.userAgent || "")) live = false; } catch (e) {}
   if (/[?&]evdebug=1/.test(location.search)) live = true;  // thử trên máy local
 
   function lang() { try { return localStorage.getItem("lang") || (location.pathname.indexOf("/vi") === 0 ? "vi" : "ja"); } catch (e) { return ""; } }
