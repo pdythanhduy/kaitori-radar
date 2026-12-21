@@ -591,3 +591,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Bước tiếp**: 21/12 hết đợt đo 10 /p/ → 22/12 tổng kết + GSC; 23/12 landq/box 30th ?q.
 - 20/12 12:00 (user OK): thêm chip "instax mini Evo" vào hàng 🔥 Hay xem (JP + VI, 853b5811). Mốc trước: 19/12 instax được tìm 3 lần + quét ra giá 8 lần, chưa có chip. Đo 21–23/12: lượt bấm chip (dòng "Bấm chip Hay xem") và bấm sang tiệm sau đó; giữ nếu ≥30%. Xem lại 24/12.
 - 20/12 18:20 (user OK): 22/12 nếu chip instax vẫn 0 lượt bấm → chuyển lên trước 'Box 30th' (mobile cuộn ngang, chip cuối khó thấy); đo 3 ngày trước/sau.
+
+### 21/12/2026 (CEO Kaizen 08:47)
+- **Số 20/12 (Chủ nhật)**: events_report báo 76 máy / 60 mới, nhưng Cloudflare chỉ 34 lượt / 82 trang xem → lệch. Tách theo nước: US 52, JP 23, DE 1. Sáng 21/12 tới 08:50 đã có US 184 (JP 5). Các lượt US: chỉ 'visit', không tìm/bấm, mỗi lượt 1 trang khác nhau (/c/audio, /c/camera, /p/…), lang ja, 'new' → bot chạy JavaScript, không phải người.
+- **Số thật (bỏ đợt US bất thường)**: 20/12 ≈ 24 máy (JP 23 + DE 1); Yahoo 5, ChatGPT 2, Google 0; 3 bấm sang tiệm. Máy JP 14–20/12: 191 (14:20, 15:25, 16:26, 17:33, 18:31, 19:33, 20:23). Tuần 14–20 bấm sang tiệm 52 (07–13: 29, +79%), Yahoo 37 (16), ChatGPT 53 (3).
+- **Bài học**: từ nay đọc số thiết bị kèm cột nước; ngày nào US > 10 thì báo số "JP+VN" làm số chính. Số 76/60 ngày 20/12 KHÔNG dùng làm kỷ lục.
+- **Cải tiến (đã deploy 21/12 ~09:05)**: site/ga.js bỏ đếm khi navigator.webdriver hoặc UA có bot/crawl/spider/headless/preview (ga.js?v=16, radar/pages.py). Kiểm thử Playwright: không lỗi JS, headless không gửi sự kiện (chỉ gửi khi ?evdebug=1). Xem lại 22/12: lượt 'visit' US/ngày về ≤10? Nếu bot vẫn lọt (không khai webdriver) → bước 2: chỉ gửi 'visit' sau tương tác đầu tiên hoặc sau 3 giây hiển thị.
+- **Nguồn cùng ngành**: hôm nay không mở nguồn mới (ưu tiên sửa số đo); ghi chú モバイル一番 確認事項 ngày 20/12 vẫn là việc sau 21/12.
+- **Chip instax (từ trưa 20/12)**: 0 lượt bấm; chip khác: 17 Pro Max 3, 18 Pro Max 2. Hẹn 22/12 như đã ghi.
+- **Bước tiếp 22/12**: tổng kết đợt đo 10 trang /p/ (08–21/12) + GSC 10 URL chưa index + kiểm tra bộ lọc bot.
