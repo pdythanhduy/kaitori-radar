@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21 17:13",
+ "updated": "2026-12-21 17:41",
  "shops": {
   "morimori": {
    "name": "森森買取",
@@ -50,8 +50,8 @@
  "cats": {
   "phone": {
    "label": "スマホ",
-   "count": 1247,
-   "multi": 477
+   "count": 1251,
+   "multi": 478
   },
   "tablet": {
    "label": "タブレット",
@@ -60,7 +60,7 @@
   },
   "game": {
    "label": "ゲーム機",
-   "count": 622,
+   "count": 623,
    "multi": 289
   },
   "card": {
@@ -70,41 +70,41 @@
   },
   "pc": {
    "label": "パソコン",
-   "count": 371,
-   "multi": 15
+   "count": 362,
+   "multi": 10
   },
   "camera": {
    "label": "カメラ",
-   "count": 1388,
-   "multi": 600
+   "count": 1385,
+   "multi": 603
   },
   "audio": {
    "label": "オーディオ",
-   "count": 426,
-   "multi": 169
+   "count": 397,
+   "multi": 166
   },
   "appliance": {
    "label": "家電・美容",
-   "count": 1738,
-   "multi": 108
+   "count": 1751,
+   "multi": 114
   },
   "watch": {
    "label": "腕時計",
    "count": 254,
-   "multi": 55
+   "multi": 56
   },
   "hobby": {
    "label": "ホビー・フィギュア",
-   "count": 166,
+   "count": 167,
    "multi": 21
   },
   "other": {
    "label": "その他",
-   "count": 1065,
-   "multi": 12
+   "count": 1062,
+   "multi": 6
   }
  },
- "total": 9050,
+ "total": 9025,
  "status": {
   "mobile_ichiban:2": {
    "ok": true,
@@ -219,42 +219,42 @@
   "mobile_ichiban:1": {
    "ok": true,
    "n": 10,
-   "ts": "2026-12-21 17:13"
+   "ts": "2026-12-21 17:41"
   },
   "mobile_ichiban:3": {
    "ok": true,
    "n": 20,
-   "ts": "2026-12-21 17:13"
+   "ts": "2026-12-21 17:41"
   },
   "homura:box": {
    "ok": true,
    "n": 96,
-   "ts": "2026-12-21 17:13"
+   "ts": "2026-12-21 17:41"
   },
   "morimori:0301": {
    "ok": true,
    "n": 211,
-   "ts": "2026-12-21 17:07"
+   "ts": "2026-12-21 17:38"
   },
   "morimori:0101": {
    "ok": true,
    "n": 123,
-   "ts": "2026-12-21 17:07"
+   "ts": "2026-12-21 17:38"
   },
   "morimori:0104": {
    "ok": true,
    "n": 74,
-   "ts": "2026-12-21 17:08"
+   "ts": "2026-12-21 17:38"
   },
   "morimori:2401010": {
    "ok": true,
    "n": 7,
-   "ts": "2026-12-21 17:08"
+   "ts": "2026-12-21 17:38"
   },
   "morimori:2401001": {
    "ok": true,
    "n": 27,
-   "ts": "2026-12-21 17:08"
+   "ts": "2026-12-21 17:38"
   },
   "rudeya:full": {
    "ok": true,
@@ -264,7 +264,7 @@
   "rudeya:hot": {
    "ok": true,
    "n": 300,
-   "ts": "2026-12-21 17:08"
+   "ts": "2026-12-21 17:38"
   },
   "panda:full": {
    "ok": true,
@@ -289,27 +289,27 @@
   "panda:hot": {
    "ok": true,
    "n": 338,
-   "ts": "2026-12-21 17:08"
+   "ts": "2026-12-21 17:39"
   },
   "guestmobile:hot": {
    "ok": true,
    "n": 143,
-   "ts": "2026-12-21 17:11"
+   "ts": "2026-12-21 17:40"
   },
   "toban:hot": {
-   "ok": true,
-   "n": 1246,
-   "ts": "2026-12-21 17:12"
+   "ok": false,
+   "err": "Expecting value: line 1 column 1 (char 0)",
+   "ts": "2026-12-21 17:40"
   },
   "keitaigod:hot": {
-   "ok": true,
-   "n": 295,
-   "ts": "2026-12-21 17:12"
+   "ok": false,
+   "err": "HTTPSConnectionPool(host='keitai-god.com', port=443): Max retries exceeded with url: /price/index.php?ci=1 (Caused by ConnectTimeoutError(<HTTPSConnection(host='keitai-god.com', port=443) at 0x7f11291",
+   "ts": "2026-12-21 17:40"
   },
   "ichome:hot": {
    "ok": true,
-   "n": 411,
-   "ts": "2026-12-21 17:13"
+   "n": 412,
+   "ts": "2026-12-21 17:41"
   },
   "ichome:full": {
    "ok": true,
