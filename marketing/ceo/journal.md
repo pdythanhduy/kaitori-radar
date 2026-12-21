@@ -600,3 +600,8 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Nguồn cùng ngành**: hôm nay không mở nguồn mới (ưu tiên sửa số đo); ghi chú モバイル一番 確認事項 ngày 20/12 vẫn là việc sau 21/12.
 - **Chip instax (từ trưa 20/12)**: 0 lượt bấm; chip khác: 17 Pro Max 3, 18 Pro Max 2. Hẹn 22/12 như đã ghi.
 - **Bước tiếp 22/12**: tổng kết đợt đo 10 trang /p/ (08–21/12) + GSC 10 URL chưa index + kiểm tra bộ lọc bot.
+
+### 21/12 Cố vấn GPT
+- Gửi số 19–20/12 + tuần 14–20 (bot US 52/76 ngày 20/12). GPT: trạng thái VÀNG — tăng thật (bấm sang tiệm 52 vs 29, ChatGPT 53 vs 3, Yahoo 37 vs 16) nhưng phải giữ số đo sạch.
+- Lọc bot: GPT chọn "hiện ≥3 giây HOẶC có tương tác", chạy song song với 'visit' 7 ngày, không ghi đè số cũ, không loại cả IP Mỹ. → ĐỒNG Ý. Đã làm: sự kiện mới 'visit_q' trong site/ga.js (v=17), Playwright: gửi sau 3 giây, headless không gửi. Xem lại 28/12: so visit vs visit_q theo nước.
+- 10 URL chưa index: GPT đề xuất (1) khối tóm tắt giá trong HTML server (cao nhất/thấp nhất/chênh/số tiệm/giờ cập nhật), (2) phân tích biến động 7 ngày riêng từng món. → ĐỒNG Ý, làm 22/12 trên 5 URL thử, giữ 5 đối chứng; không viết đoạn văn AI chung chung. Trước khi làm phải kiểm tra trang /p/ đã có sẵn những khối nào trong HTML tĩnh.

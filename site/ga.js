@@ -105,6 +105,14 @@
       // 06/12: nhóm đã lưu món ♥ (kp_mine.watch) → gửi thêm 1 sự kiện riêng để so tỉ lệ quay lại 7 ngày với nhóm chưa lưu
       try { var mw = JSON.parse(localStorage.getItem("kp_mine") || "{}").watch || {}; if (Object.keys(mw).length) beacon("visit_w", { step: gap < 0 ? "new" : gap <= 1 ? "1d" : gap <= 7 ? "2-7d" : "8d+" }); } catch (e2) {}
       localStorage.setItem("kp_lastday", td); localStorage.setItem("kp_days", lv ? nd : 1);
+      // 21/12 (cố vấn GPT): 'visit_q' = lượt thật — trang hiện ≥3 giây hoặc có chạm/cuộn/gõ; chạy song song với 'visit' để so (bot US 20–21/12)
+      (function (st) {
+        var sent = false, tm = null;
+        function q() { if (sent) return; sent = true; beacon("visit_q", { step: st }); }
+        function arm() { clearTimeout(tm); if (document.visibilityState === "visible") tm = setTimeout(q, 3000); }
+        ["pointerdown", "scroll", "keydown"].forEach(function (ev) { addEventListener(ev, q, { once: true, passive: true }); });
+        document.addEventListener("visibilitychange", arm); arm();
+      })(gap < 0 ? "new" : gap <= 1 ? "1d" : gap <= 7 ? "2-7d" : "8d+");
     }
   } catch (e) {}
 
