@@ -1,21 +1,21 @@
-# Trend nhanh — 20/12/2026 18:20 (giá ~18:10, Chủ nhật)
+# Trend nhanh — 21/12/2026 17:50 (giá ~17:40, Thứ Hai)
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 19/12)
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 20/12)
 - iPhone 18/Duo/17, Switch 2, PS5: không mẫu nào đổi ≥2% hay ≥3.000円
-- Box giảm nhẹ (không box nào ≥5%): インフェルノX 15.000 → 14.300 (−4,7%, 森森); アビスアイ 7.500 → 7.200 (−4,0%, トバン); ストムエメラルダ 6.600 → 6.400 (−3,0%); sv4a 15.800 → 15.400 (−2,5%)
-- Box 30th: 17.100 (トバン/ほむら, +100 so 19/12); thấp nhất 15.000 (モバイル一番/ケータイゴッド) → chênh 2.100
-- Khác: Galaxy Z Fold7 512GB (SM-F966Q) 233.200 → 210.500 (−9,7%, ゲストモバイル — 1 tiệm, cần xem lại hôm sau); ống kính 16-35mm 263.500 (+3,3%, パンダ)
+- Box giảm mạnh: OP17 7.300 → 6.500 (−11%, ケータイゴッド/1丁目; ルデヤ 6.000); スペシャルトウホク 9.400 → 8.500 (−9,6%, ほむら); スペシャルフクオカ 9.300 → 8.500 (−8,6%); スペシャルヒロシマ 11.000 → 10.200 (−7,3%)
+- Giảm vừa: メガシンフォニア 7.600 → 7.200 (−5,3%); ハドウシカ 6.000 → 5.700 (−5%); インフェルノX 14.300 → 13.800 (−3,5%, 2 ngày liền giảm)
+- Box 30th: không đổi ≥2%
+- Khác: HC-VX3-W 89.100 → 87.200 (−2,1%, 1丁目)
 - Bảng lời/lỗ: không thấy mẫu hot đổi dấu
 
-## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 18h)
-- 29 máy (16 mới, 13 quay lại = 44%); Yahoo 4, ChatGPT 1 (Chủ nhật thấp)
-- Vào từ link: trang chủ 5, box 30th 4, iPhone 18 Pro Max 256 4, iPhone 17 Pro Max 2
-- Chip Hay xem: 17 Pro Max 3, 18 Pro Max 2; chip instax mới (từ trưa) chưa có lượt bấm
+## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 17:40)
+- Người thật (visit_q): JP 12, VN 1; visit JP 19 — bot Mỹ vẫn 192 visit nhưng chỉ 3 visit_q
+- Vào từ link: /vi/ 22, trang chủ 9, guide pokeca box 2; nguồn: trực tiếp 29, DuckDuckGo 3, Bing 2
+- Chip Hay xem: 18 Pro Max 7, 17 Pro Max 1, Box 30th 1; instax 0
 
 ## 📰 Tin
-- Không có tin 24–48h có nguồn về giá kai iPhone 18 / ポケカ (WebSearch 18:20)
-- Tham khảo (không rõ ngày): báo nước ngoài (Kotaku, SI.com) cho rằng thẻ lẻ 30th CELEBRATION ra nhiều nên giá thẻ lẻ giảm — chưa thấy ảnh hưởng tới giá kai box ở Nhật
+- Không có tin 24–48h có nguồn về giá kai OP17 / ポケカ 再販 (WebSearch 17:50)
 
 ## 🎯 Góc nội dung
-- "Box 30th: tiệm cao nhất 17.100円, thấp nhất 15.000 — chọn đúng tiệm lời thêm 2.100円"
-- "インフェルノX giảm 4,7% trong ngày — 森森 vẫn cao nhất 14.300円, ルデヤ 11.800"
+- "OP17 rớt 11% trong 1 ngày (7.300 → 6.500) — ai giữ box nên so 3 tiệm trước khi bán"
+- "Box スペシャル (東北/福岡/広島) giảm 7–10% hôm nay — ほむら vẫn trả cao nhất 8.500"
