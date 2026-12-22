@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22 18:11",
+ "updated": "2026-12-22 18:41",
  "shops": {
   "morimori": {
    "name": "森森買取",
@@ -50,8 +50,8 @@
  "cats": {
   "phone": {
    "label": "スマホ",
-   "count": 1241,
-   "multi": 477
+   "count": 1245,
+   "multi": 478
   },
   "tablet": {
    "label": "タブレット",
@@ -60,8 +60,8 @@
   },
   "game": {
    "label": "ゲーム機",
-   "count": 621,
-   "multi": 290
+   "count": 625,
+   "multi": 289
   },
   "card": {
    "label": "トレカ",
@@ -70,41 +70,41 @@
   },
   "pc": {
    "label": "パソコン",
-   "count": 371,
-   "multi": 15
+   "count": 362,
+   "multi": 10
   },
   "camera": {
    "label": "カメラ",
-   "count": 1341,
-   "multi": 576
+   "count": 1339,
+   "multi": 579
   },
   "audio": {
    "label": "オーディオ",
-   "count": 424,
-   "multi": 169
+   "count": 395,
+   "multi": 166
   },
   "appliance": {
    "label": "家電・美容",
-   "count": 1739,
-   "multi": 108
+   "count": 1751,
+   "multi": 114
   },
   "watch": {
    "label": "腕時計",
    "count": 254,
-   "multi": 55
+   "multi": 56
   },
   "hobby": {
    "label": "ホビー・フィギュア",
-   "count": 167,
+   "count": 168,
    "multi": 21
   },
   "other": {
    "label": "その他",
-   "count": 1070,
-   "multi": 12
+   "count": 1067,
+   "multi": 6
   }
  },
- "total": 8992,
+ "total": 8970,
  "status": {
   "mobile_ichiban:2": {
    "ok": true,
@@ -219,42 +219,42 @@
   "mobile_ichiban:1": {
    "ok": true,
    "n": 10,
-   "ts": "2026-12-22 18:11"
+   "ts": "2026-12-22 18:40"
   },
   "mobile_ichiban:3": {
    "ok": true,
    "n": 20,
-   "ts": "2026-12-22 18:11"
+   "ts": "2026-12-22 18:40"
   },
   "homura:box": {
    "ok": true,
    "n": 88,
-   "ts": "2026-12-22 18:11"
+   "ts": "2026-12-22 18:41"
   },
   "morimori:0301": {
    "ok": true,
    "n": 211,
-   "ts": "2026-12-22 18:07"
+   "ts": "2026-12-22 18:37"
   },
   "morimori:0101": {
    "ok": true,
    "n": 123,
-   "ts": "2026-12-22 18:07"
+   "ts": "2026-12-22 18:38"
   },
   "morimori:0104": {
    "ok": true,
-   "n": 73,
-   "ts": "2026-12-22 18:08"
+   "n": 74,
+   "ts": "2026-12-22 18:38"
   },
   "morimori:2401010": {
    "ok": true,
    "n": 7,
-   "ts": "2026-12-22 18:08"
+   "ts": "2026-12-22 18:38"
   },
   "morimori:2401001": {
    "ok": true,
    "n": 27,
-   "ts": "2026-12-22 18:08"
+   "ts": "2026-12-22 18:38"
   },
   "rudeya:full": {
    "ok": true,
@@ -264,7 +264,7 @@
   "rudeya:hot": {
    "ok": true,
    "n": 296,
-   "ts": "2026-12-22 18:08"
+   "ts": "2026-12-22 18:38"
   },
   "panda:full": {
    "ok": true,
@@ -289,27 +289,27 @@
   "panda:hot": {
    "ok": true,
    "n": 338,
-   "ts": "2026-12-22 18:08"
+   "ts": "2026-12-22 18:38"
   },
   "guestmobile:hot": {
    "ok": true,
    "n": 143,
-   "ts": "2026-12-22 18:10"
+   "ts": "2026-12-22 18:40"
   },
   "toban:hot": {
-   "ok": true,
-   "n": 1246,
-   "ts": "2026-12-22 18:10"
+   "ok": false,
+   "err": "Expecting value: line 1 column 1 (char 0)",
+   "ts": "2026-12-22 18:40"
   },
   "keitaigod:hot": {
    "ok": true,
    "n": 295,
-   "ts": "2026-12-22 18:11"
+   "ts": "2026-12-22 18:40"
   },
   "ichome:hot": {
    "ok": true,
-   "n": 399,
-   "ts": "2026-12-22 18:11"
+   "n": 397,
+   "ts": "2026-12-22 18:40"
   },
   "ichome:full": {
    "ok": true,
