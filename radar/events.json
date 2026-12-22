@@ -235,8 +235,8 @@
    "title": "ビックカメラ 広島駅前: bốc thăm box ポケカ 30th CELEBRATION",
    "where": "ビックカメラ 広島駅前店",
    "where_ja": "ビックカメラ広島駅前店",
-   "note": "Nộp tại quầy tầng 3 (không có link online); giờ kết thúc chưa công bố",
-   "src": "https://x.com/keibadehensai2/status/2135218153567502661",
+   "note": "Nộp tại quầy đồ chơi tầng 3 (không có link online); 360円/gói, 1 người tối đa 1 box (20 gói); chỉ thành viên thẻ điểm có mua hàng 21/12/2024–21/12/2026",
+   "src": "https://x.com/pokekanobannin/status/2135516246624104782",
    "match": "30th CELEBRATION"
   },
   {
@@ -249,9 +249,37 @@
    "title": "イオンスタイルオンライン: bốc thăm box One Piece EAST BLUE【EB-06】",
    "where": "イオンスタイルオンライン (online)",
    "where_ja": "イオンスタイルオンライン",
-   "note": "Bốc thăm đặt trước online",
+   "note": "Bốc thăm đặt trước online, set 24 gói; chỉ thanh toán bằng thẻ イオンカード",
    "src": "https://x.com/omusubicororiin/status/2135223234975211535",
    "match": "EAST BLUE"
+  },
+  {
+   "kind": "online",
+   "confirmed": false,
+   "cat": "pokemon",
+   "match": "30th CELEBRATION",
+   "date": "2026-12-23",
+   "end": "2026-12-30",
+   "time": "23:45",
+   "title": "Luruna Card (online toàn quốc): bốc thăm box ポケカ 30th CELEBRATION",
+   "where": "Luruna Card (通販)",
+   "where_ja": "Luruna Card（通販）",
+   "note": "1 box 7.200円 (có shrink, phí ship 660円); cần có lịch sử mua ở Luruna Card trước hạn + theo dõi tiệm",
+   "src": "https://x.com/tsumugi_card/status/2135517490092351499"
+  },
+  {
+   "kind": "lottery",
+   "confirmed": false,
+   "cat": "pokemon",
+   "match": "30th CELEBRATION",
+   "date": "2026-12-23",
+   "end": "2026-12-23",
+   "time": "23:59",
+   "title": "カードラボ AKIHABARA ゲーマーズB1: bốc thăm phiếu mua box ポケカ 30th CELEBRATION",
+   "where": "カードラボ AKIHABARAゲーマーズB1店 (東京)",
+   "where_ja": "カードラボAKIHABARAゲーマーズB1店",
+   "note": "1 box, mở seal tại quầy khi mua",
+   "src": "https://x.com/Ekz22Lb/status/2135516896128803158"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
