@@ -142,6 +142,37 @@ def change_n(it: dict, hist: list, days: int = 7):
     return d, pct
 
 
+# 23/12: thử nghiệm GSC — 10 URL /p/ "đã thu thập – chưa lập chỉ mục" còn tồn tại, xen kẽ theo thứ tự GSC:
+# 5 URL thêm đoạn tóm tắt biến động giá 7/30 ngày; 5 đối chứng giữ nguyên (ipad-pro-13…03f8db, iphone-7-plus-128gb-1ccfd4,
+# iphone-11-256gb-8bca88, xperia-10-iv-sog07-3edece, iphone-se-128gb-d89a85). Xem lại GSC 05/01.
+MOVE_TEST = {"30th-celebration-box-299b30", "xiaomi-pad-7-pro-8gb-128gb-vhu5388jp-60b67b", "iphone-12-pro-max-512gb-e29a34",
+             "aquos-sense3-shv45-2ff497", "aquos-zero5g-basic-a002sh-abe4f3"}
+
+
+def move_summary(it: dict, hist: list, shops: dict) -> str:
+    """Đoạn văn ngắn, riêng cho từng món: giá 7/30 ngày trước, cao/thấp 30 ngày, số lần đổi tiệm dẫn đầu."""
+    if len(hist) < 3:
+        return ""
+    last = datetime.strptime(hist[-1][0], "%Y-%m-%d")
+    h30 = [p for p in hist if p[0] >= (last - timedelta(days=30)).strftime("%Y-%m-%d")]
+    parts = []
+    for days, lb in ((7, "7日前"), (30, "30日前")):
+        c = change_n(it, hist, days)
+        if c:
+            d, pct = c
+            parts.append(f"{lb}と比べて{'±0円' if d == 0 else f'{d:+,}円（{pct:+.1f}%）'}")
+    hi = max(h30, key=lambda p: p[1]); lo = min(h30, key=lambda p: p[1])
+    sw = sum(1 for a, b in zip(h30, h30[1:]) if len(a) > 2 and len(b) > 2 and a[2] and b[2] and a[2] != b[2])
+    lead = sorted({p[2] for p in h30 if len(p) > 2 and p[2]})
+    txt = (f"{e(it['name'])}の最高買取価格は現在{yen(it['best'])}で、" + ("、".join(parts) + "です。" if parts else "")
+           + (f"直近30日の最高は{hi[0]}の{yen(hi[1])}、最低は{lo[0]}の{yen(lo[1])}。" if hi[1] != lo[1]
+              else f"直近30日は{yen(hi[1])}で変動していません。"))
+    if lead:
+        names = "・".join(shops.get(x, {}).get("name", x) for x in lead[:4])
+        txt += f"この期間に最高値をつけた店は{names}" + (f"で、首位は{sw}回入れ替わりました。" if sw else "です。")
+    return f'<section><h2>価格の動き（7日・30日）</h2><p class="lead">{txt}</p></section>'
+
+
 NO_SPREAD = {"keitaigod"}  # giá "新品上限"/lệch hẳn mặt bằng → làm sai bảng chênh lệch
 
 
@@ -370,6 +401,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
         hist_html = (f'<section><h2>買取価格の推移グラフ</h2>{chart_svg(hpts, shops)}'
                      f'<p class="hm">{e(hpts[0][0])} 〜 {e(hpts[-1][0])}：最高 {yen(max(hv))} / 最低 {yen(min(hv))}'
                      f'{chg_txt}</p>{hist_table(hpts, shops)}</section>')
+    move_html = move_summary(it, hist, shops) if it.get("_slug") in MOVE_TEST else ""
     rel_html = ""
     if related:
         rel_html = "<section><h2>関連商品の買取価格</h2><ul class=\"rel\">" + "".join(
@@ -397,7 +429,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
 <table class="pt" id="shop-prices"><thead><tr><th>買取店</th><th>買取価格</th><th>差額</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 <p class="upd">最終更新：{e(updated)} JST（毎時自動更新）</p>
 {sell_panel}
-{hist_html}
+{move_html}{hist_html}
 {buy_html(it, name)}
 {f'<p><a href="/guide/{guide}/">関連モデル・仕様別の買取価格を見る →</a></p>' if guide else ''}
 <p class="cta"><a href="/?q={e(series_of(name))}">「{e(series_of(name))}」の全モデルを比較する →</a></p>
