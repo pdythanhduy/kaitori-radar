@@ -614,3 +614,11 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Chip:** 18 Pro Max 14, 17 Pro Max 6, Box 30th 2, instax **0** (20–22/12) → theo user OK 20/12: đưa instax lên trước Box 30th (commit "home: chip instax…"). Xem lại 24/12.
 - **Hoãn:** khối tóm tắt giá server-HTML cho 5/10 URL chưa lập chỉ mục → 23/12 (1 thay đổi/ngày, cần mở GSC lấy danh sách).
 - **Bước tiếp:** 23/12 GSC + khối giá 5 URL (5 đối chứng), landq; 24/12 chip instax; 28/12 visit vs visit_q.
+
+## 23/12/2026 — CEO Kaizen
+- **Số 22/12 (JP+VN, events):** 26 máy / 11 mới / 14 quay lại; người thật (visit_q) 24; bấm sang tiệm 12 (TB 15–21/12: 7,0); Yahoo 3; ChatGPT 9. Cloudflare 22/12: 57 lượt / 144 trang (JP 54, US 3). Bot Mỹ còn 3/ngày → bộ lọc giữ được. Mốc 100/ngày: TB ~29 máy.
+- **GSC (Chrome, property https://kaitoriprice.com/, cập nhật 18/12):** 50 được lập chỉ mục / 728 chưa. Danh sách "Đã thu thập – chưa lập chỉ mục": 20 URL /p/ đầu thì 8 đã không còn (PSA10, op-17, redmi-pad… đã gỡ khỏi build) → Google sẽ tự bỏ.
+- **Thí nghiệm (radar/pages.py MOVE_TEST):** 10 URL /p/ còn tồn tại, xen kẽ theo thứ tự GSC. 5 URL thêm mục "価格の動き（7日・30日）" (đoạn văn riêng: giá so 7/30 ngày, cao/thấp 30 ngày, các tiệm từng dẫn đầu): 30th box, Xiaomi Pad 7 Pro, iPhone 12 Pro Max 512, AQUOS sense3, AQUOS zero5G. Đối chứng: iPad Pro 13, iPhone 7 Plus, iPhone 11 256, Xperia 10 IV, iPhone SE 128. Đã deploy, kiểm live (test có mục, đối chứng không).
+- **Học:** trang /p/ vốn đã có HTML server (giá, bảng tiệm, đồ thị, 14 ngày) — khác biệt thật là phần chữ riêng; nhiều trang giá đứng yên 30 ngày → câu "không đổi" vẫn là nội dung mỏng, nên đo chứ chưa mở rộng.
+- **Nguồn cùng ngành:** bỏ qua hôm nay (dùng thời gian cho GSC).
+- **Bước tiếp:** 24/12 chip instax; 28/12 visit vs visit_q; 05/01 GSC: so số URL được lập chỉ mục nhóm test vs đối chứng (có thể dùng Kiểm tra URL từng cái).
