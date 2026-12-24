@@ -1,21 +1,19 @@
-# Trend nhanh — 23/12/2026 17:55 (giá ~17:40, Thứ Tư)
+# Trend nhanh — 24/12/2026 18:20 (giá ~18:10, Thứ Năm)
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 22/12)
-- iPhone 18/Duo/17, Switch 2, PS5: không mẫu nào đổi ≥2% hay ≥3.000円 (Switch Lite giảm 2–4%)
-- **Box Pokémon giảm ngày thứ 3**: メガシンフォニア 7.000 → 6.000 (−14,3%, 5 tiệm cùng 6.000; tuần trước 7.600); メガブレイブ 7.600 → 7.000 (−7,9%, tuần trước 8.300); sv8a 15.800 → 15.000 (−5,1%)
-- Giảm nhẹ: sv2p −4,3%, sv1a −3,7%, アビスアイ / ニンジャスピナー −2,9%; One Piece eb04 −4,3% (tuần trước 12.500)
-- Tăng ngược: ドリームex 10.600 → 11.000 (+3,8%, ケータイゴッド); sv11b DX 21.500 (cao hơn tuần trước 20.500)
-- Box 30th: đứng ở 16.600 (トバン/ほむら; 5/6 tiệm 16.000–16.600, モバイル一番 15.000)
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 23/12)
+- iPhone 18/Duo/17, Switch 2, PS5: không mẫu nào đổi ≥2% hay ≥3.000円
+- **森森買取 tăng giá box Pokémon đồng loạt** (các tiệm khác gần như giữ nguyên — có thể là đợt tăng giá thu mua cuối năm, chưa tìm thấy thông báo): インフェルノX 13.000 → 15.000 (tiệm khác 12.000–13.000); メガシンフォニア 6.000 → 7.000 (5 tiệm khác 6.000); sv2p 8.900 → 10.600; sv9a 15.000 → 17.000; sv11W DX 18.000 → 21.000; ムニキスゼロ 6.400 → 7.200
+- Box 30th: 16.600 → 17.300 (+4,2%, トバン/ほむら cùng 17.300) — hồi lại sau 3 ngày giảm
+- Giảm: スペシャルフクオカ 8.000 → 7.500 (−6,2%)
 - Bảng lời/lỗ: không thấy mẫu hot đổi dấu
 
-## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 17:40)
-- 21 máy JP+VN (9 mới), người thật 23; bấm sang tiệm 5
-- Vào từ link: /vi/ 20, trang chủ 12, guide iPhone 18 2, /p/ box 30th 2
-- Chip: 18 Pro Max 10, Duo 2, 17 Pro Max 1, Box 30th 1; instax 0 (dời lên trước Box 30th từ 22/12)
+## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 18h, đêm Giáng sinh thấp)
+- 19 máy JP+VN (3 mới), người thật 17; bấm sang tiệm 3
+- Vào từ link: trang chủ 17, /vi/ 11; chip 18 Pro Max 4, 17 Pro Max 2; PS5 Pro (mới từ sáng) 0
 
 ## 📰 Tin
-- Không có tin 24–48h có nguồn về giá kai ポケカ box / iPhone 18 (WebSearch 17:55)
+- Không có tin 24–48h có nguồn về giá kai; 楽天ブックス bán cho người trúng 30th/ハドウシーカー từ 25/12 10:00–29/12 (ファミ通 12/2026) → hàng ra thị trường cuối tuần
 
 ## 🎯 Góc nội dung
-- "メガシンフォニア: 6 tiệm gần như cùng 6.000円 — chênh ít, bán tiệm gần nhà là được"
-- "Box Pokémon 3 ngày giảm liền; Box 30th đứng 16.600 — so trước khi bán"
+- "Có box Pokémon? 森森 đang trả cao hơn tiệm khác 1.000–3.000円 (インフェルノX 15.000 vs 12.000–13.000)"
+- "Box 30th hồi 17.300 trước đợt 楽天 giao hàng 25–29/12"
