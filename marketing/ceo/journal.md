@@ -631,3 +631,9 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Học:** chip chỉ có tác dụng với món người ta đang hỏi trên web (18 Pro Max chiếm ~70% bấm chip); món "đang hot ngoài thị trường" như instax chưa chắc là món người dùng web cần.
 - **Nguồn cùng ngành:** bỏ qua hôm nay.
 - **Bước tiếp:** 27/12 xem chip PS5 Pro (mốc: 0) + guide pokeca; 28/12 visit vs visit_q; 05/01 GSC thí nghiệm 5/5 URL.
+
+### 24/12 Cố vấn GPT
+- Báo cáo 21–23/12 (tuần 17–23 vs 10–16: máy-ngày 206 vs 143, mới 105 vs 63, bấm tiệm 58 vs 38, ChatGPT 48 vs 25, Google 0). GPT: VÀNG, tiến triển tốt; lưu ý tuần trước tính khác (trước bộ lọc bot) → so sánh tuần sau mới sạch.
+- (1) Chọn tiếp tục làm dày /p/, chưa gom trang "dòng máy" (thí nghiệm 5+5 mới bắt đầu; ChatGPT đang dẫn vào /p/ riêng). Sơ bộ 05/01, chốt 06/01 (14 ngày); Google chưa crawl lại thì kéo dài. **Đồng ý.**
+- (2) ChatGPT: khối tóm tắt giá dễ trích dẫn trên 5 trang /p/ được ChatGPT dẫn nhiều nhất. Đánh giá: /p/ đã có khối 最高買取価格/差/更新; thiếu 1 câu gói gọn → **đã làm** câu "YYYY-MM-DD時点の買取相場はA〜B円（N店）で、最高値は◯◯です。" cho mọi /p/ trừ 10 URL thí nghiệm GSC. Landing ChatGPT 7 ngày: guide pokeca 8, PS5 Pro 7, box 30th 6 (thuộc thí nghiệm → không có câu), X 4, AirPods 3, Switch2 3, G7X 3. Deploy đã kiểm live.
+- KPI: ChatGPT land 48 → 65/tuần trong 14 ngày (xem 07/01), kèm máy mới + bấm tiệm.
