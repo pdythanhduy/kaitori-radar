@@ -79,3 +79,7 @@ Facebook: KHÔNG mở Chrome/Facebook cho tới khi user nói tài khoản đã 
 Giữ nguyên: radar thị trường 9686ef36, CEO d845495b, 抽選 2f3e44fd, MNP 9b971079 (T2/T5), Linx 5d908578 (T2/T5). Gia hạn kế: lượt một lần 25/12 07:41 (prompt mới, không tăng lại tần suất).
 Ước tính: ~32 lượt/ngày → ~11 lượt/ngày.
 - 19/12 (sau): user "Radar Hồng Kông bỏ đi … Săn món có lời, Giày bán lại, Bản nháp X trưa/tối bỏ luôn" → đã xoá 1ebeff67, 17470783, 27ab0453; X draft đã xoá trước đó. Còn 8 lịch: radar thị trường, CEO, 抽選, MNP T2/T5, Linx T2/T5, kiểm tra web 4/ngày, trend 17:47, GPT T2/T5 (~7 lượt/ngày). Gia hạn 25/12: 86d202b6 thay bằng lượt mới (không tạo lại lịch đã bỏ).
+
+## Gia hạn 25/12/2026
+- CronList: đủ 8 lịch (9686ef36, d845495b, 2f3e44fd, 9b971079, 5d908578, 625bba55, 22e512d2, 2c95e691) — không tạo lại lịch nào. Gia hạn một lần tiếp: ae84f3a6 (08/01 07:41).
+- Lưu ý: lịch lặp tạo ~19/12 sẽ tự hết hạn ~18/01 → lượt 08/01 kiểm tra lại.
