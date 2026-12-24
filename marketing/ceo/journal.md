@@ -622,3 +622,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Học:** trang /p/ vốn đã có HTML server (giá, bảng tiệm, đồ thị, 14 ngày) — khác biệt thật là phần chữ riêng; nhiều trang giá đứng yên 30 ngày → câu "không đổi" vẫn là nội dung mỏng, nên đo chứ chưa mở rộng.
 - **Nguồn cùng ngành:** bỏ qua hôm nay (dùng thời gian cho GSC).
 - **Bước tiếp:** 24/12 chip instax; 28/12 visit vs visit_q; 05/01 GSC: so số URL được lập chỉ mục nhóm test vs đối chứng (có thể dùng Kiểm tra URL từng cái).
+
+## 24/12/2026 — CEO Kaizen
+- **Số 23/12 (JP+VN, events):** 31 máy / 17 mới / 13 quay lại; người thật (visit_q) 30; bấm sang tiệm 7; Yahoo 3; ChatGPT 7; Google 0. Cloudflare 23/12: 54 lượt / 150 trang (JP 50, VN 2, US 2).
+- **Tuần 17–23/12 vs 10–16/12:** máy-ngày 206 vs 143 (+44%); mới 105 vs 63; quay lại 93 vs 74; bấm tiệm 58 vs 38 (+53%); Yahoo 32 vs 18; ChatGPT 48 vs 25. Mốc 100/ngày: TB tuần ~29/ngày.
+- **Chip trang chủ 20–24/12:** 18 Pro Max 29, 17 Pro Max 8, Box 30th 3, Duo 2, **instax 0** (dù dời lên trước 22/12; có 2 lượt gõ tìm "instax mini evo" trực tiếp). Tìm kiếm 7 ngày: PS5 nhiều nhất (ps5 4 + biến thể cfi… ~5); land /p/ PS5 Pro 7, /guide/ps5-kaitori/ 4.
+- **Áp dụng:** thay chip instax → "PS5 Pro" (?q=PS5+Pro: 3+ dòng, PS5 Pro 260.800円 森森). Playwright 390px ja/vi: kết quả đúng, không tràn, 0 lỗi JS. Deploy đã kiểm live.
+- **Học:** chip chỉ có tác dụng với món người ta đang hỏi trên web (18 Pro Max chiếm ~70% bấm chip); món "đang hot ngoài thị trường" như instax chưa chắc là món người dùng web cần.
+- **Nguồn cùng ngành:** bỏ qua hôm nay.
+- **Bước tiếp:** 27/12 xem chip PS5 Pro (mốc: 0) + guide pokeca; 28/12 visit vs visit_q; 05/01 GSC thí nghiệm 5/5 URL.
