@@ -147,6 +147,8 @@ def change_n(it: dict, hist: list, days: int = 7):
 # iphone-11-256gb-8bca88, xperia-10-iv-sog07-3edece, iphone-se-128gb-d89a85). Xem lại GSC 05/01.
 MOVE_TEST = {"30th-celebration-box-299b30", "xiaomi-pad-7-pro-8gb-128gb-vhu5388jp-60b67b", "iphone-12-pro-max-512gb-e29a34",
              "aquos-sense3-shv45-2ff497", "aquos-zero5g-basic-a002sh-abe4f3"}
+MOVE_CONTROL = {"ipad-pro-13-wi-fi-256gb-mdyk4j-a-2025-03f8db", "iphone-7-plus-128gb-1ccfd4", "iphone-11-256gb-8bca88",
+                "xperia-10-iv-sog07-3edece", "iphone-se-128gb-d89a85"}
 
 
 def move_summary(it: dict, hist: list, shops: dict) -> str:
@@ -402,6 +404,12 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
                      f'<p class="hm">{e(hpts[0][0])} 〜 {e(hpts[-1][0])}：最高 {yen(max(hv))} / 最低 {yen(min(hv))}'
                      f'{chg_txt}</p>{hist_table(hpts, shops)}</section>')
     move_html = move_summary(it, hist, shops) if it.get("_slug") in MOVE_TEST else ""
+    # 24/12 (gợi ý cố vấn GPT): 1 câu tóm tắt dễ trích dẫn — ngày, khoảng giá, số tiệm, tiệm cao nhất.
+    # Không áp cho 10 URL thí nghiệm GSC (MOVE_TEST + MOVE_CONTROL) để giữ đối chứng sạch.
+    quote_line = ""
+    if it.get("_slug") not in MOVE_TEST | MOVE_CONTROL and len(rows) >= 2:
+        quote_line = (f"{e((updated or '')[:10])}時点の買取相場は{yen(low)}〜{yen(it['best'])}（{it['n_shops']}店）で、"
+                      f"最高値は{e(best_name)}です。")
     rel_html = ""
     if related:
         rel_html = "<section><h2>関連商品の買取価格</h2><ul class=\"rel\">" + "".join(
@@ -425,7 +433,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
 <h1>{e(name)} 買取価格比較</h1>
 <div class="sum"><div><span class="lb">最高買取価格</span><b class="big">{yen(it['best'])}</b><span class="sh">{e(best_name)}</span></div>
 {f'<div class="gap">売る店で最大 <b>{yen(gap)}</b> の差</div>' if gap > 0 else ''}{quick_shop}</div>
-<p class="lead">{e(name)}（新品・未開封）の買取価格を大手買取店{it['n_shops']}店で比較しました。価格は高い順です。</p>
+<p class="lead">{e(name)}（新品・未開封）の買取価格を大手買取店{it['n_shops']}店で比較しました。価格は高い順です。{quote_line}</p>
 <table class="pt" id="shop-prices"><thead><tr><th>買取店</th><th>買取価格</th><th>差額</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 <p class="upd">最終更新：{e(updated)} JST（毎時自動更新）</p>
 {sell_panel}
