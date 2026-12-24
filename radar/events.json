@@ -280,6 +280,20 @@
    "note": "1 box 5.800円 (có shrink) + phí ship; cần mua ≥3.300円 (không tính ship) ở BASE của DANDAN trong 24–27/12 và thanh toán thẻ khi nộp",
    "src": "https://x.com/tsumugi_card/status/2135879877978960160",
    "match": "151"
+  },
+  {
+   "kind": "online",
+   "cat": "pokemon",
+   "date": "2026-12-25",
+   "end": "2027-01-05",
+   "time": "23:59",
+   "title": "ガンギ HOBBYSHOP (online): bốc thăm box ポケカ ロストアビス",
+   "where": "ガンギ HOBBYSHOP (通販)",
+   "where_ja": "ガンギ HOBBYSHOP（通販）",
+   "note": "1 box 30 gói 4.950円 (đã gồm thuế) + phí ship; điều kiện chi tiết xem bài nguồn / trang tiệm",
+   "src": "https://x.com/egaobiyori246/status/2136245779870445883",
+   "confirmed": false,
+   "match": "ロストアビス"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
