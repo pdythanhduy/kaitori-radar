@@ -393,6 +393,7 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **06/12 (user: "nội dung hữu ích khiến người xem nán lại, muốn mở lại check"):** 7 ngày: 187 lượt vào từ link → 45% chỉ cuộn, 20% không làm gì (27 rời <5s), quay lại 32%. Bản tin giá mỗi ngày (/tin/, /news/) có sẵn nhưng **chưa có link từ trang chủ** → thêm link "📰 Bản tin giá mỗi ngày" dưới khối tăng/giảm (VI→/tin/, JP→/news/), đo bằng sự kiện `daily_open`. Playwright OK. **Xem lại 13/12:** daily_open/ngày, tỉ lệ quay lại.
 
 #### Tìm không ra – chưa có hàng
+- 25/12 tối: đồ em bé — 'オムニ360 クールエア' (Ergobaby), 'ベビービョルン ベビーキャリア MINI ウーブン' — không có trong data (các tiệm đang theo dõi không thu đồ em bé).
 - 25/12: PCH-Z641J (thẻ nhớ PS Vita 64GB, Sony) — không có trong data.
 - 21/12 11:22: mã vạch 4904810093893 lặp lại ngày thứ 2 (タカラトミー) — tra web không ra tên món → vẫn không thêm; nếu ngày 3 còn quét thì xem trang JAN タカラトミー.
 - 20/12 (tối): quét mã vạch 4904810093893 (tiền tố タカラトミー — đồ chơi/ベイブレード; data có 6 mã タカラトミー khác nhưng không có mã này) → không thêm. Lặp lại thì tra tên món.
