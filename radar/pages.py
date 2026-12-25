@@ -352,8 +352,13 @@ def buy_html(it, name):
 def indexable(it: dict) -> bool:
     """20/11: Search Console — 2.208 trang 'đã phát hiện, chưa lập chỉ mục', số trang được index giảm 112 → 59.
     Trang /p/ chỉ 2–3 tiệm na ná nhau → noindex (vẫn follow link), bỏ khỏi sitemap; Google dồn sức cho trang tốt.
-    Giữ index: >= 4 tiệm, hoặc iPhone (Google vẫn có lượt hiển thị cho 'iphone11promax買取'…)."""
-    return it.get("n_shops", len(it.get("prices", {}))) >= 4 or "iphone" in it["name"].lower()
+    Giữ index: >= 4 tiệm, hoặc iPhone (Google vẫn có lượt hiển thị cho 'iphone11promax買取'…).
+    26/12 (user duyệt "dọn trang mỏng"): iPhone chỉ 2 tiệm (60 trang, phần lớn đời 6–14) → noindex; iPhone cần ≥3 tiệm.
+    10 URL thí nghiệm GSC (MOVE_TEST/MOVE_CONTROL) luôn giữ index để so sánh không lệch."""
+    n = it.get("n_shops", len(it.get("prices", {})))
+    if it.get("_slug") in MOVE_TEST | MOVE_CONTROL:
+        return True
+    return n >= 4 or ("iphone" in it["name"].lower() and n >= 3)
 
 
 PRIORITY_GUIDES = {

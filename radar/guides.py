@@ -222,6 +222,7 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
     if boxes:
         # 11/12 (playbook 10/12): 30th CELEBRATION và 151 lên đầu bài (Yahoo vào trang này); ghi điều kiện màng co khi tiệm có ghi
         feat = []
+        qsum = []  # 26/12: câu tóm tắt dễ trích dẫn + FAQ có số
         for k in ("box:30thcelebration", "box:sv2a"):
             it = next((i for i in items.get("card", []) if i["key"] == k and i.get("prices")), None)
             if not it:
@@ -235,16 +236,18 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
                 link = f'<a href="{e(offer["url"])}" target="_blank" rel="noopener nofollow">{shop}</a>' if offer.get("url") else shop
                 note = " ".join((offer.get("note") or "").split())
                 quotes.append(f"<tr><td>{link}</td><td>{_yen(offer['price'])}</td><td>{e(note) if note else '―'}</td></tr>")
+            qsum.append((it["name"].strip(), ps[-1][1]["price"], p1["price"], shops.get(s1, {}).get("name", s1), len(ps)))
             detail = f'<p><a href="/p/{it["_slug"]}/">価格推移・商品詳細を見る →</a></p>' if it.get("_slug") else ""
             feat.append(f'<section id="{k.split(":")[1]}"><h3>{name}の買取価格</h3>'
                         f"<p>最高 <b>{_yen(p1['price'])}</b>（{e(shops.get(s1, {}).get('name', s1))}・{len(ps)}店比較）</p>"
                         '<div class="tw"><table class="pt"><thead><tr><th>買取店</th><th>買取価格</th><th>店舗の条件</th></tr></thead>'
                         f"<tbody>{''.join(quotes)}</tbody></table></div>{detail}</section>")
         feat_html = (f'<h2>30th CELEBRATION・ポケモンカード151（{e(updated)}時点）</h2>{"".join(feat)}' if feat else "")
+        summ_html = ("<p class=\"pt-note\">" + "".join(f"{e(updated[:16])}時点、{e(n)}の買取相場は{_yen(lo)}〜{_yen(hi)}（{c}店）で、最高値は{e(sh)}です。" for n, lo, hi, sh, c in qsum) + "</p>") if qsum else ""
         body = f"""
 <p>ポケモンカードの未開封BOXは、<b>同じBOXでも買取店によって買取価格が異なります</b>。
 下の表は、複数の大手買取店が買取している人気BOXを、毎時自動で比較したものです（3店舗以上で価格がある商品）。</p>
-{feat_html}
+{summ_html}{feat_html}
 <h2>ポケカ・トレカBOX 買取価格比較表（未開封・シュリンク付き）</h2>
 {_table(boxes, shops, e)}
 <h2>BOXを高く売るためのポイント</h2>
@@ -260,6 +263,7 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
               "30th CELEBRATION・ポケモンカード151の未開封BOXを買取店ごとに比較。毎時更新の買取価格と、各店が公表するシュリンクなどの条件を確認できます。",
               "ポケカBOXの買取価格比較｜一番高く売れる店は？",
               body,
+              [(f"{n}の買取価格はいくら？", f"{updated[:16]} JST時点で最高{_yen(hi)}（{sh}）、{c}店舗の範囲は{_yen(lo)}〜{_yen(hi)}です。価格は毎時更新されます。") for n, lo, hi, sh, c in qsum] +
               [("シュリンクなしのBOXも買い取ってもらえますか？", "店舗によっては買取可能ですが、多くの場合シュリンク付きより大きく減額されます。"),
                ("BOXの買取価格はいつ変わりますか？", "在庫状況や相場により毎日変動します。発売直後や再販の発表時は特に動きやすいです。")])
 
@@ -380,6 +384,11 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
                 '<p class="small">※商品名をタップすると、全店舗の価格と価格推移を確認できます。価格は各店舗の公開価格（参考値）です。</p>'
                 '<h2>高く売るためのポイント</h2><ol class="tips">' + "".join(f"<li><b>{e(a)}</b><br>{e(b)}</li>" for a, b in tips) + "</ol>"
                 f'<p class="cta"><a href="{cta[0]}">{e(cta[1])} →</a></p>')
+        # 26/12 (user duyệt "làm mạnh cho ChatGPT"): câu hỏi đầu có số thật, dễ trích dẫn
+        shop_top = shops.get(top["best_shop"], {}).get("name", top["best_shop"])
+        lo = min(p["price"] for p in top["prices"].values())
+        faq = [(f"{h1.replace(' 買取価格比較', '')}の買取価格は今いくら？",
+                f"{upd} JST時点で最高値は{top['name'].strip()}の{_yen(top['best'])}（{shop_top}）。同じ商品でも店舗により{_yen(lo)}〜{_yen(top['best'])}と差があります（{top['n_shops']}店舗の公開価格を比較）。")] + list(faq)
         write(path, title, desc, h1, body, faq)
 
     sw2 = sorted([i for i in items.get("game", []) if re.search(r"Switch\s*2(?!0)", i["name"], re.I) and i["n_shops"] >= 3
@@ -456,6 +465,14 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
                   and re.search(r"PS5|プレイステーション5|PlayStation\s*5", i["name"], re.I)
                   and not re.search(r"コントローラー|ディスクドライブ|【PS5】|\[PS5\]|ソフト|カバー|ヘッドセット|PULSE|ポータル|充電", i["name"])],
                  key=lambda i: -i["best"])[:20]
+    def _ps5pro_ans(rows):
+        pro = next((i for i in rows if re.search(r"Pro", i["name"]) and not re.search(r"30周年|リミテッド", i["name"])), None)
+        if not pro:
+            return f"{upd} JST時点の比較表で最高値の店舗を確認できます。価格は毎時更新されます。"
+        sp = shops.get(pro["best_shop"], {}).get("name", pro["best_shop"])
+        return (f"{upd} JST時点、{pro['name'].strip()}（新品・未開封）の最高買取価格は{sp}の{_yen(pro['best'])}"
+                f"（{pro['n_shops']}店舗比較）。価格は毎時更新され、店舗により数千〜数万円の差があります。")
+
     if len(ps5) >= 3:
         hub("/guide/ps5-kaitori/",
             "PS5 買取価格比較｜PS5 Pro・Slim・デジタル・エディションを一番高く売る店（毎時更新） - 買取プライス",
@@ -467,7 +484,7 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
              ("未開封・シュリンク付き", "開封・初期設定済みは中古扱いとなり、新品買取価格より下がるのが一般的です。"),
              ("店舗印・購入証明", "店舗印の有無や購入日で減額する店舗があります。売る前に各店の条件を確認しましょう。")],
             ("/c/game/", "ゲーム機の買取価格をすべて見る"),
-            [("PS5 Proはどこで一番高く売れる？", f"{upd} JST時点の比較表で最高値の店舗を確認できます。価格は毎時更新されます。"),
+            [("PS5 Proはどこで一番高く売れる？", _ps5pro_ans(ps5)),
              ("日本語専用モデルの買取価格はなぜ安い？", "日本語専用モデル（CFI-2200系）は海外で使いにくく需要が限られるため、多言語版より買取価格が低いのが一般的です。比較表で型番ごとの差を確認してください。")])
 
     # ---------------------------------------------------------------- 4. 株主優待券 (JA + VI)

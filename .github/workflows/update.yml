@@ -59,3 +59,7 @@ jobs:
         run: sleep 45
       - if: steps.deploy1.outcome == 'failure'
         uses: actions/deploy-pages@v4
+      - name: IndexNow (Bing…) — 1 lần/ngày ở lượt full
+        if: inputs.mode == 'full' || github.event_name == 'schedule'
+        continue-on-error: true
+        run: timeout 60 python -m radar.indexnow
