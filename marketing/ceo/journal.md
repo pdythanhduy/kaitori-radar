@@ -637,3 +637,10 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - (1) Chọn tiếp tục làm dày /p/, chưa gom trang "dòng máy" (thí nghiệm 5+5 mới bắt đầu; ChatGPT đang dẫn vào /p/ riêng). Sơ bộ 05/01, chốt 06/01 (14 ngày); Google chưa crawl lại thì kéo dài. **Đồng ý.**
 - (2) ChatGPT: khối tóm tắt giá dễ trích dẫn trên 5 trang /p/ được ChatGPT dẫn nhiều nhất. Đánh giá: /p/ đã có khối 最高買取価格/差/更新; thiếu 1 câu gói gọn → **đã làm** câu "YYYY-MM-DD時点の買取相場はA〜B円（N店）で、最高値は◯◯です。" cho mọi /p/ trừ 10 URL thí nghiệm GSC. Landing ChatGPT 7 ngày: guide pokeca 8, PS5 Pro 7, box 30th 6 (thuộc thí nghiệm → không có câu), X 4, AirPods 3, Switch2 3, G7X 3. Deploy đã kiểm live.
 - KPI: ChatGPT land 48 → 65/tuần trong 14 ngày (xem 07/01), kèm máy mới + bấm tiệm.
+
+## 25/12/2026 — CEO Kaizen
+- **Số 24/12 (JP+VN, events, đêm Giáng sinh):** 24 máy / 6 mới / 16 quay lại; người thật 22; bấm sang tiệm 7 (ルデヤ Switch2 3, ケータイゴッド 2, PANDA instax 1, 森森 Duo 1); Yahoo 3; **Google 3 (lần đầu — cả 3 vào trang chủ ja)**; ChatGPT 6. Cloudflare 24/12: 50 lượt / 116 trang (JP 48).
+- **Tuần 18–24/12:** 196 máy-ngày (17–23: 206), mới 92, quay lại 96, bấm tiệm 57, Yahoo 27, ChatGPT 39, Google 3. (events_report chỉ giữ ~10 ngày nên không so được với 11–17 bằng cùng nguồn.) Quay lại > mới lần đầu → người dùng cũ ổn định, thiếu người mới. Mốc 100/ngày: TB ~28.
+- **Nguồn cùng ngành:** price-base.com bài review 買取wiki (12/2026, https://price-base.com/gadgets/kaitoriwiki-review) — so sánh không chỉ giá mà **điều kiện tiệm**: 元払い (người bán trả ship), giảm giá khi hộp ngoài bị trầy. Ứng dụng: KaitoriPrice chỉ có ghi chú ngắn per-tiệm; bảng "điều kiện gửi bán (ship, giảm giá hộp, nhận tiền)" theo tiệm có thể giúp khách chọn tiệm → ý cho sau 05/01, cần dữ liệu thật từ trang tiệm.
+- **Nút thắt:** máy mới (6 hôm nay, TB 15). Không sửa web hôm nay: ngày lễ, số thấp, đang có 3 thay đổi chờ đo (5/5 GSC, câu tóm tắt /p/, chip PS5 Pro).
+- **Bước tiếp:** 27/12 chip PS5 Pro + guide pokeca; 28/12 visit vs visit_q; 05–06/01 GSC; 07/01 ChatGPT 48→65/tuần.
