@@ -1,19 +1,21 @@
-# Trend nhanh — 24/12/2026 18:20 (giá ~18:10, Thứ Năm)
+# Trend nhanh — 25/12/2026 18:10 (giá ~17:40, Giáng sinh)
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 23/12)
-- iPhone 18/Duo/17, Switch 2, PS5: không mẫu nào đổi ≥2% hay ≥3.000円
-- **森森買取 tăng giá box Pokémon đồng loạt** (các tiệm khác gần như giữ nguyên — có thể là đợt tăng giá thu mua cuối năm, chưa tìm thấy thông báo): インフェルノX 13.000 → 15.000 (tiệm khác 12.000–13.000); メガシンフォニア 6.000 → 7.000 (5 tiệm khác 6.000); sv2p 8.900 → 10.600; sv9a 15.000 → 17.000; sv11W DX 18.000 → 21.000; ムニキスゼロ 6.400 → 7.200
-- Box 30th: 16.600 → 17.300 (+4,2%, トバン/ほむら cùng 17.300) — hồi lại sau 3 ngày giảm
-- Giảm: スペシャルフクオカ 8.000 → 7.500 (−6,2%)
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 24/12)
+- Ngày yên: iPhone 18/17, Switch 2, PS5 không đổi ≥2%
+- iPhone Duo 2TB: 549.100 → 543.100 (−6.000円, −1,1%, 森森; tuần trước 540.000)
+- Box Pokémon: sv11W DX 21.000 → 18.000 (−14%, 森森 hạ lại → ルデヤ dẫn đầu, bằng tuần trước); các box 森森 tăng hôm qua phần lớn giữ giá
+- Box 30th: không đổi ≥2%
+- Khác: ILCE-7SM3 −7,4%, MJ6X4J/A −5,6% (ルデヤ); MXNC3J/A +7,4% (森森)
 - Bảng lời/lỗ: không thấy mẫu hot đổi dấu
 
-## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 18h, đêm Giáng sinh thấp)
-- 19 máy JP+VN (3 mới), người thật 17; bấm sang tiệm 3
-- Vào từ link: trang chủ 17, /vi/ 11; chip 18 Pro Max 4, 17 Pro Max 2; PS5 Pro (mới từ sáng) 0
+## 🗣 Đang hỏi/xem nhiều (web hôm nay tới 17:40)
+- 18 máy JP+VN (10 mới), người thật 18; bấm sang tiệm 5
+- Vào từ link: trang chủ 19, /vi/ 7, guide AirPods 1, guide pokeca 1
+- Chip: 18 Pro Max 2, Duo 1; PS5 Pro 0 (ngày 2)
+- Tìm không ra: PCH-Z641J (thẻ nhớ PS Vita, không có trong data)
 
 ## 📰 Tin
-- Không có tin 24–48h có nguồn về giá kai; 楽天ブックス bán cho người trúng 30th/ハドウシーカー từ 25/12 10:00–29/12 (ファミ通 12/2026) → hàng ra thị trường cuối tuần
+- Không có tin 24–48h có nguồn về giá kai (WebSearch 18:10). Tham khảo: price-base (12/2026) ghi mức thu Duo 2TB tối đa ~461.500円 (máy như mới) — thấp hơn nhiều giá máy mới chưa mở trên web (543.100)
 
 ## 🎯 Góc nội dung
-- "Có box Pokémon? 森森 đang trả cao hơn tiệm khác 1.000–3.000円 (インフェルノX 15.000 vs 12.000–13.000)"
-- "Box 30th hồi 17.300 trước đợt 楽天 giao hàng 25–29/12"
+- "Duo 2TB máy mới chưa mở vẫn ~543.000円 ở 森森 — máy đã mở chỉ ~460.000 ở nơi khác: giữ seal chênh ~80.000円"
