@@ -47,34 +47,6 @@
   },
   {
    "kind": "lottery",
-   "cat": "onepiece",
-   "date": "2026-12-15",
-   "end": "2026-12-18",
-   "time": "23:59",
-   "where": "ドラゴンスター 関西10店 (Osaka/Hyogo, app)",
-   "note": "Chỉ hội viên ドラゴンスターモバイル; 1 người 1 BOX; nhận đơn 15/12 22:00 – 18/12 23:59; trúng thì mua tại tiệm trúng 21–23/12",
-   "src": "https://x.com/ds_nipponbashi/status/2132826022886216048",
-   "confirmed": true,
-   "title": "ドラゴンスター (Osaka): bốc thăm box One Piece 世界最強の戦士【OP-17】",
-   "match": "世界最強の戦士",
-   "title_ja": "ドラゴンスター関西：ONE PIECEカード 世界最強の戦士【OP-17】抽選販売"
-  },
-  {
-   "kind": "lottery",
-   "cat": "onepiece",
-   "date": "2026-12-15",
-   "end": "2026-12-18",
-   "time": "23:59",
-   "where": "ドラゴンスター 関西10店 (Osaka/Hyogo, app)",
-   "note": "Chỉ hội viên ドラゴンスターモバイル; 1 người 1 BOX; nhận đơn 15/12 22:00 – 18/12 23:59; trúng thì mua tại tiệm trúng 21–23/12",
-   "src": "https://x.com/ds_nipponbashi/status/2132826022886216048",
-   "confirmed": true,
-   "title": "ドラゴンスター (Osaka): bốc thăm box One Piece 神の支配【OP-18】",
-   "match": "神の支配",
-   "title_ja": "ドラゴンスター関西：ONE PIECEカード 神の支配【OP-18】抽選販売"
-  },
-  {
-   "kind": "lottery",
    "cat": "pokemon",
    "date": "2026-12-16",
    "end": "2026-12-21",
@@ -294,6 +266,20 @@
    "src": "https://x.com/egaobiyori246/status/2136245779870445883",
    "confirmed": false,
    "match": "ロストアビス"
+  },
+  {
+   "kind": "lottery",
+   "cat": "pokemon",
+   "date": "2026-12-25",
+   "end": "2026-12-27",
+   "time": "23:59",
+   "title": "イトーヨーカドー アリオ八尾・アリオ鳳 (Osaka): bốc thăm box ポケカ ハドウシーカー",
+   "where": "イトーヨーカドー アリオ八尾 / アリオ鳳 (大阪)",
+   "where_ja": "イトーヨーカドー アリオ八尾・アリオ鳳（大阪）",
+   "note": "LivePocket; 1 người 1 lần; mua tại tiệm 15–17/01",
+   "src": "https://x.com/datto_TCG/status/2136605019931910173",
+   "confirmed": false,
+   "match": "ハドウシーカー"
   }
  ],
  "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
