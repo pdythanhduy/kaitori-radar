@@ -646,3 +646,10 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Nguồn cùng ngành:** price-base.com bài review 買取wiki (12/2026, https://price-base.com/gadgets/kaitoriwiki-review) — so sánh không chỉ giá mà **điều kiện tiệm**: 元払い (người bán trả ship), giảm giá khi hộp ngoài bị trầy. Ứng dụng: KaitoriPrice chỉ có ghi chú ngắn per-tiệm; bảng "điều kiện gửi bán (ship, giảm giá hộp, nhận tiền)" theo tiệm có thể giúp khách chọn tiệm → ý cho sau 05/01, cần dữ liệu thật từ trang tiệm.
 - **Nút thắt:** máy mới (6 hôm nay, TB 15). Không sửa web hôm nay: ngày lễ, số thấp, đang có 3 thay đổi chờ đo (5/5 GSC, câu tóm tắt /p/, chip PS5 Pro).
 - **Bước tiếp:** 27/12 chip PS5 Pro + guide pokeca; 28/12 visit vs visit_q; 05–06/01 GSC; 07/01 ChatGPT 48→65/tuần.
+
+## 26/12/2026 — Tăng view (user duyệt việc 1–3)
+- **Mốc trước:** ~27 máy/ngày (TB 19–25/12), mới ~13/ngày; ChatGPT 39–48 land/tuần; Google ~0; GSC 50 index / 728 chưa; sitemap 595 URL.
+- **(1) ChatGPT:** guide pokeca có câu tóm tắt "YYYY-MM-DD時点、30th CELEBRATION BOXの買取相場はA〜B円（N店）で、最高値は◯◯" (+151) và FAQ có số; mọi guide hub (Switch 2, PS5, iPhone 17, iPad, AirPods…) có câu hỏi đầu "…の買取価格は今いくら？" trả lời bằng giá thật; FAQ PS5 Pro có số. Đã kiểm live.
+- **(2) Google:** iPhone chỉ 2 tiệm (60 trang, chủ yếu đời 6–14) → noindex + bỏ khỏi sitemap (iPhone cần ≥3 tiệm); 10 URL thí nghiệm GSC luôn giữ index. Sitemap 595 → 543.
+- **(3) IndexNow:** key file site/168c69fb….txt, radar/indexnow.py, bước trong update.yml lượt full (10:47 JST) 1 lần/ngày. Lần đầu 403 (key vừa lên), thử lại 200 — 542 URL. **Bing Webmaster cần user đăng nhập** (Microsoft) → hướng dẫn trong chat.
+- **Đo:** 09/01: ChatGPT land/tuần (mốc 48), Bing land, máy mới/ngày (mốc 13), GSC index (mốc 50).
