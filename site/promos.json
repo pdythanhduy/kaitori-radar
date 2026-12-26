@@ -283,6 +283,76 @@
       "vi": "Gửi máy sấy, máy làm đẹp… đi là có tiền ngay.",
       "ja": "美容家電を詰めて送るだけで即現金。"
      }
+    },
+    {
+     "name": "カメラ福ちゃん",
+     "url": "https://px.a8.net/svt/ejp?a8mat=4BIZXE+A4E2A+35HU+1THW9E",
+     "px": "https://www13.a8.net/0.gif?a8mat=4BIZXE+A4E2A+35HU+1THW9E",
+     "affiliate": true,
+     "badge": {
+      "vi": "Máy ảnh: định giá miễn phí",
+      "ja": "無料査定のカメラ買取"
+     },
+     "desc": {
+      "vi": "Máy ảnh: định giá miễn phí. So giá với bảng trên web trước khi gửi.",
+      "ja": "無料査定のカメラ買取。送る前に当サイトの価格表と比べてください。"
+     }
+    },
+    {
+     "name": "カーナベル",
+     "url": "https://px.a8.net/svt/ejp?a8mat=4BIZXE+UYK8I+49YI+5YJRM",
+     "px": "https://www10.a8.net/0.gif?a8mat=4BIZXE+UYK8I+49YI+5YJRM",
+     "affiliate": true,
+     "badge": {
+      "vi": "Thu thẻ bài (トレカ)",
+      "ja": "中古トレカ買取の大手"
+     },
+     "desc": {
+      "vi": "Thu thẻ bài (トレカ). So giá với bảng trên web trước khi gửi.",
+      "ja": "中古トレカ買取の大手。送る前に当サイトの価格表と比べてください。"
+     }
+    },
+    {
+     "name": "PC買取 ジャングル",
+     "url": "https://px.a8.net/svt/ejp?a8mat=4BIZXE+17GNXU+4HBS+5YJRM",
+     "px": "https://www10.a8.net/0.gif?a8mat=4BIZXE+17GNXU+4HBS+5YJRM",
+     "affiliate": true,
+     "badge": {
+      "vi": "Thu PC, miễn phí ship",
+      "ja": "パソコンを送料無料で買取"
+     },
+     "desc": {
+      "vi": "Thu PC, miễn phí ship. So giá với bảng trên web trước khi gửi.",
+      "ja": "パソコンを送料無料で買取。送る前に当サイトの価格表と比べてください。"
+     }
+    },
+    {
+     "name": "フィギュア買取アローズ",
+     "url": "https://px.a8.net/svt/ejp?a8mat=4BIZXE+1MCI2A+3V2O+BWVTE",
+     "px": "https://www18.a8.net/0.gif?a8mat=4BIZXE+1MCI2A+3V2O+BWVTE",
+     "affiliate": true,
+     "badge": {
+      "vi": "Thu figure, mô hình",
+      "ja": "フィギュア・鉄道模型を買取"
+     },
+     "desc": {
+      "vi": "Thu figure, mô hình. So giá với bảng trên web trước khi gửi.",
+      "ja": "フィギュア・鉄道模型を買取。送る前に当サイトの価格表と比べてください。"
+     }
+    },
+    {
+     "name": "スマホ買取のモバゾウ",
+     "url": "https://px.a8.net/svt/ejp?a8mat=4BIZXE+15OD4I+5NTS+5YJRM",
+     "px": "https://www12.a8.net/0.gif?a8mat=4BIZXE+15OD4I+5NTS+5YJRM",
+     "affiliate": true,
+     "badge": {
+      "vi": "Thu điện thoại qua bưu điện",
+      "ja": "スマホの宅配買取"
+     },
+     "desc": {
+      "vi": "Thu điện thoại qua bưu điện. So giá với bảng trên web trước khi gửi.",
+      "ja": "スマホの宅配買取。送る前に当サイトの価格表と比べてください。"
+     }
     }
    ]
   },
@@ -562,6 +632,11 @@
     "name": "モバステ",
     "a8mat": "4BGAUV+2BCPGY+5VMC+5YJRM",
     "px": "https://www13.a8.net/0.gif"
+   },
+   {
+    "name": "スマホ買取のモバゾウ",
+    "a8mat": "4BIZXE+15OD4I+5NTS+5YJRM",
+    "px": "https://www12.a8.net/0.gif"
    }
   ],
   "game": [
@@ -576,16 +651,30 @@
     "px": "https://www10.a8.net/0.gif"
    }
   ],
-  "camera": {
-   "name": "カメラ買取アローズ",
-   "a8mat": "4BGAUV+28YZ1U+3V2O+HV7V6",
-   "px": "https://www13.a8.net/0.gif"
-  },
-  "pc": {
-   "name": "パソコン買取アローズ",
-   "a8mat": "4BGAUV+2M2ICY+3V2O+1BMW42",
-   "px": "https://www11.a8.net/0.gif"
-  },
+  "camera": [
+   {
+    "name": "カメラ買取アローズ",
+    "a8mat": "4BGAUV+28YZ1U+3V2O+HV7V6",
+    "px": "https://www13.a8.net/0.gif"
+   },
+   {
+    "name": "カメラ福ちゃん",
+    "a8mat": "4BIZXE+A4E2A+35HU+1THW9E",
+    "px": "https://www13.a8.net/0.gif"
+   }
+  ],
+  "pc": [
+   {
+    "name": "パソコン買取アローズ",
+    "a8mat": "4BGAUV+2M2ICY+3V2O+1BMW42",
+    "px": "https://www11.a8.net/0.gif"
+   },
+   {
+    "name": "PC買取 ジャングル",
+    "a8mat": "4BIZXE+17GNXU+4HBS+5YJRM",
+    "px": "https://www10.a8.net/0.gif"
+   }
+  ],
   "hobby": [
    {
     "name": "フィギュア買取ネット",
@@ -596,6 +685,11 @@
     "name": "ふるいち フィギュア買取",
     "a8mat": "4BGAV4+28YZ1U+5W1M+HV7V6",
     "px": "https://www18.a8.net/0.gif"
+   },
+   {
+    "name": "フィギュア買取アローズ",
+    "a8mat": "4BIZXE+1MCI2A+3V2O+BWVTE",
+    "px": "https://www18.a8.net/0.gif"
    }
   ],
   "tablet": {
@@ -603,11 +697,18 @@
    "a8mat": "4BGAV4+2NUT6A+5W1M+NTRMQ",
    "px": "https://www18.a8.net/0.gif"
   },
-  "card": {
-   "name": "ふるいち トレカ買取",
-   "a8mat": "4BGAV4+2MNXYQ+5W1M+BWVTE",
-   "px": "https://www18.a8.net/0.gif"
-  },
+  "card": [
+   {
+    "name": "ふるいち トレカ買取",
+    "a8mat": "4BGAV4+2MNXYQ+5W1M+BWVTE",
+    "px": "https://www18.a8.net/0.gif"
+   },
+   {
+    "name": "カーナベル",
+    "a8mat": "4BIZXE+UYK8I+49YI+5YJRM",
+    "px": "https://www10.a8.net/0.gif"
+   }
+  ],
   "appliance": {
    "name": "オクルウル（美容家電）",
    "a8mat": "4BGAV4+29KENM+5PCS+HV7V6",
