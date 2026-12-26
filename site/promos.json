@@ -15,16 +15,17 @@
    "items": [
     {
      "name": "楽天モバイル",
-     "url": "https://network.mobile.rakuten.co.jp/campaign/",
-     "affiliate": false,
+     "url": "https://px.a8.net/svt/ejp?a8mat=4BGCF4+CY6FG2+5W58+5YJRM",
+     "affiliate": true,
      "badge": {
       "vi": "Android 1円 · tới 14.000 điểm",
       "ja": "Android一括1円・最大14,000pt"
      },
      "desc": {
-      "vi": "Chuyển mạng sang: Galaxy A25 5G, moto g37j, nubia S2R một lần trả 1円 (giảm 22.000円, máy Android không phải trả lại; cần gói Rakuten最強プラン, 1 người 1 máy). iPhone 17e/16e không có 1円 một lần, chỉ là 1円/tháng kèm trả máy. Chương trình giới thiệu (三木谷キャンペーン): chuyển mạng 14.000 điểm, đăng ký mới 13.000 điểm (tăng từ 11.000 ngày 17/09), chưa có ngày kết thúc (24/12 các trang tổng hợp vẫn ghi đang chạy, có thể kết thúc không báo trước). 💴 Galaxy A25 bản Rakuten đang được kai thu ~16.500–17.500円 (2 tiệm); moto g37j bản Rakuten ~22.000円 (1 tiệm). (Theo các trang tổng hợp 24/12/2026, chưa đối chiếu trang chính thức; kiểm tra điều kiện trước khi đăng ký.)",
-      "ja": "MNPでGalaxy A25 5G・moto g37j・nubia S2Rが一括1円（22,000円割引、Androidは返却不要、1人1台）。iPhone 17e/16eは返却前提の月1円。三木谷キャンペーンはMNP 14,000pt・新規13,000pt（9/17に11,000ptから増額）、終了日未定（12/24時点のまとめサイトでも継続中、予告なく終了の可能性あり）。（2026/12/24時点のまとめサイト情報。申込前に公式で条件をご確認ください）"
-     }
+      "vi": "Chuyển mạng sang: Galaxy A25 5G, moto g37j, nubia S2R một lần trả 1円 (giảm 22.000円, máy Android không phải trả lại; cần gói Rakuten最強プラン, 1 người 1 máy). iPhone 17e/16e không có 1円 một lần, chỉ là 1円/tháng kèm trả máy. Chương trình giới thiệu (三木谷キャンペーン): chuyển mạng 14.000 điểm, đăng ký mới 13.000 điểm (tăng từ 11.000 ngày 17/09), chưa có ngày kết thúc (24/12 các trang tổng hợp vẫn ghi đang chạy, có thể kết thúc không báo trước). 💴 Galaxy A25 bản Rakuten đang được kai thu ~16.500–17.500円 (2 tiệm); moto g37j bản Rakuten ~22.000円 (1 tiệm). (Theo các trang tổng hợp 24/12/2026, chưa đối chiếu trang chính thức; kiểm tra điều kiện trước khi đăng ký.) ⚠️ Link ở đây là link PR (đăng ký thường); điểm 三木谷キャンペーン chỉ có khi đăng ký qua link giới thiệu của nhân viên Rakuten.",
+      "ja": "MNPでGalaxy A25 5G・moto g37j・nubia S2Rが一括1円（22,000円割引、Androidは返却不要、1人1台）。iPhone 17e/16eは返却前提の月1円。三木谷キャンペーンはMNP 14,000pt・新規13,000pt（9/17に11,000ptから増額）、終了日未定（12/24時点のまとめサイトでも継続中、予告なく終了の可能性あり）。（2026/12/24時点のまとめサイト情報。申込前に公式で条件をご確認ください）（このリンクはPRリンクです。三木谷キャンペーンのポイントは社員紹介リンク経由のみ対象）"
+     },
+     "px": "https://www19.a8.net/0.gif?a8mat=4BGCF4+CY6FG2+5W58+5YJRM"
     },
     {
      "name": "ワイモバイル (Y!mobile) · Yステーション",
@@ -159,6 +160,20 @@
      "desc": {
       "vi": "Gửi điện thoại/iPhone qua bưu điện, có chiến dịch tăng giá tới 20%.",
       "ja": "スマホ・iPhoneを宅配で売るなら。最大20%UPキャンペーン。"
+     }
+    },
+    {
+     "name": "モバステ",
+     "url": "https://px.a8.net/svt/ejp?a8mat=4BGAUV+2BCPGY+5VMC+5YJRM",
+     "px": "https://www13.a8.net/0.gif?a8mat=4BGAUV+2BCPGY+5VMC+5YJRM",
+     "affiliate": true,
+     "badge": {
+      "vi": "Mua cả máy hỏng/cũ",
+      "ja": "破損品もOK・全国対応"
+     },
+     "desc": {
+      "vi": "Bán iPhone/điện thoại qua bưu điện (宅配買取), nhận cả máy vỡ, máy cũ, toàn quốc. Nên so giá với bảng trên web trước khi gửi.",
+      "ja": "全国対応の宅配買取。破損品・古い端末もOK。送る前に当サイトの価格表と比べてください。"
      }
     },
     {
@@ -542,6 +557,11 @@
     "name": "ふるいち スマホ買取",
     "a8mat": "4BGAV4+2NUT6A+5W1M+NTRMQ",
     "px": "https://www18.a8.net/0.gif"
+   },
+   {
+    "name": "モバステ",
+    "a8mat": "4BGAUV+2BCPGY+5VMC+5YJRM",
+    "px": "https://www13.a8.net/0.gif"
    }
   ],
   "game": [
