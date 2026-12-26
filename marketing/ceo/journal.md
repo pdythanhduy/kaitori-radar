@@ -665,3 +665,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - A8 (user đăng nhập): có 21 chương trình đang tham gia, đều đã gắn link. Hôm nay thêm 2: 楽天モバイル (7.000円, có ghi chú link PR ≠ 三木谷) và モバステ (2.000円). Không còn chương trình nào chờ duyệt.
 - Tháng 12: 7.767 lượt hiển thị, 18 lượt bấm, 1 lượt thành công 1.500円 (chưa xác nhận).
 - Bing Webmaster: đã nhập kaitoriprice.com từ Search Console (chỉ site này). Sitemap 543 URL, trạng thái Success. Có mục "AI Performance" (Copilot) → xem hằng tuần. Số liệu sẽ có sau tối đa 48 giờ.
+- 17:xx Kiếm tiền + view (user "ok làm đi. tăng view lên đi"): 1.500円 của A8 tháng 12 đến từ カメラ買取アローズ (2 lượt bấm → 1 lượt thành công). Thêm link A8 宅配買取 theo nhóm hàng vào toàn bộ 2.081 trang /p/ (trước chỉ có trong app; máy ảnh 601 trang → アローズ). Trang mới /guide/fujifilm-x-kaitori/ (28 mẫu, FAQ X-T30 II 132.200円). Đo ngày 09/01: lượt bấm A8 (tháng 12 tới 26/12: 18), lượt vào trang fujifilm.
