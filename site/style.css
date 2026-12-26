@@ -704,3 +704,4 @@ a.td-i:hover .td-n{text-decoration:underline}
  .td-g{align-items:start}
  .td-l li{padding:5px 0}
 }
+.b-acts .bell:not(.on){border-color:#86efac;background:#f0fdf4;color:#15803d}

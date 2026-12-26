@@ -80,7 +80,8 @@
   }
   function changedWatch(m) {
     // món theo dõi có giá cao nhất khác lần cuối bạn xem
-    return Object.entries(mine.watch).map(([id, w]) => ({ id, w, it: m.get(id) })).filter((x) => x.it && x.it.best !== x.w.seen);
+    // 26/12: + món đã đạt giá mục tiêu (🎯) dù giá không đổi
+    return Object.entries(mine.watch).map(([id, w]) => ({ id, w, it: m.get(id) })).filter((x) => x.it && (x.it.best !== x.w.seen || (x.w.target && x.it.best >= x.w.target)));
   }
 
   // ================= 👀 "Từ lần trước bạn xem": tự nhớ món đã xem (chỉ lưu trên máy bạn), lần sau vào báo giá đổi bao nhiêu
@@ -268,12 +269,13 @@
     const m = await mineItems(), now = Date.now();
     const rows = ids.map((id) => ({ id, w: mine.watch[id], it: m.get(id) })).filter((x) => x.w)
       .map((x) => ({ ...x, base: x.w.v?.p ?? x.w.seen, d: x.it && (x.w.v?.p ?? x.w.seen) ? x.it.best - (x.w.v?.p ?? x.w.seen) : 0 }))
-      .sort((a, b) => (!!b.it - !!a.it) || (Math.abs(b.d) - Math.abs(a.d)));
-    return '<ul class="td-l">' + rows.slice(0, 5).map(({ w, it, base, d }) => {
+      .map((x) => ({ ...x, hit: !!(x.it && x.w.target && x.it.best >= x.w.target) }))
+      .sort((a, b) => (!!b.it - !!a.it) || (b.hit - a.hit) || (Math.abs(b.d) - Math.abs(a.d)));
+    return '<ul class="td-l">' + rows.slice(0, 5).map(({ w, it, base, d, hit }) => {
       if (!it) return `<li><div class="td-i"><span class="td-n">${esc(w.name || "")}</span><small>${t.noPrice}</small></div></li>`;
       const ago = w.v?.t ? T().recAgo((now - w.v.t) / 36e5) : "";
       const delta = d ? `<b class="${d > 0 ? "up" : "dn"}">${dYen(d)}</b>` : t.same;
-      const chg = base ? `${delta} · ${t.since}${ago ? ` (${ago})` : ""}` : t.noBaseline;
+      const chg = (hit ? `<b class="up">${esc(t.hit(yen(w.target)))}</b> · ` : "") + (base ? `${delta} · ${t.since}${ago ? ` (${ago})` : ""}` : t.noBaseline);
       return `<li><a class="td-i" href="${esc(todayItemUrl(it.name, idOf(it)))}" data-tk="watch" data-n="${esc(it.name)}"><span class="td-n">${esc(it.name)}</span><span class="td-p">${yen(it.best)} <small>· ${esc(SH[it.best_shop]?.name || "")}</small></span><small>${chg}</small></a></li>`;
     }).join("") + "</ul>";
   }
