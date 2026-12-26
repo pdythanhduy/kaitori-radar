@@ -5,7 +5,7 @@ User nói: "chỉ mỗi facebook là dừng thôi, còn lại hoạt động ph�
 - 23 8 * * *     radar thị trường
 - 33 13 * * *    radar Hồng Kông
 - 13 9 * * 1,4   cập nhật Chuyển mạng 1円
-- 47 8 * * *     CEO Kaizen hằng ngày (08:47 JST, mục tiêu 1.000 người/ngày, đọc playbook mới nhất)
+- 47 8 * * *     CEO Kaizen hằng ngày (08:47 JST, mục tiêu 1.000 người/ngày, đọc playbook mới nhất; +bước 5 A8 từ 26/12, ID 43a52daa)
 - 47 11,17 * * * săn trend (BỎ bước 2 đọc nhóm FB bằng Chrome)
 - 52 9-22 * * *  kiểm tra + cải thiện web mỗi giờ (mới)
 Không bật: bình luận, đăng nhóm, bài nhóm lớn, tin hot, Pokémon, trang cá nhân, canh Chrome.
