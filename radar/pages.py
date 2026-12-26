@@ -308,7 +308,7 @@ def page(title: str, desc: str, path: str, body: str, ld: list, updated: str, no
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#334155">
-<link rel="stylesheet" href="/page.css?v=14">
+<link rel="stylesheet" href="/page.css?v=15">
 <script src="/ga.js?v=17"></script>
 {lds}
 </head>
@@ -347,6 +347,31 @@ def buy_html(it, name):
         href = f"https://af.moshimo.com/af/c/click?a_id={a}&p_id={p}&pc_id={pc}&pl_id={pl}&url={_q(u.format(_q(q)), safe='')}"
         links.append(f'<a href="{e(href)}" target="_blank" rel="sponsored nofollow noopener">{label}</a>')
     return f'<p class="buy"><span class="pr">PR</span> 新品を探す：{" ".join(links)}</p>'
+
+
+_AFF = None
+
+
+def aff_html(it: dict) -> str:
+    """26/12 (user: kiếm tiền): link A8 宅配買取 theo nhóm hàng trên trang /p/ (trước chỉ có trong app).
+    Lấy từ site/promos.json → inline; nhiều chương trình thì chọn cố định theo key. Ghi rõ PR (ステマ規制)."""
+    global _AFF
+    if _AFF is None:
+        try:
+            _AFF = json.loads((SITE / "promos.json").read_text(encoding="utf-8")).get("inline", {})
+        except Exception:
+            _AFF = {}
+    a = _AFF.get(it.get("cat"))
+    if not a:
+        return ""
+    if isinstance(a, list):
+        a = a[int(hashlib.md5(it["key"].encode()).hexdigest(), 16) % len(a)]
+    if not a.get("a8mat"):
+        return ""
+    lead = "カメラは宅配買取でも：" if it.get("cat") == "camera" else "店に行けないなら宅配買取："
+    return (f'<p class="aff"><span class="pr">PR</span> {lead}<a href="https://px.a8.net/svt/ejp?a8mat={e(a["a8mat"])}" '
+            f'target="_blank" rel="sponsored nofollow noopener">{e(a["name"])} →</a>'
+            f'<img src="{e(a["px"])}?a8mat={e(a["a8mat"])}" width="1" height="1" alt="" loading="lazy"></p>')
 
 
 def indexable(it: dict) -> bool:
@@ -442,6 +467,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
 <table class="pt" id="shop-prices"><thead><tr><th>買取店</th><th>買取価格</th><th>差額</th></tr></thead><tbody>{''.join(trs)}</tbody></table>
 <p class="upd">最終更新：{e(updated)} JST（毎時自動更新）</p>
 {sell_panel}
+{aff_html(it)}
 {move_html}{hist_html}
 {buy_html(it, name)}
 {f'<p><a href="/guide/{guide}/">関連モデル・仕様別の買取価格を見る →</a></p>' if guide else ''}

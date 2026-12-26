@@ -100,3 +100,4 @@ h2{font-size:1.02rem;margin:1.6rem 0 .6rem}
 .rkc{margin-top:1.2rem}
 @media (max-width:560px){.hc .ax{font-size:18px}.hc .mk{font-size:18px}}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+.aff{font-size:.85rem;background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:8px;padding:.5rem .7rem;margin:.8rem 0}.aff a{font-weight:700;color:#15803d}.aff .pr{font-size:.65rem;font-weight:800;background:#dcfce7;border-radius:4px;padding:0 .3rem}.aff img{border:0;position:absolute}
