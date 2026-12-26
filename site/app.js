@@ -721,7 +721,8 @@
     }
     const slice = view.slice(shown, shown + PAGE);
     const target = tbl ? $("#list .tbl") : $("#list");
-    const autoOpen = reset && !!st.q && view.length === 1;
+    // 26/12: vào từ link (≤4 kết quả) → mở sẵn thẻ đầu để thấy ngay giá từng tiệm (58% người vào từ link rời trang không bấm gì)
+    const autoOpen = reset && !!st.q && (view.length === 1 || document.body.classList.contains("landq"));
     target.insertAdjacentHTML("beforeend", tbl ? slice.map(trow).join("") : productCards(slice, autoOpen));
     shown += slice.length;
     $("#more").hidden = shown >= view.length;
