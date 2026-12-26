@@ -666,3 +666,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Tháng 12: 7.767 lượt hiển thị, 18 lượt bấm, 1 lượt thành công 1.500円 (chưa xác nhận).
 - Bing Webmaster: đã nhập kaitoriprice.com từ Search Console (chỉ site này). Sitemap 543 URL, trạng thái Success. Có mục "AI Performance" (Copilot) → xem hằng tuần. Số liệu sẽ có sau tối đa 48 giờ.
 - 17:xx Kiếm tiền + view (user "ok làm đi. tăng view lên đi"): 1.500円 của A8 tháng 12 đến từ カメラ買取アローズ (2 lượt bấm → 1 lượt thành công). Thêm link A8 宅配買取 theo nhóm hàng vào toàn bộ 2.081 trang /p/ (trước chỉ có trong app; máy ảnh 601 trang → アローズ). Trang mới /guide/fujifilm-x-kaitori/ (28 mẫu, FAQ X-T30 II 132.200円). Đo ngày 09/01: lượt bấm A8 (tháng 12 tới 26/12: 18), lượt vào trang fujifilm.
+- 26/12 19:38 Tìm không ra – chưa có hàng: pch-z641j, オムニ360 クールエア, ベビービョルン ベビーキャリア mini (không có trong data)
