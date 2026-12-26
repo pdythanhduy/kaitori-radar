@@ -653,3 +653,10 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **(2) Google:** iPhone chỉ 2 tiệm (60 trang, chủ yếu đời 6–14) → noindex + bỏ khỏi sitemap (iPhone cần ≥3 tiệm); 10 URL thí nghiệm GSC luôn giữ index. Sitemap 595 → 543.
 - **(3) IndexNow:** key file site/168c69fb….txt, radar/indexnow.py, bước trong update.yml lượt full (10:47 JST) 1 lần/ngày. Lần đầu 403 (key vừa lên), thử lại 200 — 542 URL. **Bing Webmaster cần user đăng nhập** (Microsoft) → hướng dẫn trong chat.
 - **Đo:** 09/01: ChatGPT land/tuần (mốc 48), Bing land, máy mới/ngày (mốc 13), GSC index (mốc 50).
+
+## 26/12/2026 — CEO Kaizen (sau khi làm 3 việc tăng view sáng nay)
+- **Số 25/12 (JP+VN, events, Giáng sinh):** 23 máy / 12 mới / 11 quay lại; người thật 22; bấm tiệm 5; ChatGPT 7; Bing 2; Yahoo 1; Google 0. Cloudflare 25/12: **119 lượt** / 169 trang (JP 117) — cao bất thường so với events (23 máy) → nhiều khả năng crawler/bot không chạy JS (không phải người); theo dõi 26–27/12 sau IndexNow.
+- **Tuần 19–25/12:** 187 máy-ngày (18–24: 196), mới 88, quay lại 92, bấm tiệm 51, ChatGPT 40, Yahoo 24, Bing 10, Google 3. TB ~27/ngày, mốc 100 còn xa; tuần lễ giảm nhẹ.
+- **Hôm nay:** không thêm thay đổi web (đã có 3 thay đổi sáng 26/12: FAQ/tóm tắt có số cho guide, noindex iPhone 2 tiệm, IndexNow) — để đo sạch.
+- **Nguồn cùng ngành:** bỏ qua (đã xem price-base 25/12).
+- **Bước tiếp:** 27/12 chip PS5 Pro (0 bấm 24–26/12 → bỏ nếu vẫn 0) + guide pokeca; 28/12 visit vs visit_q; 09/01 đo đợt tăng view.
