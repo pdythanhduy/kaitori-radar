@@ -660,3 +660,8 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **Hôm nay:** không thêm thay đổi web (đã có 3 thay đổi sáng 26/12: FAQ/tóm tắt có số cho guide, noindex iPhone 2 tiệm, IndexNow) — để đo sạch.
 - **Nguồn cùng ngành:** bỏ qua (đã xem price-base 25/12).
 - **Bước tiếp:** 27/12 chip PS5 Pro (0 bấm 24–26/12 → bỏ nếu vẫn 0) + guide pokeca; 28/12 visit vs visit_q; 09/01 đo đợt tăng view.
+
+## 26/12 — Kiếm tiền + Bing
+- A8 (user đăng nhập): có 21 chương trình đang tham gia, đều đã gắn link. Hôm nay thêm 2: 楽天モバイル (7.000円, có ghi chú link PR ≠ 三木谷) và モバステ (2.000円). Không còn chương trình nào chờ duyệt.
+- Tháng 12: 7.767 lượt hiển thị, 18 lượt bấm, 1 lượt thành công 1.500円 (chưa xác nhận).
+- Bing Webmaster: đã nhập kaitoriprice.com từ Search Console (chỉ site này). Sitemap 543 URL, trạng thái Success. Có mục "AI Performance" (Copilot) → xem hằng tuần. Số liệu sẽ có sau tối đa 48 giờ.
