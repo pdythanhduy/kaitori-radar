@@ -487,6 +487,25 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
             [("PS5 Proはどこで一番高く売れる？", _ps5pro_ans(ps5)),
              ("日本語専用モデルの買取価格はなぜ安い？", "日本語専用モデル（CFI-2200系）は海外で使いにくく需要が限られるため、多言語版より買取価格が低いのが一般的です。比較表で型番ごとの差を確認してください。")])
 
+    # 26/12 (user: "tăng view" + máy ảnh là nhóm A8 đầu tiên ra tiền): trang JP FUJIFILM Xシリーズ — X-T30 II / X-M5 hay được quét giá.
+    fx = sorted([i for i in items.get("camera", []) if i["n_shops"] >= 3
+                 and re.search(r"X-(?:T|M|E|S|H|Pro)\d|X100|GFX", i["name"])
+                 and not re.search(r"instax|チェキ|フィルム|DSC-|フジノンレンズ|^\s*XF\d", i["name"], re.I)],
+                key=lambda i: -i["best"])[:30]
+    if len(fx) >= 5:
+        hub("/guide/fujifilm-x-kaitori/",
+            "富士フイルム Xシリーズ・GFX 買取価格比較｜X-T5・X-T30 II・X100V・X-E5を一番高く売る店（毎時更新） - 買取プライス",
+            "FUJIFILM X-T5／X-T50／X-T30 II・III／X-S20／X-E5／X100V／X-H2／GFXの新品・未開封買取価格を大手買取店で毎時比較。モデル・レンズキット別の最高買取価格がすぐわかります。",
+            "富士フイルム Xシリーズ・GFX 買取価格比較",
+            "富士フイルムのミラーレスカメラ（Xシリーズ・GFX）は品薄が続くモデルも多く、<b>同じモデルでもボディ単体／レンズキット／日英2言語モデルで型番が分かれ</b>、買取価格も店舗ごとに差があります。下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある商品）。",
+            fx,
+            [("ボディ・レンズキット・言語モデルを確認", "箱の表記（ボディ／レンズキット名／日英2言語モデル）で買取価格が異なります。比較表で同じ表記の商品を選びましょう。"),
+             ("未開封・保証書", "開封済みや保証書の店舗印がない場合、新品買取価格から減額されることがあります。"),
+             ("店頭に行けない場合", "宅配買取を利用できる店舗もあります。送料・振込日・減額条件を事前に確認しましょう。")],
+            ("/c/camera/", "カメラの買取価格をすべて見る"),
+            [("X-T30 IIの買取価格はいくら？", next((f"{upd} JST時点、{i['name'].strip()}の最高買取価格は{_yen(i['best'])}（{i['n_shops']}店舗比較）です。" for i in fx if re.search(r"X-T30\s*II(?!I)", i["name"])), "比較表でX-T30シリーズの最新価格を確認してください（毎時更新）。")),
+             ("開封済みのカメラも買い取ってもらえますか？", "多くの店舗で中古として買取していますが、新品・未開封より価格は下がります。")])
+
     # ---------------------------------------------------------------- 4. 株主優待券 (JA + VI)
     src = ('<section><h2>参考 / Nguồn</h2><ul class="small">'
            '<li><a href="https://finance.yahoo.co.jp/quote/3048.T/incentive" rel="nofollow noopener" target="_blank">ビックカメラ 株主優待（Yahoo!ファイナンス）</a></li>'
@@ -1784,6 +1803,7 @@ trên スニダン (sàn giày lớn nhất Nhật), kèm <b>cách mua / bốc t
         "/guide/iphone-17-kaitori/": ("sell", "📱", "Giá thu mua iPhone 17 / Air / 16 (bản tiếng Nhật)", "Theo dung lượng, nhiều tiệm", False),
         "/guide/ipad-kaitori/": ("sell", "📲", "Giá thu mua iPad (bản tiếng Nhật)", "iPad Pro, Air, mini theo mã máy", False),
         "/guide/ps5-kaitori/": ("sell", "🎮", "Giá thu mua PS5 / PS5 Pro (bản tiếng Nhật)", "Pro, Slim, bản nội địa theo mã máy", False),
+        "/guide/fujifilm-x-kaitori/": ("sell", "📷", "Giá thu mua máy ảnh FUJIFILM X / GFX (bản tiếng Nhật)", "X-T5, X-T30 II, X100V, X-E5 so giá nhiều tiệm", False),
         "/guide/instax-film-kaitori/": ("sell", "📸","Giá thu mua phim instax (bản tiếng Nhật)", "mini, SQUARE, WIDE", False),
         "/guide/kabunushi-yutai/": ("buy", "🎟", "Mua rẻ 20–30% bằng phiếu cổ đông", "ビックカメラ, エディオン, ヤマダ, ASICS / Onitsuka Tiger và 3 điều cần biết", "/guide/phieu-co-dong/"),
     }
