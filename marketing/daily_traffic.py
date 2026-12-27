@@ -110,15 +110,30 @@ def report() -> str:
              "📄 Xem nhiều: " + ", ".join(f"{NAMES.get(k, k)} {n}" for k, n in y["path"].most_common(4))]
     # phân tích ngắn
     notes = []
+    real = None
+    try:  # 28/12: bot JS (27/12 ~160 lượt giả vào "/") làm Cloudflare 'visits' phồng → so với lượt thật (visit_q) + nguồn tìm kiếm từ sự kiện
+        from events_report import fetch
+        d = (today - timedelta(days=1)).strftime("%Y-%m-%d")
+        ev = [r for r in fetch(3) if r.get("day") == d]
+        cnt = lambda e: sum(int(r.get("n") or 1) for r in ev if r.get("e") == e)
+        raw, q = cnt("visit"), cnt("visit_q")
+        if q and raw > q * 1.3:
+            real = q
+        se_ev = sum(int(r.get("n") or 1) for r in ev if r.get("e") == "land" and re.search(r"google|yahoo|bing|duckduckgo", r.get("b") or "", re.I))
+    except Exception:
+        se_ev = 0
+    if real:
+        notes.append(f"⚠️ Có bot: lượt thật (ở lại ≥3s/chạm) chỉ ~{real}, không phải {y['visits']} – đừng đọc % tăng/giảm ở trên.")
     fb, gg = y["ref"].get("Facebook", 0), y["ref"].get("Google", 0)
     if p["visits"] and y["visits"] < p["visits"] * 0.8:
         notes.append("Lượt vào giảm rõ (FB đã dừng từ 01/12 → trông vào tìm kiếm + khách quay lại).")
-    elif p["visits"] and y["visits"] > p["visits"] * 1.2:
+    elif p["visits"] and y["visits"] > p["visits"] * 1.2 and not real:
         notes.append("Tăng tốt so với hôm trước.")
     if fb > v * 0.6:
         notes.append(f"Facebook mang về {fb * 100 // v}%.")
     # 06/12: tính cả Yahoo/Bing (05/12 Yahoo 6 lượt mà báo cáo ghi "Google gần như chưa có")
     se = sum(n for k, n in y["ref"].items() if re.search(r"google|yahoo|bing|duckduckgo", k, re.I))
+    se = max(se, se_ev)  # Cloudflare hay mất referrer (27/12: 0 vs Yahoo 4 trong sự kiện)
     notes.append("Tìm kiếm (Google/Yahoo/Bing): " + (f"{se} lượt 👍" if se >= 5 else f"{se} lượt – SEO cần thêm thời gian."))
     markets = y["cty"].get("JP", 0) + y["cty"].get("Japan", 0) + y["cty"].get("VN", 0) + y["cty"].get("Vietnam", 0)
     if y["visits"] and markets < y["visits"] * 0.8:
