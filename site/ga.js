@@ -109,6 +109,9 @@
       (function (st) {
         var sent = false, tm = null;
         function q() { if (sent) return; sent = true; beacon("visit_q", { step: st }); }
+        // 27/12: bot gắn JP vẫn qua mốc 3s (16/29 lượt 'visit_q' mới ở '/') → thêm 'visit_h' chỉ khi có chạm/cuộn/gõ thật để so
+        var hs = false; function h(ev) { if (hs || (ev && ev.isTrusted === false)) return; hs = true; beacon("visit_h", { step: st }); }
+        ["pointerdown", "scroll", "keydown", "touchstart"].forEach(function (ev) { addEventListener(ev, h, { once: true, passive: true }); });
         function arm() { clearTimeout(tm); if (document.visibilityState === "visible") tm = setTimeout(q, 3000); }
         ["pointerdown", "scroll", "keydown"].forEach(function (ev) { addEventListener(ev, q, { once: true, passive: true }); });
         document.addEventListener("visibilitychange", arm); arm();

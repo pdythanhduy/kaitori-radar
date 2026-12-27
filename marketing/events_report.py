@@ -84,7 +84,11 @@ def summary(day_from: str, day_to: str, top: int = 6) -> str:
     if by.get("shop_item"):
         out.append("🏪 Món + tiệm được bấm nhiều: " + ", ".join(f"{k} ({n})" for k, n in by["shop_item"].most_common(4)))
     if by.get("visit"):
-        v = by["visit"]; n = sum(v.values()); ret = n - v.get("new", 0)
+        # 27/12: bot JS (gắn JP) đẩy 'visit' 19 → 190/ngày; dùng 'visit_q' (ở lại ≥3s hoặc chạm/cuộn) làm số chính khi có
+        raw = sum(by["visit"].values())
+        v = by["visit_q"] if by.get("visit_q") else by["visit"]; n = sum(v.values()); ret = n - v.get("new", 0)
+        if by.get("visit_q") and raw > n * 1.3:
+            out.append(f"🤖 Lọc bot: 'visit' thô {raw}, lượt thật (≥3s/chạm) {n}" + (f", có chạm/cuộn/gõ {sum(by['visit_h'].values())}" if by.get("visit_h") else ""))
         out.append(f"🔁 Thiết bị vào (mỗi máy 1 lần/ngày): {n} — mới {v.get('new', 0)}, quay lại {ret} ({ret * 100 // max(1, n)}%: hôm qua {v.get('1d', 0)}, 2–7 ngày {v.get('2-7d', 0)}, >7 ngày {v.get('8d+', 0)})")
     if by.get("visit_w"):
         w = by["visit_w"]; n = sum(w.values()); r7 = w.get("1d", 0) + w.get("2-7d", 0)
