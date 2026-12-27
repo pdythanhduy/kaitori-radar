@@ -683,3 +683,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Tiếp: 29/12 đánh giá mở sẵn thẻ + Bing Webmaster; 03/01 chip AirPods/18 Pro.
 - 27/12 A8 (user đăng nhập lại): 27 chương trình đã liên kết, 18 vẫn 申請中 (chưa cái nào duyệt/từ chối). Tháng 12 tới 27/12: 8.098 imp, 19 click, 1 đơn 1.500円 (アローズ, chưa xác nhận).
 - 27/12 11:22 Tìm không ra – chưa có hàng: パンどろぼうのおへや. Rời trang 26/12 (14 lượt từ link): không làm gì 42% (25/12: 58%), có bấm/gõ 42% (17%) — tín hiệu sớm sau mở sẵn thẻ, mẫu nhỏ.
+- 27/12 16:30 Bot gắn JP: visit 190 (180 bot: mới, '/', ja, 1 trang) vs visit_q 29 → events_report dùng visit_q làm số chính (dòng 🤖 khi thô >1,3×); ga.js v=18 thêm visit_h (chạm/cuộn/gõ thật). Xem 28/12: visit_h vs visit_q vs Cloudflare.
