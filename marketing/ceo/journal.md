@@ -671,3 +671,13 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - 26/12 GPT (Kaitoi, chat "Tư vấn tăng view và giữ chân"): ưu tiên 1) giảm tìm không ra 37%→<10%, 2) kiểm Google index (GSC Pages, canonical, HTML render), 3) tối ưu 30 trang /p/ nhu cầu cao, 4) theo dõi giá localStorage, 5) bảng tăng/giảm hôm nay; giữ chân: ♥ theo dõi, biến động hôm nay, **giá mục tiêu** (mới). Đánh giá: sitemap 544/2.081 là cố ý (noindex trang <4 tiệm từ 20/11); ♥ + biến động đã có → việc mới thật sự: giá mục tiêu + hiện "đổi so lần trước" cho món ♥; tìm không ra hôm nay là hàng ngoài data (không phải lỗi alias).
 - 27/12 VIỆC CHỜ (user OK 26/12): Kaizen làm 'giá mục tiêu' cho món ♥ (localStorage, hiện món đạt giá + đổi so lần trước); đo máy quay lại 12→20/ngày, số lượt đặt giá.
 - 26/12 ~21:45 Giá mục tiêu (user yêu cầu làm tối nay): tính năng 🔔 đã có từ trước nhưng 10 ngày 0 bell_set → đổi nút '🎯 Đặt giá muốn bán' (nền xanh), Theo dõi hiện '🎯 Đã đạt giá' + xếp đầu, ♥ đếm món đạt giá. Đo bell_set/watch_add + máy quay lại 12→20 (xem 02/01).
+
+## 27/12 Kaizen (08:47)
+- Số (events, JP+VN): 26/12 19 máy (6 mới), 25/12 23; TB 7 ngày 19–25/12 26,7 máy / 12,6 mới. Tuần 19–25/12 vs 12–18/12: chưa so được đủ (events giữ ~10 ngày). Mốc 100 còn xa (27% mục tiêu).
+- Quay lại (máy không mới): 11–18/ngày, ổn. Bấm sang tiệm giảm: 18/12 11 → 25/12 5 → 26/12 2. Yahoo: 19/12 8 → 21–25/12 1–3/ngày → 26/12 0; Yahoo vào /c/ và /guide/ (không phải /p/) nên việc noindex /p/ 26/12 không phải nguyên nhân chính. Google ~0. Cloudflare: không có script/quyền trong lịch này → dùng events.
+- Nút thắt: bấm sang tiệm (2/ngày). 26/12 tối đã mở sẵn thẻ đầu khi vào từ link → đánh giá 29/12 (land_exit 'không làm gì' 58% → <45%, shop_click ≥7/ngày).
+- Cải tiến hôm nay: gỡ chip "PS5 Pro" khỏi 🔥 Hay xem (10 ngày 0 bấm; 18 Pro Max 53, 17 Pro Max 13, Box 30th 5, Duo 4). AirPods Pro 3 và 18 Pro cũng 0 bấm → xem lại 03/01. Không đụng 10 trang đo 08–21/12.
+- Trang cùng ngành: price-base.com ghi tháng vào tiêu đề bài xếp hạng ("…【2026年12月】", https://price-base.com/gadgets/iphone18-kaitori-ranking) để Google/Yahoo thấy bài mới → ứng dụng: thêm "（YYYY年M月）" vào title các /guide/ JA hay vào từ Yahoo (ipad, airpods, ps5) — làm sau khi đánh giá 29/12.
+- 森森 OP-05 vẫn 38.300 (2 tiệm khác 25.000) sáng 27/12 → không phải tăng ngắn hạn; theo dõi tiếp.
+- A8: trang báo phải đăng nhập lại → bỏ qua (không nhập mật khẩu); số tháng 12 vẫn là 18 click / 1 đơn 1.500円 (26/12).
+- Tiếp: 29/12 đánh giá mở sẵn thẻ + Bing Webmaster; 03/01 chip AirPods/18 Pro.
