@@ -4,20 +4,6 @@
     {
       "kind": "lottery",
       "cat": "pokemon",
-      "date": "2026-11-25",
-      "end": "2026-12-20",
-      "end_time": "23:59",
-      "title": "エディオン: bốc thăm 福袋 ポケカ スペシャルセット (6 box, 35.800円)",
-      "title_ja": "エディオン：ポケカ スペシャルセット福袋（6BOX・35,800円）の抽選",
-      "where_ja": "エディオンネットショップ",
-      "where": "エディオンネットショップ",
-      "note": "Nhận đơn tới 20/12 23:59, 50 suất trúng/set, báo kết quả 25/12; cần là hội viên + năm nay đã mua ≥5.000円 ở net shop (theo bài X); đăng ký qua SMS",
-      "src": "https://edion-cp.com/edionnet01031",
-      "confirmed": true
-    },
-    {
-      "kind": "lottery",
-      "cat": "pokemon",
       "date": "2026-12-17",
       "end": "2026-12-22",
       "time": "15:00",
@@ -30,20 +16,6 @@
       "match": "30th CELEBRATION",
       "title_ja": "ポケセンオンライン：30th CELEBRATION FUTURISTIC BOX 抽選結果発表・購入期間",
       "where_ja": "ポケモンセンターオンライン"
-    },
-    {
-      "kind": "lottery",
-      "cat": "onepiece",
-      "date": "2026-12-14",
-      "end": "2026-12-20",
-      "time": "23:59",
-      "title": "プレミアムバンダイ: bốc thăm box One Piece Heroines Edition vol.2【EB-05】 (đợt giao 2, giao 01/2027)",
-      "where": "プレミアムバンダイ (online)",
-      "note": "Nhận đơn 14/12 12:00 – 20/12 23:59; công bố cuối tháng 12",
-      "src": "https://x.com/onepiecetcgnews/status/2132257377642803384",
-      "confirmed": false,
-      "match": "Heroines Edition vol.2",
-      "title_ja": "プレミアムバンダイ：ONE PIECEカード Heroines Edition vol.2【EB-05】2次発送分 抽選"
     },
     {
       "kind": "lottery",
@@ -60,20 +32,6 @@
       "match": "30th CELEBRATION",
       "end_time": "16:59",
       "where_ja": "ポケモンセンターオンライン"
-    },
-    {
-      "kind": "lottery",
-      "cat": "pokemon",
-      "date": "2026-12-18",
-      "end": "2026-12-20",
-      "time": "23:59",
-      "title": "ホビーステーション Kansai: bốc thăm box ポケカ ハドウシーカー (tái bản)",
-      "where": "ホビーステーション 日本橋2s・神戸三宮・KYOTO (Kansai 3 tiệm)",
-      "where_ja": "ホビーステーション（日本橋2s・神戸三宮・KYOTO店）",
-      "note": "Nhận đơn 18/12 12:00 – 20/12 23:59; bắt buộc thẻ マイナンバーカード; chọn 1 trong 3 tiệm (Osaka: 日本橋2s). Theo tài khoản tổng hợp, kiểm tra trang tiệm trước khi đăng ký.",
-      "src": "https://x.com/search?q=%E3%83%9B%E3%83%93%E3%83%BC%E3%82%B9%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%20%E3%83%8F%E3%83%89%E3%82%A6%E3%82%B7%E3%83%BC%E3%82%AB%E3%83%BC&f=live",
-      "confirmed": false,
-      "match": "ハドウシーカー"
     },
     {
       "kind": "lottery",
@@ -307,6 +265,58 @@
       "where_ja": "MINT GAMES 心斎橋アメリカ村店",
       "note": "Nhận đơn đến 30/12 10:59; trúng thì mua 2–3/1/2027; link nộp ở phần trả lời bài nguồn",
       "src": "https://x.com/pokeca_draw/status/2136966172763680808"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2026-12-28",
+      "end": "2026-12-30",
+      "time": "10:00〜23:59",
+      "title": "キデイランド二子玉川 (Tokyo): bốc thăm box ポケカ ハドウシーカー (tái bản)",
+      "where": "キデイランド 二子玉川店 (東京)",
+      "note": "Nhận đơn qua LivePocket; xem thông báo chính thức của tiệm",
+      "src": "https://x.com/Choco_Mint_Go/status/2137332710653767715",
+      "confirmed": false,
+      "match": "ハドウシーカー"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2026-12-28",
+      "end": "2027-01-03",
+      "time": "đến 23:59",
+      "title": "カードボックス 横浜西口 (Yokohama): bốc thăm box ポケカ 30th CELEBRATION",
+      "where": "カードボックス 横浜西口店",
+      "note": "Trang nhận đơn ở phần trả lời bài gốc",
+      "src": "https://x.com/pokeca_draw/status/2137329318363824391",
+      "confirmed": false,
+      "match": "30th CELEBRATION"
+    },
+    {
+      "kind": "lottery",
+      "cat": "onepiece",
+      "date": "2026-12-28",
+      "end": "2027-01-06",
+      "time": "đến 23:59",
+      "title": "ガンギ HOBBYSHOP (online): bốc thăm box One Piece ROMANCE DAWN【OP-01】",
+      "where": "ガンギ HOBBYSHOP (通販)",
+      "note": "Xem điều kiện trên trang tiệm",
+      "src": "https://x.com/ririgodgo/status/2137330026089734482",
+      "confirmed": false,
+      "match": "ROMANCE DAWN"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2026-12-28",
+      "end": "2026-12-31",
+      "time": "0:00〜23:59",
+      "title": "トレカショップ DANDAN (online): bốc thăm box ポケカ VSTARユニバース",
+      "where": "トレカショップ DANDAN (通販)",
+      "note": "Điều kiện: đã mua ≥3.300円 ở tiệm này",
+      "src": "https://x.com/datto_TCG/status/2137330316478197901",
+      "confirmed": false,
+      "match": "VSTARユニバース"
     }
   ],
   "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
