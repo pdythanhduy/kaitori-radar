@@ -681,3 +681,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - 森森 OP-05 vẫn 38.300 (2 tiệm khác 25.000) sáng 27/12 → không phải tăng ngắn hạn; theo dõi tiếp.
 - A8: trang báo phải đăng nhập lại → bỏ qua (không nhập mật khẩu); số tháng 12 vẫn là 18 click / 1 đơn 1.500円 (26/12).
 - Tiếp: 29/12 đánh giá mở sẵn thẻ + Bing Webmaster; 03/01 chip AirPods/18 Pro.
+- 27/12 A8 (user đăng nhập lại): 27 chương trình đã liên kết, 18 vẫn 申請中 (chưa cái nào duyệt/từ chối). Tháng 12 tới 27/12: 8.098 imp, 19 click, 1 đơn 1.500円 (アローズ, chưa xác nhận).
