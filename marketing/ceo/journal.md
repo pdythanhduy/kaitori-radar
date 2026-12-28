@@ -685,3 +685,13 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - 27/12 11:22 Tìm không ra – chưa có hàng: パンどろぼうのおへや. Rời trang 26/12 (14 lượt từ link): không làm gì 42% (25/12: 58%), có bấm/gõ 42% (17%) — tín hiệu sớm sau mở sẵn thẻ, mẫu nhỏ.
 - 27/12 16:30 Bot gắn JP: visit 190 (180 bot: mới, '/', ja, 1 trang) vs visit_q 29 → events_report dùng visit_q làm số chính (dòng 🤖 khi thô >1,3×); ga.js v=18 thêm visit_h (chạm/cuộn/gõ thật). Xem 28/12: visit_h vs visit_q vs Cloudflare.
 - 27/12 19:22 Tìm không ra – chưa có hàng: ga-110pkm-7ajr, x085860, ルンバ コンボ 10max, 仮面ライダーblack キングストーン
+- 28/12 Kaizen: báo cáo ngày cảnh báo bot (CF 171 vs thật 38) + tìm kiếm lấy từ sự kiện land (CF 0 vs thật 5)
+
+## 28/12 Kaizen (08:47)
+- Số (events, JP+VN; dùng visit_q = ở lại ≥3s/chạm): 27/12 37 máy (27 mới) — thô 198 do bot; Cloudflare 171 (cũng phồng). 26/12 18. TB 7 ngày 21–27/12: 24,7 máy/ngày. Tìm kiếm (Google/Yahoo/Bing từ land) 21–27/12: 28 (~4/ngày; 19/12 là 10). Bấm sang tiệm 21–27/12: 47 (6,7/ngày), nhưng 26/12 2, 27/12 4. Quay lại 27/12: 10. Mốc 100: còn ~25%.
+- Kiểm visit_h (chạm/cuộn/gõ thật, bật 27/12 ~16:30): 27/12 7 (nửa ngày), sáng 28/12 6/7 visit_q. Cloudflare không dùng để đối chiếu được khi có bot (171 vs 37) → so lại 29/12 trên ngày trọn vẹn 28/12. Bot dường như dừng sáng 28/12 (visit = visit_q = 7).
+- Trang cùng ngành: モバイル一番 (https://www.mobile-ichiban.com/) đăng 年末年始休業 29/12–03/01; 28/12 nhận tại tiệm tới 19:00, gửi bưu điện chỉ nhận hàng tới sáng 28/12. → ứng dụng: khách bấm sang tiệm đang nghỉ là lượt bấm vô ích.
+- Nút thắt: bấm sang tiệm thấp. Cải tiến: nhãn nhỏ "休業 12/29〜1/3" / "nghỉ 29/12–3/1" cạnh giá モバイル一番 trên thẻ (28/12–03/01, tự tắt), app.js v=115. Playwright: hiện nhãn, 0 lỗi JS. Không đổi thứ tự/giá.
+- Đo: shop_click theo tiệm 29/12–03/01 (モバイル一番 nên ~0, các tiệm khác không giảm). Đánh giá 04/01. Chưa kiểm ngày nghỉ của 森森/1丁目/ルデヤ → kiểm trang chính thức lượt sau rồi thêm vào CLOSED nếu có.
+- A8: trang báo đăng nhập lại → bỏ qua (không nhập mật khẩu). Số tháng 12 vẫn là 27/12: 8.098 imp, 19 click, 1 đơn 1.500円.
+- Tiếp: 29/12 đánh giá mở sẵn thẻ (land_exit 'không làm gì' <45%, shop_click ≥7/ngày) + visit_h vs Cloudflare ngày 28/12 + Bing Webmaster.

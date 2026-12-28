@@ -19,6 +19,10 @@
 
   const idx = await fetch("data/index.json" + bust).then((r) => r.json());
   const SH = idx.shops, CATS = idx.cats;
+  // 28/12: nghỉ Tết theo trang chính thức của tiệm (mobile-ichiban.com: nghỉ 29/12–03/01, ngày 28 nhận tại tiệm tới 19:00) → nhãn nhỏ trên thẻ giá, tự hết sau ngày cuối
+  const CLOSED = { mobile_ichiban: ["2026-12-28", "2027-01-03", "休業 12/29〜1/3", "nghỉ 29/12–3/1"] };
+
+  const closedTag = (sid) => { const c = CLOSED[sid]; return c && jstDay() >= c[0] && jstDay() <= c[1] ? `<span class="nt">${lang === "vi" ? c[3] : c[2]}</span>` : ""; };
   const cache = {}, hcache = {};
   const ICON = { phone: "📱", tablet: "📲", game: "🎮", card: "🃏", pc: "💻", camera: "📷", audio: "🎧", appliance: "🔌", watch: "⌚", hobby: "🧸", other: "📦" };
   const PRICE = [[0, Infinity], [0, 10000], [10000, 50000], [50000, 200000], [200000, Infinity]];
@@ -539,7 +543,7 @@
     const pods = shops.slice(0, 3).map((e, i) => {
       const [sid, p, d] = e, lst = SH[sid]?.list;
       return `<a class="sh pod ${i === 0 ? "first" : ""}" href="${esc(lnk(sid, p))}" target="_blank" rel="noopener nofollow"${lst ? ` data-copy="${esc(p.n || it.name)}"` : ""}>`
-        + `<span class="rk">#${i + 1}</span><span class="sn"><b>${SH[sid]?.name || sid}</b></span><span class="pa">${pv(e)}</span>`
+        + `<span class="rk">#${i + 1}</span><span class="sn"><b>${SH[sid]?.name || sid}</b></span><span class="pa">${pv(e)}</span>${closedTag(sid)}`
         + `${d > 0 ? `<span class="nt cd">−${(d / 1000).toLocaleString()}k ${t.colShort}</span>` : d < 0 ? `<span class="nt">${t.colUnkShort}</span>` : ""}</a>`;
     }).join("");
     const rest = shops.slice(3);
