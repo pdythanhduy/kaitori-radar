@@ -1,21 +1,22 @@
-# Trend nhanh — 27/12/2026 18:20 (giá ~18:10)
+# Trend nhanh — 28/12/2026 18:20 (giá ~18:10)
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 26/12)
-- Ngày yên: iPhone 18/Duo/17, Switch 2, PS5 không đổi ≥2%
-- **Box Pokémon: 森森 nâng lại cả loạt** +2–6,5%: sv5a 9.300 → 9.900, sv2p 8.800 → 9.300, sv9 9.000 → 9.500, sv9a 15.100 → 15.900, sv5m 8.000 → 8.500, sv8a 15.100 → 15.800 — phần lớn chỉ về lại mức 7 ngày trước (đợt giảm 26/12 là tạm)
-- スペシャルトウホク 8.000 → 8.800 (+10%, ほむら)
-- Box One Piece: 森森 giữ OP-05 38.300 (2 tiệm khác 25.000) ngày thứ 2
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 27/12)
+- Ngày yên: iPhone 18/Duo/17, Switch 2, PS5, box Pokémon chính không đổi ≥2%
+- **Box One Piece ở 森森 tăng**: EB-01 17.100 → 18.000 (+5,3%), OP-09 13.800 → 14.600 (+5,8%), OP-03 17.800 → 18.300 (+2,8%); OP-06 giảm 19.000 → 18.600 (−2,1%); OP-16 ルデヤ 6.500 → 6.200 (−4,6%)
+- So 7 ngày trước: EB-01 15.300 → 18.000, OP-09 13.000 → 14.600 — tăng dần cả tuần trước Tết
+- スペシャルトウホク 8.800 → 9.000, スペシャルヒロシマ 9.600 → 9.800 (ほむら)
+- Máy khác: Reno13 A 31.000 → 32.700 (+5,5%, ゲストモバイル); RF200-800mm 240.000 → 230.000 (−4,2%, 1丁目)
 - Bảng lời/lỗ: không thấy mẫu hot đổi dấu
 
-## 🗣 Đang hỏi/xem nhiều (web 26–27/12)
-- 27/12: bot gắn JP đẩy 'visit' lên 190 → số thật ~29 (≥3s/chạm); đã lọc trong báo cáo
-- Vào từ link: iPhone 18 Pro Max, Duo, trang chủ; tìm không ra: パンどろぼうのおへや (chưa có hàng)
-- Người vào từ link 26/12: "không làm gì" 42% (25/12: 58%) sau khi mở sẵn giá từng tiệm
+## 🗣 Đang hỏi/xem nhiều (web 28/12)
+- Bot đã dừng: lượt thô = lượt thật (23 máy tới 15:30, 14 mới)
+- Yahoo 7 lượt (TB 7 ngày 2,1) — vào /c/phone/ và trang hướng dẫn; bấm sang tiệm 9
+- Tiệm nghỉ Tết: モバイル一番 nghỉ 29/12–03/01 (đã gắn nhãn trên thẻ giá)
 
 ## 📰 Tin
-- Không có tin 24–48h có nguồn về giá kai hay đợt tái bản ポケカ (WebSearch 18:18). Tham khảo cũ: gori.me — iPhone Duo bán lại mất ~15% ở Nhật (giữa 11/2026)
-- Bốc thăm mới (đã thêm lịch sáng nay): ビックカメラ AKIBA/新宿東口 30th CELEBRATION đến 28/12
+- Không có tin 24–48h có nguồn về giá kai iPhone hay đợt tái bản One Piece (WebSearch 18:18)
+- Bốc thăm mới đã thêm sáng nay: ハドウシーカー 二子玉川 (tới 30/12), 30th 横浜西口 (tới 03/01), OP-01 ガンギ (tới 06/01)
 
 ## 🎯 Góc nội dung
-- "森森 nâng lại giá box Pokémon sau 1 ngày giảm — sv5a 9.900, sv9a 15.900: đừng bán vào ngày giảm, xem giá theo giờ"
-- "OP-05 ở 森森 38.300 vs 25.000 tiệm khác — ngày thứ 2 vẫn giữ"
+- "Box One Piece ở 森森 tăng cả tuần trước Tết: EB-01 18.000 (+18%/7 ngày), OP-09 14.600"
+- "Tết nhiều tiệm nghỉ: kiểm tra ngày mở cửa trước khi mang đồ đi bán"
