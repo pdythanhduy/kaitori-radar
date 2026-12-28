@@ -695,3 +695,9 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Đo: shop_click theo tiệm 29/12–03/01 (モバイル一番 nên ~0, các tiệm khác không giảm). Đánh giá 04/01. Chưa kiểm ngày nghỉ của 森森/1丁目/ルデヤ → kiểm trang chính thức lượt sau rồi thêm vào CLOSED nếu có.
 - A8: trang báo đăng nhập lại → bỏ qua (không nhập mật khẩu). Số tháng 12 vẫn là 27/12: 8.098 imp, 19 click, 1 đơn 1.500円.
 - Tiếp: 29/12 đánh giá mở sẵn thẻ (land_exit 'không làm gì' <45%, shop_click ≥7/ngày) + visit_h vs Cloudflare ngày 28/12 + Bing Webmaster.
+
+### 28/12 Cố vấn GPT
+- Gửi số 24–27/12 (thật 22/22/18/37, TB 24,7; tìm kiếm ~4/ngày, Google 0 từ 25/12; bấm tiệm 7/5/2/4). GPT: tuần Tết chỉ làm 1 việc — tối ưu title JA + giá/lịch mở cửa sau Tết cho 5 trang nhu cầu cao (18 Pro Max, PS5 Pro, box 30th), không đụng nhóm 5+5; KPI 05–11/01 tìm kiếm 4 → 6/ngày. Google 0 → xem GSC Performance trước.
+- Đã kiểm GSC (property https://kaitoriprice.com/; sc-domain không có quyền): 20–26/12 3 click, 7 hiển thị, vị trí TB 12,4 → Google gần như không hiển thị web (vấn đề index/thứ hạng), không phải lỗi đo ga.js.
+- Đồng ý một phần: làm title/lịch sau Tết cho trang chủ lực (đúng ý price-base ghi tháng vào tiêu đề, việc chờ 29/12). Không đồng ý HOLD nút đặt giá — đã làm rồi, chỉ để đo tới 02/01. PS5 Pro không còn nhu cầu (chip 0 bấm) → thay bằng Duo.
+- Việc tới: 29/12 thêm "（2026年12月）/（2027年1月）" vào title JA guide ipad/airpods/ps5 sau khi đánh giá mở sẵn thẻ; 05–06/01 chốt 5+5.
