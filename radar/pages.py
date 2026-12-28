@@ -12,6 +12,8 @@ import hashlib
 import html
 import json
 import re
+_jn = __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9)))
+YM = f"【{_jn.year}年{_jn.month}月】"  # 28/12: tháng trong title JA (Yahoo vào /guide/ & /c/; price-base ghi tháng vào tiêu đề)
 import shutil
 import sys
 import unicodedata
@@ -480,7 +482,7 @@ def product_page(it: dict, shops: dict, hist: list, related: list, updated: str)
 
 def cat_page(cat: str, its: list, n_all: int, updated: str, rk_html: str = "") -> str:
     label = CAT_JA.get(cat, cat)
-    title = f"{label}の買取価格比較｜大手買取店を毎時比較 - {BRAND}"
+    title = f"{label}の買取価格比較{YM}｜大手買取店を毎時比較 - {BRAND}"  # 28/12 tháng trong title (Yahoo)
     top = its[0] if its else None
     desc = (f"{label}の新品買取価格を大手買取店で一括比較。{len(its)}商品の最高買取価格と店舗間の差額を毎時更新。"
             + (f"例：{top['name']} 最高{yen(top['best'])}。" if top else ""))

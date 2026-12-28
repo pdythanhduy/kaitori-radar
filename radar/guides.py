@@ -9,6 +9,8 @@ Nội dung chỉ nêu sự thật/lời khuyên chung, không bịa trải nghi�
 from __future__ import annotations
 
 import re
+_jn = __import__("datetime").datetime.now(__import__("datetime").timezone(__import__("datetime").timedelta(hours=9)))
+YM = f"【{_jn.year}年{_jn.month}月】"  # 28/12: tháng trong title JA (Yahoo vào /guide/ & /c/; price-base ghi tháng vào tiêu đề)
 
 
 def ev_id(x: dict) -> str:
@@ -344,7 +346,7 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
 </ol>
 <p class="cta"><a href="/c/audio/">オーディオの買取価格をすべて見る →</a></p>"""
         write("/guide/airpods-kaitori/",
-              "AirPods Pro 3 買取価格比較｜新品AirPodsを一番高く売る店（毎時更新） - 買取プライス",
+              f"AirPods Pro 3 買取価格比較{YM}｜新品AirPodsを一番高く売る店（毎時更新） - 買取プライス",
               "AirPods Pro 3（MFHP4J/A）・AirPods 4・AirPods Maxなど新品・未開封AirPodsの買取価格を大手買取店で毎時比較。最高買取価格の店舗がすぐわかります。",
               "AirPodsの買取価格比較（新品・未開封）",
               body,
@@ -432,7 +434,7 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
     ipads = sorted([i for i in items.get("tablet", []) if "iPad" in i["name"] and i["n_shops"] >= 3], key=lambda i: (-i["n_shops"], -i["best"]))[:30]
     if ipads:
         hub("/guide/ipad-kaitori/",
-            "iPad 買取価格比較｜iPad Pro・Air・mini・無印の新品を一番高く売る店（毎時更新） - 買取プライス",
+            f"iPad 買取価格比較{YM}｜iPad Pro・Air・mini・無印の新品を一番高く売る店（毎時更新） - 買取プライス",
             "iPad Pro（M5）・iPad Air・iPad mini・iPad（無印）の新品・未開封買取価格を大手買取店で毎時比較。型番別の最高買取価格がすぐわかります。",
             "iPad 買取価格比較",
             "iPadは<b>モデル・容量・色・Wi-Fi／Cellularで型番が分かれ</b>、買取価格も型番ごとに異なります。下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある型番）。",
@@ -475,7 +477,7 @@ def build(items: dict, shops: dict, updated: str, page, e, site, base: str) -> l
 
     if len(ps5) >= 3:
         hub("/guide/ps5-kaitori/",
-            "PS5 買取価格比較｜PS5 Pro・Slim・デジタル・エディションを一番高く売る店（毎時更新） - 買取プライス",
+            f"PS5 買取価格比較{YM}｜PS5 Pro・Slim・デジタル・エディションを一番高く売る店（毎時更新） - 買取プライス",
             "PlayStation 5 Pro（CFI-7100B01）・PS5 Slim（CFI-2000／CFI-2200 日本語専用）・デジタル・エディション・限定版の新品・未開封買取価格を大手買取店で毎時比較。",
             "PS5 買取価格比較",
             "PS5本体の新品・未開封品は、<b>型番によって買取価格が大きく異なります</b>。特に「日本語専用」モデル（CFI-2200系）は多言語版（CFI-2000系）より買取価格がかなり低くなっています。下の表は大手買取店の公開価格を毎時自動で集計したものです（3店舗以上で価格がある型番）。",

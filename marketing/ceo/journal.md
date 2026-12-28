@@ -701,3 +701,5 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Đã kiểm GSC (property https://kaitoriprice.com/; sc-domain không có quyền): 20–26/12 3 click, 7 hiển thị, vị trí TB 12,4 → Google gần như không hiển thị web (vấn đề index/thứ hạng), không phải lỗi đo ga.js.
 - Đồng ý một phần: làm title/lịch sau Tết cho trang chủ lực (đúng ý price-base ghi tháng vào tiêu đề, việc chờ 29/12). Không đồng ý HOLD nút đặt giá — đã làm rồi, chỉ để đo tới 02/01. PS5 Pro không còn nhu cầu (chip 0 bấm) → thay bằng Duo.
 - Việc tới: 29/12 thêm "（2026年12月）/（2027年1月）" vào title JA guide ipad/airpods/ps5 sau khi đánh giá mở sẵn thẻ; 05–06/01 chốt 5+5.
+- 28/12 15:45 Đánh giá mở sẵn thẻ (sớm 1 ngày, user "ok làm luôn"): rời trang 'không làm gì' 25/12 58% → 26/12 42%, 27/12 22%, 28/12 (tới 15:30) 17%; bấm sang tiệm 28/12 9 (≥7). → GIỮ.
+- 28/12 Title JA thêm tháng tự động 【YYYY年M月】: /guide/airpods-kaitori/, /guide/ipad-kaitori/, /guide/ps5-kaitori/, mọi /c/<nhóm>/ (Yahoo 10 ngày: /c/phone 12, /c/appliance 4, airpods 4, ipad 3, ps5 2). Không đụng 10 URL /p/ thử nghiệm. Mốc: Yahoo 22–28/12 (~2–7/ngày). Đánh giá 12/01: Yahoo land 05–11/01 vs 22–28/12, GSC impressions các URL này.
