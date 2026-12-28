@@ -704,3 +704,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - 28/12 15:45 Đánh giá mở sẵn thẻ (sớm 1 ngày, user "ok làm luôn"): rời trang 'không làm gì' 25/12 58% → 26/12 42%, 27/12 22%, 28/12 (tới 15:30) 17%; bấm sang tiệm 28/12 9 (≥7). → GIỮ.
 - 28/12 Title JA thêm tháng tự động 【YYYY年M月】: /guide/airpods-kaitori/, /guide/ipad-kaitori/, /guide/ps5-kaitori/, mọi /c/<nhóm>/ (Yahoo 10 ngày: /c/phone 12, /c/appliance 4, airpods 4, ipad 3, ps5 2). Không đụng 10 URL /p/ thử nghiệm. Mốc: Yahoo 22–28/12 (~2–7/ngày). Đánh giá 12/01: Yahoo land 05–11/01 vs 22–28/12, GSC impressions các URL này.
 - 28/12 19:22 Tìm không ra – chưa có hàng: ポケモン セレブレーション (25th, không có trong data). Rời trang hôm nay (20 lượt từ link): không làm gì 15%, có bấm/gõ 55%.
+- 28/12 23:22 Tìm không ra – chưa có hàng: nijisanji nj-bp01 (にじさんじ カード, không có trong data).
