@@ -825,7 +825,7 @@
       const nq = (s) => s.replace(/^(?:ポケモンカードゲーム|ポケモンカード|ポケカ)?(?:mega)?(?:強化)?(?:拡張パック|ハイクラスパック)「([^」]+)」?(?:ボックス|box)?$/, "$1").replace(/(?:mark|mk)([2-5])(?!\d)/g, (_, d) => "mark" + ["", "", "ii", "iii", "iv", "v"][d]).replace(/prm|pro?max/g, "promax").replace(/(\d)pm(?=\d|$)/g, "$1promax")
         .replace(/^ip(?=\d)/, "iphone").replace(/iphon(?!e)/g, "iphone").replace(/iphone[a-z](?=1\d)/g, "iphone")  /* 08/12: "iphoned18" gõ lọt phím */.replace(/dou|duoo/g, "duo")
         // 07/11: tìm tiếng Nhật kiểu "ポケモン セット 9個", "ポケモン 箱" không ra (tên hộp trên web không có chữ ポケモン)
-        .replace(/^(ポケモンカード|ポケモン|ポケカ)(?=.)/, "").replace(/セット9個?|9個?セット/g, "9種セット").replace(/箱/g, "box")
+        .replace(/^(ポケモンカードゲーム|ポケモンカード|ポケモン|ポケカ)(?:mega)?(?=.)/, "")  /* 29/12: "ポケモンカードゲームmega 30th celebration カードセット 9種セット" không ra (còn sót "ゲーム") */.replace(/セット9個?|9個?セット/g, "9種セット").replace(/箱/g, "box")
         // 23/11: "ちぇき" (gõ hiragana) không ra; tên trên web là チェキ
         .replace(/ちぇき/g, "チェキ")
         // 14/12: "ワンピ", "ヒロインズ", "ワンピースマガジン" không ra (tên trên web là ONE PIECE / Heroines / magazine)
