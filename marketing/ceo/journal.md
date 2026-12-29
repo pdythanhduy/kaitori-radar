@@ -705,3 +705,12 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - 28/12 Title JA thêm tháng tự động 【YYYY年M月】: /guide/airpods-kaitori/, /guide/ipad-kaitori/, /guide/ps5-kaitori/, mọi /c/<nhóm>/ (Yahoo 10 ngày: /c/phone 12, /c/appliance 4, airpods 4, ipad 3, ps5 2). Không đụng 10 URL /p/ thử nghiệm. Mốc: Yahoo 22–28/12 (~2–7/ngày). Đánh giá 12/01: Yahoo land 05–11/01 vs 22–28/12, GSC impressions các URL này.
 - 28/12 19:22 Tìm không ra – chưa có hàng: ポケモン セレブレーション (25th, không có trong data). Rời trang hôm nay (20 lượt từ link): không làm gì 15%, có bấm/gõ 55%.
 - 28/12 23:22 Tìm không ra – chưa có hàng: nijisanji nj-bp01 (にじさんじ カード, không có trong data).
+
+## 29/12 Kaizen (08:47)
+- Số 28/12 trọn ngày (events JP+VN, visit_q): 35 máy (21 mới), quay lại ≤7 ngày 13; visit_h (chạm/cuộn/gõ thật) 28 = 80% visit_q; Cloudflare 70 (2× — CF đếm cả bot/không chạy JS). Tìm kiếm 11 (Yahoo 8, Google 0) — cao nhất từ trước; bấm sang tiệm 10. TB 7 ngày 21–27/12: 24,7 máy, 12,3 mới, tìm kiếm 4/ngày, bấm tiệm 6,7. Tuần trước (14–20/12) không so được do bot US 20/12. Mốc 100: ~35%.
+- Quyết định đo: visit_h lệch visit_q 20% (ngưỡng) → vẫn dùng visit_q làm số chính, visit_h làm số phụ; CF chỉ để xem xu hướng.
+- Trang cùng ngành (trang chính thức): ルデヤ https://kaitori-rudeya.com/news — nghỉ 30/12–03/01, 29/12 chỉ mở 10:00–16:00, nhận hàng gửi bưu điện tới 29/12 12:00; 森森 https://www.morimori-kaitori.jp/news/274 — 秋葉原/新宿 nghỉ 31/12–01/01, 高田馬場 tới 02/01, なんば/福岡 tới 03/01; ngừng chuyển khoản 26/12–03/01. 1丁目: trang chủ render JS, không đọc được → chưa gắn.
+- Cải tiến: thêm ルデヤ (hiện từ 29/12) và 森森 (từ 30/12) vào nhãn nghỉ Tết trên thẻ giá, app.js v=116. Playwright: nhãn hiện ở ルデヤ/モバイル一番, 0 lỗi JS. Deploy OK, live v=116.
+- Nút thắt: Tết 3/4 tiệm Osaka-Tokyo lớn nghỉ → khách bấm sang tiệm nghỉ. Đo shop_click theo tiệm 29/12–03/01; đánh giá 04/01 cùng nhãn モバイル一番.
+- A8: trang đăng nhập lại → bỏ qua. Số tháng 12 vẫn là 27/12 (19 click, 1 đơn 1.500円).
+- Tiếp: Bing Webmaster (chưa làm); 02/01 đo nút đặt giá; 04/01 nhãn nghỉ.
