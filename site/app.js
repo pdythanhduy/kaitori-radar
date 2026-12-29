@@ -20,7 +20,7 @@
   const idx = await fetch("data/index.json" + bust).then((r) => r.json());
   const SH = idx.shops, CATS = idx.cats;
   // 28/12: nghỉ Tết theo trang chính thức của tiệm (mobile-ichiban.com: nghỉ 29/12–03/01, ngày 28 nhận tại tiệm tới 19:00) → nhãn nhỏ trên thẻ giá, tự hết sau ngày cuối
-  const CLOSED = { mobile_ichiban: ["2026-12-28", "2027-01-03", "休業 12/29〜1/3", "nghỉ 29/12–3/1"] };
+  const CLOSED = { mobile_ichiban: ["2026-12-28", "2027-01-03", "休業 12/29〜1/3", "nghỉ 29/12–3/1"], rudeya: ["2026-12-29", "2027-01-03", "休業 12/30〜1/3", "nghỉ 30/12–3/1"], morimori: ["2026-12-30", "2027-01-03", "休業 12/31〜1/1 (なんば〜1/3)", "nghỉ 31/12–1/1 (Namba tới 3/1)"] }; // ルデヤ: kaitori-rudeya.com/news 15/12; 森森: morimori-kaitori.jp/news/274
 
   const closedTag = (sid) => { const c = CLOSED[sid]; return c && jstDay() >= c[0] && jstDay() <= c[1] ? `<span class="nt">${lang === "vi" ? c[3] : c[2]}</span>` : ""; };
   const cache = {}, hcache = {};
