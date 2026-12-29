@@ -714,3 +714,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Nút thắt: Tết 3/4 tiệm Osaka-Tokyo lớn nghỉ → khách bấm sang tiệm nghỉ. Đo shop_click theo tiệm 29/12–03/01; đánh giá 04/01 cùng nhãn モバイル一番.
 - A8: trang đăng nhập lại → bỏ qua. Số tháng 12 vẫn là 27/12 (19 click, 1 đơn 1.500円).
 - Tiếp: Bing Webmaster (chưa làm); 02/01 đo nút đặt giá; 04/01 nhãn nghỉ.
+- 29/12 19:22 Tìm không ra – chưa có hàng: barcode 0407999639011 (không có trong jan.json). Đã sửa: 'ポケモンカードゲームmega 30th celebration カードセット 9種セット' (có hàng, lỗi tiền tố).
