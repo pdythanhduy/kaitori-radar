@@ -724,3 +724,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Bài học: Tết 30/12–03/01, 4/5 tiệm giá cao nhất nghỉ → hạng #1 trỏ vào tiệm đóng cửa. Nếu shop_click vẫn vào tiệm nghỉ ≥30% tới 02/01 → cân nhắc thêm dòng nhỏ "tiệm cao nhất đang mở: …" (không đổi thứ tự). Đánh giá 04/01.
 - A8: vẫn trang đăng nhập lại → bỏ qua (ngày thứ 3).
 - 30/12 15:22 Tìm không ra – chưa có hàng: barcode 0407999577016 (cùng đầu 04079995… với 0407999639011 hôm 29/12 — có thể là mã nội bộ, theo dõi). Rời trang: không làm gì 48% (33 lượt).
+- 30/12 16:10 (user OK) Dời link PR A8 (affBox 'Ngại ra tiệm? Gửi bưu điện bán cho …') từ dưới nút biểu đồ lên ngay dưới nút mở tiệm, app.js v=119. Mốc: affiliate_click 23–29/12 = 1 (Yahoo!, 28/12), A8 tháng 12 tới 27/12: 19 click, 1 đơn 1.500円. Đo: affiliate_click/ngày (mục tiêu ≥1), shop_click không giảm (TB 5,9). Đánh giá 06/01, chốt 15/01 cùng số A8.
