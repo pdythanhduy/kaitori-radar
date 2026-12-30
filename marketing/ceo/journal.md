@@ -723,3 +723,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Cải tiến: thêm 1丁目 vào nhãn nghỉ Tết, app.js v=118. Playwright: 18 Pro Max 256GB top 3 (モバイル一番/1丁目/ルデヤ) đều mang nhãn nghỉ, 0 lỗi JS. Deploy OK.
 - Bài học: Tết 30/12–03/01, 4/5 tiệm giá cao nhất nghỉ → hạng #1 trỏ vào tiệm đóng cửa. Nếu shop_click vẫn vào tiệm nghỉ ≥30% tới 02/01 → cân nhắc thêm dòng nhỏ "tiệm cao nhất đang mở: …" (không đổi thứ tự). Đánh giá 04/01.
 - A8: vẫn trang đăng nhập lại → bỏ qua (ngày thứ 3).
+- 30/12 15:22 Tìm không ra – chưa có hàng: barcode 0407999577016 (cùng đầu 04079995… với 0407999639011 hôm 29/12 — có thể là mã nội bộ, theo dõi). Rời trang: không làm gì 48% (33 lượt).
