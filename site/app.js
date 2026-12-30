@@ -53,6 +53,7 @@
     const q = buyQ(it);
     return `<div class="buy"><span class="pr">PR</span><span>${T().buyNew}</span><a href="${mLink("rakuten", q)}" target="_blank" rel="sponsored nofollow noopener">楽天</a><a href="${mLink("yahoo", q)}" target="_blank" rel="sponsored nofollow noopener">Yahoo!</a></div>`;
   }
+  // 30/12: affBox dời lên ngay dưới nút mở tiệm (trước nằm dưới nút biểu đồ: 1 lượt bấm đối tác/tuần)
   // nhiều chương trình cho 1 nhóm hàng → chọn cố định theo sản phẩm (xen kẽ đều, để so chương trình nào hiệu quả)
   function affBox(cat, key = "") {
     let a = AFF[cat]; if (!a) return "";
@@ -567,9 +568,10 @@
       ${shops.length > 1 ? `<div class="pods">${pods}</div>` : ""}
       ${rest.length ? `<div class="shops clip">${shopRows(it, shops)}</div><button class="shmore" type="button">${restLine} ▾</button>` : ""}
       ${quickShop ? "" : shopCta}
+      ${affBox(it.cat, it.key)}
       ${REF[bestS] ? `<div class="ref-line">${esc(refText(bestS))}</div>` : ""}${boostTag(it)}
       <div class="b-acts"><button class="chb" type="button" data-id="${esc(id)}">📈 ${lang === "vi" ? "Biểu đồ giá" : "価格推移グラフ"}</button><button class="bell ${mine.watch[id]?.target ? "on" : ""}" type="button" data-id="${esc(id)}" title="${esc(t.bellTip)}">${mine.watch[id]?.target ? "🔔 " + yen(mine.watch[id].target) : t.bellBtn}</button></div><div class="chbox" hidden></div>
-      ${affBox(it.cat, it.key)}${cardBox(it) || buyBox(it)}
+      ${cardBox(it) || buyBox(it)}
       <div class="calc-row"><label class="calc">${t.calc} <input type="number" inputmode="numeric" placeholder="${Math.round(it.best * 0.9).toLocaleString()}" data-best="${it.best}"> 円 → ${t.profit} <b class="pf">—</b></label><button class="stk ${mine.stock[id] ? "on" : ""}" data-id="${esc(id)}">${mine.stock[id] ? t.inStock : t.addStock}</button></div>
     </article>`;
   }
