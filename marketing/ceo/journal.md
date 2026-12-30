@@ -715,3 +715,11 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - A8: trang đăng nhập lại → bỏ qua. Số tháng 12 vẫn là 27/12 (19 click, 1 đơn 1.500円).
 - Tiếp: Bing Webmaster (chưa làm); 02/01 đo nút đặt giá; 04/01 nhãn nghỉ.
 - 29/12 19:22 Tìm không ra – chưa có hàng: barcode 0407999639011 (không có trong jan.json). Đã sửa: 'ポケモンカードゲームmega 30th celebration カードセット 9種セット' (có hàng, lỗi tiền tố).
+
+## 30/12 Kaizen (08:47)
+- Số 29/12 trọn ngày (events JP+VN, visit_q): 29 máy (18 mới), quay lại ≤7 ngày 11; visit_h 25 (86%); Cloudflare 58. Tìm kiếm 12 (Yahoo 8) — 3 ngày liền cao (27–29/12: 5/11/12; 21–26/12 TB ~3,8). Bấm sang tiệm 6. TB 7 ngày 23–29/12: 27,6 máy/ngày (tuần 21–27: 24,7, +12%), tìm kiếm 42 (6/ngày, tuần trước 28). Mốc 100: ~29%.
+- Bấm vào tiệm đang nghỉ: 29/12 1丁目 1 (đã nghỉ từ 29/12), 30/12 sáng ルデヤ 1 + 1丁目 1.
+- Trang cùng ngành: 買取1丁目 https://www.1-chome.com/ お知らせ 29/12 — nghỉ 29/12–03/01, tiệm/gửi bưu điện cuối 28/12, đặt hẹn online mở lại 02/01 12:00; trang chủ để mục 買取強化中 (Duo 256GB 354.500) ngay đầu. → Ứng dụng: gắn nhãn nghỉ; sau Tết cân nhắc mục "đang thu mạnh" từ dữ liệu sẵn có.
+- Cải tiến: thêm 1丁目 vào nhãn nghỉ Tết, app.js v=118. Playwright: 18 Pro Max 256GB top 3 (モバイル一番/1丁目/ルデヤ) đều mang nhãn nghỉ, 0 lỗi JS. Deploy OK.
+- Bài học: Tết 30/12–03/01, 4/5 tiệm giá cao nhất nghỉ → hạng #1 trỏ vào tiệm đóng cửa. Nếu shop_click vẫn vào tiệm nghỉ ≥30% tới 02/01 → cân nhắc thêm dòng nhỏ "tiệm cao nhất đang mở: …" (không đổi thứ tự). Đánh giá 04/01.
+- A8: vẫn trang đăng nhập lại → bỏ qua (ngày thứ 3).
