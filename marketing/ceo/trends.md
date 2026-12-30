@@ -1,19 +1,20 @@
-# Trend nhanh — 29/12/2026 18:18 (giá ~18:11)
+# Trend nhanh — 30/12/2026 18:18 (giá ~18:11)
 
-## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 28/12)
-- Ngày rất yên: iPhone 18/Duo/17, Switch 2, PS5, box Pokémon và box One Piece không đổi ≥2%
-- Box One Piece ở 森森 giữ mức tăng hôm qua (EB-01 18.000, OP-09 14.600) — chưa quay đầu
-- Chỉ đổi: tai nghe Panasonic EAH-AZ100 22.500 → 22.000 (−2,2%, 買取当番)
+## ⚡ Giá đổi mạnh (so giá cao nhất hôm qua 29/12)
+- Ngày yên: iPhone 18/Duo/17, Switch 2, PS5 không đổi ≥2%
+- Box Pokémon cũ ở 森森 nhích nhẹ: ワイルドフォース 10.900 → 11.300 (+3,7%), レイジングサーフ 13.000 → 13.300 (+2,3%), スノーハザード 9.400 → 9.600 (+2,1%)
+- Giảm: tay cầm DualSense Edge CFI-ZCP1J01 26.500 → 25.500 (−3,8%, 森森); PSSX70HS 130.600 → 125.000 (−4,3%, ルデヤ — tiệm đang nghỉ)
 - Bảng lời/lỗ: không thấy mẫu hot đổi dấu
 
-## 🗣 Đang hỏi/xem nhiều (web 29/12)
-- 20 máy tới 18h (9 mới, 11 quay lại); Yahoo 3, Bing 3
-- Bấm sang tiệm chỉ 1 (森森) — dịp Tết nhiều tiệm nghỉ: ルデヤ 30/12–03/01, 森森 31/12–01/01 (なんば tới 03/01), モバイル一番 29/12–03/01 (đã gắn nhãn nghỉ trên thẻ giá)
+## 🗣 Đang hỏi/xem nhiều (web 30/12)
+- 25 máy tới 18h (15 mới); Yahoo chỉ 1 (29/12: 8) — 30/12 ít người tìm chỗ bán
+- Bấm sang tiệm 11 (cao nhất tuần), nhưng 3/11 vào tiệm đang nghỉ (ルデヤ 2, 1丁目 1)
+- Đã dời link PR bán qua bưu điện lên ngay dưới nút mở tiệm (16h) — chưa có lượt bấm
 
 ## 📰 Tin
-- Không có tin 24–48h có nguồn về giá kai iPhone hay đợt tái bản ポケカ (WebSearch 18:18)
-- Bốc thăm mới sáng nay: EB-06 カードボックス オーサカ (tới 11/01), 30th なかよし 久米川 (tới 05/01), 福袋 ドンドン秋葉原 (tới 04/01)
+- Apple 初売り 2027: gori.me đưa tin thẻ quà tặng tối đa 48.000円 (năm trước 38.000円) — đợt 02–03/01 có thể làm giá kai iPhone 17 chịu áp lực (https://gori.me/apple/apple-news/174259/)
+- Không có tin 24–48h có nguồn về đợt tái bản ポケカ tháng 1
 
 ## 🎯 Góc nội dung
-- "Tết: tiệm nào còn mở để bán? ルデヤ nghỉ từ 30/12, 森森 nghỉ 31/12–01/01, なんば tới 03/01"
-- "Box One Piece ở 森森 giữ giá cao trước Tết: EB-01 18.000, OP-09 14.600"
+- "Tết: 1丁目, モバイル一番 nghỉ tới 03/01, ルデヤ nghỉ 30/12–03/01, 森森 nghỉ 31/12–01/01 — tiệm nào còn mở?"
+- "Apple 初売り 02/01: thẻ quà tới 48.000円 — xem giá kai trước/sau"
