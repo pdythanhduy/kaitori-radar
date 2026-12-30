@@ -33,20 +33,6 @@
       "confirmed": false,
       "cat": "pokemon",
       "date": "2026-12-22",
-      "end": "2026-12-23",
-      "time": "23:59",
-      "title": "GIRAFULL Osaka/Kyoto: bốc thăm box ポケカ 30th CELEBRATION (tái nhập)",
-      "where": "GIRAFULL 各店 (大阪オタロード・京都 ほか)",
-      "where_ja": "GIRAFULL各店（大阪・京都）",
-      "note": "LivePocket; 1 box 7.200円, 1 người 1 lần, xuất trình giấy tờ tuỳ thân; kết quả tới 12/25, nhận tại tiệm 12/27–29",
-      "src": "https://x.com/zininnnin/status/2135226300403163164",
-      "match": "30th CELEBRATION"
-    },
-    {
-      "kind": "lottery",
-      "confirmed": false,
-      "cat": "pokemon",
-      "date": "2026-12-22",
       "end": "2026-12-24",
       "time": "23:59",
       "title": "キデイランド二子玉川 (Tokyo): bốc thăm phiếu mua box ポケカ 30th CELEBRATION",
@@ -70,20 +56,6 @@
       "match": "30th CELEBRATION"
     },
     {
-      "kind": "lottery",
-      "confirmed": false,
-      "cat": "onepiece",
-      "date": "2026-12-22",
-      "end": "2026-12-23",
-      "time": "23:59",
-      "title": "イオンスタイルオンライン: bốc thăm box One Piece EAST BLUE【EB-06】",
-      "where": "イオンスタイルオンライン (online)",
-      "where_ja": "イオンスタイルオンライン",
-      "note": "Bốc thăm đặt trước online, set 24 gói; chỉ thanh toán bằng thẻ イオンカード",
-      "src": "https://x.com/omusubicororiin/status/2135223234975211535",
-      "match": "EAST BLUE"
-    },
-    {
       "kind": "online",
       "confirmed": false,
       "cat": "pokemon",
@@ -96,20 +68,6 @@
       "where_ja": "Luruna Card（通販）",
       "note": "1 box 7.200円 (có shrink, phí ship 660円); cần có lịch sử mua ở Luruna Card trước hạn + theo dõi tiệm",
       "src": "https://x.com/tsumugi_card/status/2135517490092351499"
-    },
-    {
-      "kind": "lottery",
-      "confirmed": false,
-      "cat": "pokemon",
-      "match": "30th CELEBRATION",
-      "date": "2026-12-23",
-      "end": "2026-12-23",
-      "time": "23:59",
-      "title": "カードラボ AKIHABARA ゲーマーズB1: bốc thăm phiếu mua box ポケカ 30th CELEBRATION",
-      "where": "カードラボ AKIHABARAゲーマーズB1店 (東京)",
-      "where_ja": "カードラボAKIHABARAゲーマーズB1店",
-      "note": "1 box, mở seal tại quầy khi mua",
-      "src": "https://x.com/Ekz22Lb/status/2135516896128803158"
     },
     {
       "confirmed": false,
@@ -360,6 +318,56 @@
       "src": "https://x.com/datto_TCG/status/2138055393163292817",
       "confirmed": false,
       "match": "151"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2026-12-30",
+      "end": "2027-01-03",
+      "end_time": "23:58",
+      "title": "KIRIN オタロード店 (Osaka): bốc thăm 1 box ポケカ 30th CELEBRATION 7.200円",
+      "where": "KIRIN オタロード店 (大阪・日本橋)",
+      "note": "Đăng ký qua LivePocket, 1 người 1 lần; công bố từ 05/01; người trúng tự đến tiệm mua 08–11/01",
+      "src": "https://x.com/tsumugi_card/status/2138416592975249737",
+      "confirmed": false,
+      "match": "30th CELEBRATION"
+    },
+    {
+      "kind": "lottery",
+      "cat": "other",
+      "date": "2026-12-30",
+      "end": "2026-12-31",
+      "end_time": "12:00",
+      "title": "カードショップJAY (Osaka 日本橋): bốc thăm 福袋 năm mới 2027 ポケカ / ワンピース",
+      "where": "カードショップJAY (大阪・日本橋)",
+      "note": "ポケカ 1万〜350万円, ワンピ 1万〜100万円; mỗi loại 1 lần; chỉ nhận tại tiệm 01–03/01",
+      "src": "https://x.com/treca_sokuho_jp/status/2138415963754344714",
+      "confirmed": false
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2026-12-30",
+      "end": "2026-12-31",
+      "end_time": "23:59",
+      "title": "TIER ONE 渋谷・浜松: bốc thăm box ポケカ (30th CELEBRATION và 8 loại khác, chọn 1 box)",
+      "where": "TIER ONE 渋谷店 / 浜松店",
+      "note": "Đăng ký qua form online",
+      "src": "https://x.com/KirakuniNonki/status/2138420662364758196",
+      "confirmed": false,
+      "match": "30th CELEBRATION"
+    },
+    {
+      "kind": "lottery",
+      "cat": "onepiece",
+      "date": "2026-12-30",
+      "end": "2027-01-04",
+      "end_time": "23:59",
+      "title": "麦わらストア 熊本店: bốc thăm tái bản プレミアムカードコレクション 熊本県スペシャル (One Piece)",
+      "where": "ONE PIECE 麦わらストア 熊本店",
+      "note": "Kết quả 05–07/01; mua 11–17/01",
+      "src": "https://x.com/omusubicororiin/status/2138420115498811899",
+      "confirmed": false
     }
   ],
   "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
