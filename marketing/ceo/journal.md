@@ -725,3 +725,10 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - A8: vẫn trang đăng nhập lại → bỏ qua (ngày thứ 3).
 - 30/12 15:22 Tìm không ra – chưa có hàng: barcode 0407999577016 (cùng đầu 04079995… với 0407999639011 hôm 29/12 — có thể là mã nội bộ, theo dõi). Rời trang: không làm gì 48% (33 lượt).
 - 30/12 16:10 (user OK) Dời link PR A8 (affBox 'Ngại ra tiệm? Gửi bưu điện bán cho …') từ dưới nút biểu đồ lên ngay dưới nút mở tiệm, app.js v=119. Mốc: affiliate_click 23–29/12 = 1 (Yahoo!, 28/12), A8 tháng 12 tới 27/12: 19 click, 1 đơn 1.500円. Đo: affiliate_click/ngày (mục tiêu ≥1), shop_click không giảm (TB 5,9). Đánh giá 06/01, chốt 15/01 cùng số A8.
+
+## 31/12 Kaizen (08:47)
+- Số 30/12 trọn ngày (events JP+VN, visit_q): 28 máy (17 mới); Cloudflare 75. Tìm kiếm chỉ 3 (Yahoo 1, Google 1, Bing 1; 28–29/12: 11–12) — ngày 30/12 ít người tìm chỗ bán. Bấm sang tiệm 11 (cao nhất tuần; TB 7 ngày 5,9). Bấm link đối tác 0 (sau khi dời link PR 16h). Rời trang 'không làm gì' 25/45 (55%), cùng lúc land trực tiếp 44 (29/12: 20) → nhiều khả năng do lượt vào trực tiếp, không kết luận được về việc dời link (sự kiện chỉ có theo ngày). TB 7 ngày 24–30/12: 27,3 máy. Mốc 100: ~28%.
+- Trang cùng ngành (trang chính thức): ゲストモバイル https://www.guestmobile.jp/ — 冬季休業 30/12–04/01, mở lại 05/01 15:00, hàng gửi tới từ 29/12 tính theo giá sau nghỉ; ケータイゴッド https://keitai-god.com/ — nghỉ 30/12 15:00 → 05/01 15:00, không bảo đảm giá trong thời gian nghỉ. 買取当番, PANDA: trang chủ không có thông báo nghỉ. → Cách làm đáng học: ghi rõ "giá tính theo ngày hàng tới" — KaitoriPrice có thể nhắc người bán gửi bưu điện dịp Tết.
+- Cải tiến: thêm ゲストモバイル + ケータイゴッド vào nhãn nghỉ Tết (app.js v=120). Playwright: nhãn hiện, 0 lỗi JS. Deploy OK. Giờ 7/9 tiệm có nhãn nghỉ; còn 買取当番, PANDA, ホムラ chưa thấy thông báo.
+- Nút thắt: Tết hầu hết tiệm nghỉ → bấm sang tiệm vô ích. Đo shop_click theo tiệm 31/12–04/01; đánh giá 04/01 (cùng nhãn モバイル一番, link PR).
+- A8: vẫn trang đăng nhập lại → bỏ qua (ngày thứ 4).
