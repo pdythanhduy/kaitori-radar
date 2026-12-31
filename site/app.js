@@ -22,6 +22,13 @@
   // 28/12: nghỉ Tết theo trang chính thức của tiệm (mobile-ichiban.com: nghỉ 29/12–03/01, ngày 28 nhận tại tiệm tới 19:00) → nhãn nhỏ trên thẻ giá, tự hết sau ngày cuối
   const CLOSED = { mobile_ichiban: ["2026-12-28", "2027-01-03", "休業 12/29〜1/3", "nghỉ 29/12–3/1"], ichome: ["2026-12-29", "2027-01-03", "休業 12/29〜1/3", "nghỉ 29/12–3/1"], rudeya: ["2026-12-29", "2027-01-03", "休業 12/30〜1/3", "nghỉ 30/12–3/1"], guestmobile: ["2026-12-30", "2027-01-05", "休業 〜1/5 15時", "nghỉ tới 5/1 15h"], keitaigod: ["2026-12-30", "2027-01-05", "休業 〜1/5 15時", "nghỉ tới 5/1 15h"], morimori: ["2026-12-30", "2027-01-03", "休業 12/31〜1/1 (なんば〜1/3)", "nghỉ 31/12–1/1 (Namba tới 3/1)"] }; // ルデヤ: kaitori-rudeya.com/news 15/12; 1丁目: 1-chome.com お知らせ 29/12; ゲストモバイル/ケータイゴッド: trang chủ お知らせ 30/12; 森森: morimori-kaitori.jp/news/274
 
+  // 31/12 (GPT gợi ý + số đo: 30/12 3/11 lượt bấm vào tiệm đang nghỉ): tiệm #1 nghỉ Tết → 1 dòng "tiệm giá cao nhất đang mở" (không đổi thứ tự)
+  const openLine = (it, shops, bestS, lnk, pv) => {
+    if (!closedTag(bestS)) return "";
+    const o = shops.find(([sid]) => !closedTag(sid)); if (!o) return "";
+    const nm = esc(SH[o[0]]?.name || o[0]);
+    return `<div class="ref-line">🏮 ${lang === "vi" ? `Tết: ${esc(SH[bestS]?.name || bestS)} đang nghỉ · Giá cao nhất ở tiệm chưa báo nghỉ:` : `年末年始：${esc(SH[bestS]?.name || bestS)}は休業中 · 休業告知のない店の最高値：`} <a href="${esc(lnk(o[0], o[1]))}" target="_blank" rel="noopener nofollow">${nm} ${pv(o)}</a></div>`;
+  };
   const closedTag = (sid) => { const c = CLOSED[sid]; return c && jstDay() >= c[0] && jstDay() <= c[1] ? `<span class="nt">${lang === "vi" ? c[3] : c[2]}</span>` : ""; };
   const cache = {}, hcache = {};
   const ICON = { phone: "📱", tablet: "📲", game: "🎮", card: "🃏", pc: "💻", camera: "📷", audio: "🎧", appliance: "🔌", watch: "⌚", hobby: "🧸", other: "📦" };
@@ -569,6 +576,7 @@
       ${rest.length ? `<div class="shops clip">${shopRows(it, shops)}</div><button class="shmore" type="button">${restLine} ▾</button>` : ""}
       ${quickShop ? "" : shopCta}
       ${affBox(it.cat, it.key)}
+      ${openLine(it, shops, bestS, lnk, pv)}
       ${REF[bestS] ? `<div class="ref-line">${esc(refText(bestS))}</div>` : ""}${boostTag(it)}
       <div class="b-acts"><button class="chb" type="button" data-id="${esc(id)}">📈 ${lang === "vi" ? "Biểu đồ giá" : "価格推移グラフ"}</button><button class="bell ${mine.watch[id]?.target ? "on" : ""}" type="button" data-id="${esc(id)}" title="${esc(t.bellTip)}">${mine.watch[id]?.target ? "🔔 " + yen(mine.watch[id].target) : t.bellBtn}</button></div><div class="chbox" hidden></div>
       ${cardBox(it) || buyBox(it)}
