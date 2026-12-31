@@ -846,7 +846,9 @@
         .replace(/ベ[イー]?ブレ[ーイ]?ド|beyblade|ベイブ(?!レ)/g, "ベイブレード")
         // 01/12: "nin2" (Nintendo Switch 2 gõ tắt) không ra; cũng "ns2", "nsw2", "sw2", "スイッチ2"
         .replace(/^(?:nin(?:tendo)?|nsw?|sw|スイッチ)2(?!\d)/, "switch2");
-      const q0 = st.q.normalize("NFKC").toLowerCase();
+      // 31/12: "playstation 5 デジタル・エディション 日本語専用" không ra (tên tiệm ghi プレイステーション5) → đưa cả 2 phía về "playstation"
+      const PSN = (x) => x.replace(/プレイステーション|プレステ/g, "playstation");
+      const q0 = st.q.normalize("NFKC").toLowerCase().replace(/プレイステーション|プレステ/g, "playstation");
       const q = nq(q0.replace(/\s/g, ""));
       // 15/11: "ipad pro m4" không ra vì tên là "iPad Pro 13インチ M4…" → cả cụm không thấy thì tìm theo từng từ (đủ mọi từ)
       // 22/11: "galaxy a25 ymobile" không ra (tên máy không ghi nhà mạng) → bỏ từ nhà mạng khi tìm theo từng từ
@@ -862,7 +864,7 @@
       // tìm trước trong mục lục nhỏ → chỉ tải những nhóm có kết quả
       sidx ||= await fetch("data/search.json" + bust).then((r) => r.json()).catch(() => null);
       if (version !== renderVersion) return;
-      const sn = sidx ? sidx.map(([c, n]) => [c, n.toLowerCase().replace(/\s/g, "")]) : null;
+      const sn = sidx ? sidx.map(([c, n]) => [c, PSN(n.toLowerCase().replace(/\s/g, ""))]) : null;
       const byTok = !!sn && (toks.length > 1 || toks0.length > 1 || toks[0] !== q) && !sn.some(([, n]) => hit(n, false));
       const cats = sn ? [...new Set(sn.filter(([, n]) => hit(n, byTok)).map(([c]) => c))] : Object.keys(CATS);
       const use = (cats.length ? cats : Object.keys(CATS)).filter((c) => CATS[c]);
@@ -876,7 +878,7 @@
         const xiaomiCodes = modelNote.match(/\bMZB[A-Z\d]{4}JP\b/gi) || [];
         return [...listingCodes, ...xiaomiCodes];
       });
-      results = all.filter((i) => hit((i.name + i.key + (i._f.series || "") + "|" + codes(i).join("|")).toLowerCase().replace(/\s/g, ""), byTok));
+      results = all.filter((i) => hit(PSN((i.name + i.key + (i._f.series || "") + "|" + codes(i).join("|")).toLowerCase().replace(/\s/g, "")), byTok));
     } else {
       [results] = await Promise.all([loadCat(st.cat), loadHist(st.cat)]);
     }
