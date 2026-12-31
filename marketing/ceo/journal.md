@@ -732,3 +732,8 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Cải tiến: thêm ゲストモバイル + ケータイゴッド vào nhãn nghỉ Tết (app.js v=120). Playwright: nhãn hiện, 0 lỗi JS. Deploy OK. Giờ 7/9 tiệm có nhãn nghỉ; còn 買取当番, PANDA, ホムラ chưa thấy thông báo.
 - Nút thắt: Tết hầu hết tiệm nghỉ → bấm sang tiệm vô ích. Đo shop_click theo tiệm 31/12–04/01; đánh giá 04/01 (cùng nhãn モバイル一番, link PR).
 - A8: vẫn trang đăng nhập lại → bỏ qua (ngày thứ 4).
+
+### 31/12 Cố vấn GPT
+- Gửi số 28–30/12 (35/29/28 máy; tìm kiếm 11/12/3; bấm tiệm 10/6/11; link đối tác 1/0/0; 'không làm gì' 55% ngày 30/12) + việc đã làm. GPT: tuần Tết chỉ 1 việc — khối thông tin mở cửa lại trên thẻ giá sản phẩm chủ lực (chỉ thông tin đã xác minh); giữ vị trí PR mới, 1 khối sau CTA, không popup, không hứa nhận hàng trong Tết. KPI 31/12–05/01: ≥12 máy mới/ngày, ≥5 bấm tiệm/ngày; tới 13/01: ≥12 click A8, ≥1 đơn, bấm tiệm không giảm. HOLD tính năng mới/title hàng loạt.
+- Đồng ý: nhãn nghỉ (7/9 tiệm) đã là phần "đã xác minh"; thêm dòng khi tiệm #1 nghỉ: "giá cao nhất ở tiệm chưa báo nghỉ" (không viết "đang mở" vì 買取当番/PANDA/ホムラ chỉ là không thấy thông báo). app.js v=121, Playwright 0 lỗi, deploy OK. Không đổi thứ tự tiệm.
+- Đo: shop_click vào tiệm chưa báo nghỉ / tổng 31/12–04/01 (30/12: 8/11). Đánh giá 04/01 cùng link PR.
