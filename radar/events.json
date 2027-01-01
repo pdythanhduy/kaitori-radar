@@ -3,20 +3,6 @@
   "events": [
     {
       "kind": "lottery",
-      "cat": "pokemon",
-      "date": "2026-12-20",
-      "end": "2026-12-25",
-      "time": "20:00",
-      "title": "サポートチャンス Nipponbashi (Osaka): bốc thăm box 30th CELEBRATION",
-      "where": "サポートチャンス 日本橋 2 tiệm (Osaka, có オタロード店)",
-      "where_ja": "サポートチャンス 日本橋2店（大阪）",
-      "note": "Hạn 25/12 20:00; điều kiện: follow + repost bài X của tiệm (theo tài khoản tổng hợp だっと, kiểm tra X chính thức của tiệm).",
-      "src": "https://x.com/datto_TCG/status/2134432829761327257",
-      "confirmed": false,
-      "match": "30th CELEBRATION"
-    },
-    {
-      "kind": "lottery",
       "cat": "onepiece",
       "date": "2026-12-20",
       "end": "2026-12-27",
@@ -27,33 +13,6 @@
       "note": "Nhận 20/12 16:03 – 27/12 19:59 qua LivePocket (cần tài khoản LivePocket); trúng thì chỉ mua tại tiệm ngày 03/01. Theo tài khoản tổng hợp だっと, kiểm tra trang LivePocket/X của tiệm.",
       "src": "https://x.com/datto_TCG/status/2134793128666349624",
       "confirmed": false
-    },
-    {
-      "kind": "lottery",
-      "confirmed": false,
-      "cat": "pokemon",
-      "date": "2026-12-22",
-      "end": "2026-12-24",
-      "time": "23:59",
-      "title": "キデイランド二子玉川 (Tokyo): bốc thăm phiếu mua box ポケカ 30th CELEBRATION",
-      "where": "キデイランド 二子玉川店 (東京)",
-      "where_ja": "キデイランド二子玉川店",
-      "note": "Tối đa 20 gói (1 box), 360円/gói; kết quả qua email 12/25–30; mua từ 1/3; được nộp cùng lúc với tiệm 吉祥寺",
-      "src": "https://x.com/helinokutu/status/2135225114157539365",
-      "match": "30th CELEBRATION"
-    },
-    {
-      "kind": "lottery",
-      "confirmed": false,
-      "cat": "pokemon",
-      "date": "2026-12-23",
-      "end": "2026-12-25",
-      "title": "ビックカメラ 広島駅前: bốc thăm box ポケカ 30th CELEBRATION",
-      "where": "ビックカメラ 広島駅前店",
-      "where_ja": "ビックカメラ広島駅前店",
-      "note": "Nộp tại quầy đồ chơi tầng 3 (không có link online); 360円/gói, 1 người tối đa 1 box (20 gói); chỉ thành viên thẻ điểm có mua hàng 21/12/2024–21/12/2026",
-      "src": "https://x.com/pokekanobannin/status/2135516246624104782",
-      "match": "30th CELEBRATION"
     },
     {
       "kind": "online",
@@ -68,20 +27,6 @@
       "where_ja": "Luruna Card（通販）",
       "note": "1 box 7.200円 (có shrink, phí ship 660円); cần có lịch sử mua ở Luruna Card trước hạn + theo dõi tiệm",
       "src": "https://x.com/tsumugi_card/status/2135517490092351499"
-    },
-    {
-      "confirmed": false,
-      "cat": "pokemon",
-      "kind": "lottery",
-      "date": "2026-12-24",
-      "end": "2026-12-25",
-      "time": "23:59",
-      "title": "イオンスタイルオンライン: bốc thăm ポケカ ストームエメラルダ",
-      "where": "イオンスタイルオンライン (online)",
-      "where_ja": "イオンスタイルオンライン",
-      "note": "Mở từ 24/12 11:00; chỉ thanh toán bằng thẻ イオンカード đứng tên chính mình",
-      "src": "https://x.com/PickUpYouIWantU/status/2135879113047212509",
-      "match": "ストームエメラルダ"
     },
     {
       "confirmed": false,
@@ -368,6 +313,83 @@
       "note": "Kết quả 05–07/01; mua 11–17/01",
       "src": "https://x.com/omusubicororiin/status/2138420115498811899",
       "confirmed": false
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2027-01-02",
+      "end": "2027-01-03",
+      "end_time": "23:59",
+      "title": "イトーヨーカドー (toàn quốc): bốc thăm pack ポケカ 30th CELEBRATION",
+      "where": "イトーヨーカドー (nhận tại tiệm)",
+      "note": "Đăng ký qua LivePocket; 360円/pack, tối đa 20 pack; 1 người 1 lần; mua tại tiệm 22–24/01, cần giấy tờ có ảnh",
+      "src": "https://x.com/ebisama0118/status/2139144141024178340",
+      "confirmed": false,
+      "match": "30th CELEBRATION"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2027-01-02",
+      "end": "2027-01-13",
+      "end_time": "23:59",
+      "title": "HOBBY BASE (R) (online): bốc thăm 1 box ポケカ 30th CELEBRATION (đợt 2)",
+      "where": "HOBBY BASE (R) 通販",
+      "note": "Google Form; cần đăng ký thành viên + có lịch sử mua; 1 người 1 box; 7.200円 + ship 700円; báo kết quả qua mail ~14/01",
+      "src": "https://x.com/stock_alertv2/status/2139140397775663253",
+      "confirmed": false,
+      "match": "30th CELEBRATION"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2027-01-01",
+      "end": "2027-01-04",
+      "title": "カードラボ 福岡天神・岡山西口: bốc thăm 20 pack ポケカ 30th CELEBRATION",
+      "where": "カードラボ 福岡天神店 / 岡山西口店",
+      "note": "Follow X của tiệm + repost để đăng ký; 20 pack 7.200円",
+      "src": "https://x.com/Ekz22Lb/status/2139138370337178030",
+      "confirmed": false,
+      "match": "30th CELEBRATION"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2027-01-01",
+      "end": "2027-01-03",
+      "end_time": "19:00",
+      "title": "カードボックス 松阪 (Mie): bốc thăm ポケカ 30th CELEBRATION",
+      "where": "カードボックス 松阪店",
+      "note": "Quét QR tại tiệm; số lượng/giá xem tại tiệm",
+      "src": "https://x.com/stock_alertv2/status/2139144282707833276",
+      "confirmed": false,
+      "match": "30th CELEBRATION"
+    },
+    {
+      "kind": "lottery",
+      "cat": "pokemon",
+      "date": "2027-01-02",
+      "end": "2027-01-02",
+      "time": "15:30",
+      "end_time": "18:30",
+      "title": "カードショップ あーと 大阪日本橋 (Osaka): bốc thăm 福袋 ポケカ năm mới",
+      "where": "カードショップ あーと 大阪日本橋店",
+      "note": "Đăng ký 02/01 15:30–18:30 (khách trong Nhật); kết quả sau 19:00",
+      "src": "https://x.com/j0w6n/status/2139142718140162276",
+      "confirmed": false
+    },
+    {
+      "kind": "lottery",
+      "cat": "onepiece",
+      "date": "2027-01-02",
+      "end": "2027-01-10",
+      "end_time": "23:59",
+      "title": "イオン九州 (app iAEON): bốc thăm 1 box One Piece EB-06 EAST BLUE",
+      "where": "イオン九州 (app iAEON)",
+      "note": "Đăng ký trong app iAEON; 1 box 5.760円",
+      "src": "https://x.com/sukesuke_tcg/status/2139141766511247693",
+      "confirmed": false,
+      "match": "EAST BLUE"
     }
   ],
   "_note_watch": "watch: món có giá bán chính thức để so với giá kai cao nhất (trang /guide/lich-san-hang/). retail chỉ ghi số đã xem trên trang chính thức; match = chuỗi tìm trong tên hàng (chọn món nhiều tiệm nhất).",
