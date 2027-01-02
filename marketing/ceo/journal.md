@@ -737,3 +737,13 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - Gửi số 28–30/12 (35/29/28 máy; tìm kiếm 11/12/3; bấm tiệm 10/6/11; link đối tác 1/0/0; 'không làm gì' 55% ngày 30/12) + việc đã làm. GPT: tuần Tết chỉ 1 việc — khối thông tin mở cửa lại trên thẻ giá sản phẩm chủ lực (chỉ thông tin đã xác minh); giữ vị trí PR mới, 1 khối sau CTA, không popup, không hứa nhận hàng trong Tết. KPI 31/12–05/01: ≥12 máy mới/ngày, ≥5 bấm tiệm/ngày; tới 13/01: ≥12 click A8, ≥1 đơn, bấm tiệm không giảm. HOLD tính năng mới/title hàng loạt.
 - Đồng ý: nhãn nghỉ (7/9 tiệm) đã là phần "đã xác minh"; thêm dòng khi tiệm #1 nghỉ: "giá cao nhất ở tiệm chưa báo nghỉ" (không viết "đang mở" vì 買取当番/PANDA/ホムラ chỉ là không thấy thông báo). app.js v=121, Playwright 0 lỗi, deploy OK. Không đổi thứ tự tiệm.
 - Đo: shop_click vào tiệm chưa báo nghỉ / tổng 31/12–04/01 (30/12: 8/11). Đánh giá 04/01 cùng link PR.
+
+## 02/01/2027 — CEO Kaizen
+- **Số 01/01 (JP+VN, visit_q):** 28 máy / 17 mới / quay lại trong 7 ngày 10; bấm tiệm 8; link đối tác 1; Yahoo 4, ChatGPT 7, Bing 1, Google 0.
+- **Tuần 26/12–01/01:** 202 máy-ngày (tuần 19–25/12: 187, +8%), mới 119, quay lại ≤7 ngày 79, bấm tiệm 45 (51), Yahoo 27 (24), ChatGPT 42 (40), Google 1 (3). TB ~29/ngày → mốc 100: ~29%.
+- **Bất thường 02/01 (tới ~09h):** 76 lượt vào từ **facebook.com** (JP ja 74, US 1, IE 1), chỉ vào 2 trang: /p/ps5-cfi-zdd1j-6bd82d/ (42) và /guide/ps5-kaitori/ (34); toàn máy mới; đa số cuộn 5–60s, gần như không bấm (bấm tiệm từ nguồn này ~2). Ta không đăng FB (FB tắt) → có người chia sẻ link ổ đĩa PS5, hoặc trình duyệt/bot của Meta. Chưa xác minh → **không tính vào KPI máy mới** tới khi thấy có quay lại/bấm. Theo dõi 03/01: còn lượt từ FB không, có quay lại không.
+- **Trang cùng ngành (chính thức):** 買取当番 https://tobansyoji.co.jp/purchase-flow/ — bắt buộc 会員登録 + 事前予約 (kể cả đến tiệm), 10万円以下 trừ 振込手数料300円, 川崎店 nghỉ 年末年始. Tiệm này thường đứng #1 (vd ổ đĩa PS5 10.000円) nên người bấm sang cần biết trước điều kiện.
+- **Cải tiến:** thêm điều kiện trên vào mô tả 買取当番 trong danh bạ tiệm (promos.json, vi+ja). Không đụng 10 URL thí nghiệm GSC, không đổi thứ tự tiệm.
+- **Nút thắt:** bấm tiệm/máy ~0,22 (45/202); Tết nhiều tiệm nghỉ. Đo shop_click theo tiệm 31/12–04/01 (hiện: ゲストモバイル 8, 森森 5, 1丁目/PANDA/ケータイゴッド/ルデヤ 3, 当番 2, モバイル一番 1) — đánh giá 04/01 cùng nhãn nghỉ + link PR.
+- **A8:** vẫn trang đăng nhập lại → bỏ qua (ngày thứ 5). Cần user đăng nhập.
+- **Tiếp:** 03/01 giá kai iPhone trước/sau Apple 初売り + nguồn FB; 04/01 đánh giá Tết; 05–06/01 GSC 5+5.
