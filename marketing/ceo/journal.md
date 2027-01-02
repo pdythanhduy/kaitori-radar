@@ -748,3 +748,4 @@ Thí nghiệm nào không hiệu quả sau 3–7 ngày thì dừng. Thí nghiệ
 - **A8:** vẫn trang đăng nhập lại → bỏ qua (ngày thứ 5). Cần user đăng nhập.
 - **Tiếp:** 03/01 giá kai iPhone trước/sau Apple 初売り + nguồn FB; 04/01 đánh giá Tết; 05–06/01 GSC 5+5.
 - 02/01 15:22 Tìm không ra – chưa có hàng: sd-828, 天地創造 ガイアエディション (không có trong data). Hôm nay 132 máy (122 mới) do facebook.com 99 + meta.ai 8 lượt vào trang ổ đĩa PS5/guide PS5; bấm sang tiệm 4%, chỉ cuộn 59%.
+- 02/01 19:22 Tìm không ra – chưa có hàng: JAN 4571637984712 (không có trong data).
